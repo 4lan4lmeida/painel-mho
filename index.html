@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.76)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.77)</title>
     <script>
       (function(){
         try{
@@ -872,6 +872,26 @@ details.sb-fold .sb-block { background: transparent; border: 0; padding: 6px 0 2
 }
 .build-nav .bn-sel { flex: 1 1 220px; min-width: 0; }
 .build-nav .bn-arrows { display: flex; gap: 6px; flex: 0 0 auto; }
+
+
+/* ===== v5.77 — camada essencial + gavetas da Build/Solver ===== */
+#sv-essential { margin-bottom: 14px; }
+#sv-essential h3 { margin: 0 0 8px; }
+.sv-presets { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.sv-presets-label { font-size: .85rem; color: var(--muted-foreground); }
+.sv-preset-custom { font-size: .78rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.sv-essential-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.sv-essential-grid .sv-field { margin-top: 0 !important; }
+@media (max-width: 640px){ .sv-essential-grid { grid-template-columns: 1fr; } }
+.drawer-body { display: grid; gap: 16px; }
+.drawer-body h4 { margin: 0 0 8px; }
+.drawer-body > .sb-fold { margin-top: 0; }
+.drawer-sum { flex: 1 1 auto; min-width: 0; font-size: .82rem; font-weight: 400; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tab-build details.fold > summary .sum-count { flex: 0 0 auto; }
+#build-nav details.sb-fold { flex: 1 1 100%; margin: 2px 0 0; }
+#build-nav details.sb-fold > summary { cursor: pointer; font-weight: 600; }
+.s1-banner.s1-slim { padding: 8px 12px; gap: 8px 12px; }
+.s1-banner .s1-dismiss { flex: 0 0 auto; min-width: 32px; padding: 2px 8px; }
 
 /* ===== Presets de build (ordem 76) ===== */
 #b-presets-fold { margin-bottom: 14px; }
@@ -2220,7 +2240,6 @@ input[type="search"]:focus, input[type="text"]:focus, input[type="number"]:focus
 section { margin-top: 12px; }
 .filterbar { margin-bottom: 12px; }
 #auto-status { font-size: .85rem; margin: 20px 2px 0 !important; }
-#solver-fold { margin-top: 18px; }
 @media (max-width: 700px) {
   .hero-main { padding: 8px 10px; flex-wrap: nowrap; }
   .hero h1 { font-size: 1rem; white-space: nowrap; }
@@ -6166,87 +6185,13 @@ section > .sub { opacity: 1; }
       <p class="sr-only" id="g-status" role="status" aria-live="polite"></p>
     </div>
 
-    <section class="skillban panel" id="skillban" aria-label="Regras da build">
+    <section class="skillban panel" id="skillban" aria-label="Regras da build" hidden style="display:none">
       <div class="sb-head">
         <button type="button" class="btn-soft sb-toggle" id="sb-toggle" aria-expanded="false" aria-controls="sb-panel"><span class="sb-toggle-label">Regras da build</span><svg class="sb-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="sb-chips" id="sb-chips"><span id="sb-chip-list"></span><p class="sb-status" id="sb-status" role="status" aria-live="polite"></p></div>
       </div>
       <div class="sb-panel" id="sb-panel" hidden>
         <div class="sb-sheet-head">
-          <div class="sheet-handle" aria-hidden="true"></div>
-          <div class="sheet-head">
-            <p class="sheet-title">Regras da build</p>
-            <button type="button" class="sheet-close" id="sb-sheet-close" aria-label="Fechar regras da build">×</button>
-          </div>
-        </div>
-        <details class="sb-fold">
-          <summary>Perfis</summary>
-        <div class="sb-block">
-          <div class="sb-row">
-            <select id="pf-select" aria-label="Perfil de filtro"></select>
-            <button type="button" class="btn-soft" id="pf-apply">Aplicar</button>
-            <button type="button" class="btn-soft" id="pf-save">Salvar atual…</button>
-            <button type="button" class="btn-soft" id="pf-del">Excluir</button>
-          </div>
-          <div class="sb-row" id="pf-name-row" hidden>
-            <div class="field"><label class="field-label" for="pf-name">Nome do perfil</label>
-            <input type="text" id="pf-name" autocomplete="off" enterkeyhint="done" maxlength="40" placeholder="ex.: Sem Fã de Marmita" aria-describedby="pf-name-help" />
-            <p class="field-help" id="pf-name-help">Guarda as habilidades excluídas, as exigências e o objetivo atuais.</p></div>
-            <button type="button" class="btn-soft" id="pf-ok">Salvar</button>
-          </div>
-        </div>
-        </details>
-        <details class="sb-fold">
-          <summary>Habilidades excluídas <span class="sum-count" id="sb-ban-count"></span></summary>
-        <div class="sb-block">
-          <p class="xsub" style="margin:0;">Não contam no dano nem na escolha das peças.</p>
-          <div class="field"><label class="field-label" for="sb-search">Habilidade para excluir</label><input type="search" enterkeyhint="search" id="sb-search" placeholder="Parte do nome da habilidade" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="sb-search-help" /><p class="field-help" id="sb-search-help">A lista abaixo filtra enquanto você digita; marque para excluir da build.</p></div>
-          <div class="sb-list" id="sb-list"></div>
-        </div>
-        </details>
-        <details class="sb-fold">
-          <summary>Exigências</summary>
-        <div class="sb-block">
-          <h4>Exigir habilidade <small>(a build precisa ter pelo menos este nível)</small></h4>
-          <div class="sb-row">
-            <select id="rq-skill" aria-label="Habilidade exigida"></select>
-            <select id="rq-lv" aria-label="Nível mínimo"></select>
-            <button type="button" class="btn-soft" id="rq-add">Adicionar</button>
-          </div>
-        </div>
-        <div class="sb-block">
-          <div class="sb-row">
-            <div class="field"><label class="field-label" for="rq-def">Defesa mínima (soma das 5 peças)</label>
-            <input type="number" enterkeyhint="done" autocomplete="off" id="rq-def" min="0" step="10" inputmode="numeric" placeholder="ex.: 500" /></div>
-            <small id="rq-def-hint"></small>
-          </div>
-        </div>
-        </details>
-        <details class="sb-fold">
-          <summary>Peças e objetivo</summary>
-        <div class="sb-block">
-          <h4>Peças</h4>
-          <label class="sb-item"><input type="checkbox" id="ow-on" /><span>Usar só as peças que eu tenho</span></label>
-          <details id="ow-wrap">
-            <summary>Escolher peças (<span id="ow-count">0</span>)</summary>
-            <div class="field"><label class="field-label" for="ow-search">Peça</label><input type="search" enterkeyhint="search" id="ow-search" placeholder="Parte do nome da peça" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="ow-search-help" /><p class="field-help" id="ow-search-help">A lista abaixo filtra enquanto você digita; marque as peças que você tem.</p></div>
-            <div class="sb-list" id="ow-list"></div>
-            <div class="sb-actions">
-              <button type="button" class="btn-soft" id="ow-all">Marcar todas</button>
-              <button type="button" class="btn-soft" id="ow-none">Desmarcar todas</button>
-            </div>
-          </details>
-        </div>
-        <div class="sb-block">
-          <h4>Objetivo</h4>
-          <label class="sb-item"><input type="radio" name="obj" value="peak" /><span>Dano máximo (pico)</span></label>
-          <label class="sb-item"><input type="radio" name="obj" value="robust" /><span>Build robusta (estável em vários cenários)</span></label>
-        </div>
-        </details>
-        <div class="sb-actions">
-          <button type="button" class="btn-soft" id="sb-reset">Restaurar padrão</button>
-          <button type="button" class="btn-soft" id="sb-clear">Incluir todas</button>
-          <button type="button" class="btn-soft" id="sb-clearrules">Limpar regras</button>
+          <button type="button" class="sheet-close" id="sb-sheet-close" aria-label="Fechar regras da build">×</button>
         </div>
         <div class="sb-actions">
           <button type="button" class="btn-soft" id="sb-collapse">Recolher filtros</button>
@@ -6290,14 +6235,16 @@ section > .sub { opacity: 1; }
 
     <!-- TELA 1: CAÇADORES -->
     <section id="tab-cacadores" role="tabpanel" aria-labelledby="tabbtn-cacadores">
-      <div class="panel s1-banner">
-        <p><b>Temporada 1 aberta no app inteiro</b> — Yumia na grade e na Build, painel S1 em cada caçador (builds R15/Apex onde publicadas), presets S1, time com a Yumia e monstros novos no Solver. Danos já sem os efeitos expirados da Temporada 0.</p>
+      <div class="panel s1-banner s1-slim" id="s1-banner">
+        <p><b>Temporada 1</b> — Yumia, presets S1 e monstros novos no Solver.</p>
         <div class="s1-actions" style="margin-top:0;">
           <button type="button" class="btn-primary" data-s1-go="build:yumia">Build da Yumia</button>
           <button type="button" class="btn-soft btn-tertiary" data-s1-go="presets:Temporada 1">Presets S1</button>
           <button type="button" class="btn-soft btn-tertiary" data-s1-go="time">Time S1</button>
           <button type="button" class="btn-soft btn-tertiary" id="s1-banner-btn">Calendário</button>
         </div>
+        <button type="button" class="btn-soft s1-dismiss" id="s1-banner-dismiss" aria-label="Dispensar aviso da Temporada 1">×</button>
+      </div>
       </div>
       <p class="hgrid-caption">Número do card: <b>dano esperado por golpe</b> da melhor build — monstro normal / Radiante.</p>
       <div class="hgrid" id="hgrid"><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div></div>
@@ -6316,6 +6263,23 @@ section > .sub { opacity: 1; }
           <button type="button" class="btn-soft btn-tertiary" id="b-next-hunter" aria-label="Próximo caçador">Próximo →</button>
           <button type="button" class="btn-soft btn-tertiary" id="b-copy-build">Copiar build</button>
         </div>
+        <details class="sb-fold">
+          <summary>Perfis</summary>
+        <div class="sb-block">
+          <div class="sb-row">
+            <select id="pf-select" aria-label="Perfil de filtro"></select>
+            <button type="button" class="btn-soft" id="pf-apply">Aplicar</button>
+            <button type="button" class="btn-soft" id="pf-save">Salvar atual…</button>
+            <button type="button" class="btn-soft" id="pf-del">Excluir</button>
+          </div>
+          <div class="sb-row" id="pf-name-row" hidden>
+            <div class="field"><label class="field-label" for="pf-name">Nome do perfil</label>
+            <input type="text" id="pf-name" autocomplete="off" enterkeyhint="done" maxlength="40" placeholder="ex.: Sem Fã de Marmita" aria-describedby="pf-name-help" />
+            <p class="field-help" id="pf-name-help">Guarda as habilidades excluídas, as exigências e o objetivo atuais.</p></div>
+            <button type="button" class="btn-soft" id="pf-ok">Salvar</button>
+          </div>
+        </div>
+        </details>
       </div>
       <div class="pending-skeleton" id="build-skeleton" hidden aria-hidden="true">
         <div class="pending-skeleton-inner">
@@ -6377,6 +6341,136 @@ section > .sub { opacity: 1; }
               <div id="b-improve"></div>
               <h3 style="margin-top:18px;">Intervalo e robustez</h3>
               <div id="b-interval"></div>
+            </div>
+          </div>
+        </div>
+
+    <!-- SOLVER (unificado com a Melhor build) — v5.77: camada essencial + 3 gavetas -->
+        <div class="panel" id="sv-essential">
+          <h3>Resolver build</h3>
+      <p class="sub" style="color:var(--muted-foreground);margin:0 0 16px;max-width:65ch;">Busca exata da melhor build, em segundo plano — mesmo caçador da ficha acima. Pool: 245 peças R14 + 51 peças S1 R15–17 (49 equipáveis); visagem: melhor combinação núcleo + tinta publicada para o elemento e a arma, com a condição de cada efeito na ficha.</p>
+          <div class="sv-presets">
+            <span class="sv-presets-label">Cenário rápido</span>
+            <div class="seg" role="group" aria-label="Cenário rápido" id="sv-preset-seg">
+              <button type="button" data-sv-preset="solo" aria-pressed="false">Solo realista</button>
+              <button type="button" data-sv-preset="coop" aria-pressed="false">Coop 4p</button>
+              <button type="button" data-sv-preset="pico" class="on" aria-pressed="true">Teto teórico</button>
+            </div>
+            <span class="sv-preset-custom" id="sv-preset-custom" hidden>Personalizado</span>
+          </div>
+          <div class="sv-essential-grid">
+          <div class="sv-field" style="margin-top:12px;">
+            <label>Modo</label>
+            <div class="seg" role="group" aria-label="Modo do Solver">
+              <button id="sv-geral" type="button" class="on" aria-pressed="true">Monstro normal</button>
+              <button id="sv-radiant" type="button" aria-pressed="false">Monstro Radiante</button>
+            </div>
+          </div>
+          <div class="sv-field" style="margin-top:12px;">
+            <label for="sv-window">Janela de conteúdo (cronograma)</label>
+            <select id="sv-window">
+              <option value="completo" selected>Catálogo completo</option>
+              <option value="atual">Atual — segunda onda (live)</option>
+              <option value="pre-s1">Pré-S1 — só R14</option>
+              <option value="apex">Apex — R14 + S1 até Apex</option>
+              <option value="r16">R16</option>
+              <option value="r17">R17 — R15–17 até o gear final</option>
+            </select>
+            <p class="xsub" id="sv-window-note" style="margin:6px 0 0;">A janela restringe o pool às peças que existem nela, pelas ondas do catálogo.</p>
+          </div>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" id="sv-run" type="button" style="flex:1 1 180px;">Resolver build</button>
+            <button class="btn-soft" id="sv-cancel" type="button" hidden>Cancelar</button>
+          </div>
+          <div class="sv-prog" id="sv-prog" hidden><i id="sv-prog-bar"></i></div>
+          <p class="empty" id="sv-status" style="margin:12px 0 0;" role="status" aria-live="polite">Escolha um caçador para resolver a build.</p>
+        </div>
+
+        <details class="fold" id="drawer-restrictions">
+          <summary>Restrições e matchup <span class="sum-count" id="d1-count"></span><span class="drawer-sum" id="d1-sum"></span></summary>
+          <div class="drawer-body">
+        <div class="sb-chips" id="sb-chips"><span id="sb-chip-list"></span><p class="sb-status" id="sb-status" role="status" aria-live="polite"></p></div>
+            <div>
+              <h4>Alvo e matchup</h4>
+          <div class="sv-weapon-row" style="margin-top:12px;">
+            <div class="sv-field">
+              <label for="sv-weapon">Arma</label>
+              <select id="sv-weapon" disabled><option value="" selected>— escolha um caçador —</option></select>
+            </div>
+            <div class="sv-field">
+              <label for="sv-element">Elemento</label>
+              <select id="sv-element" disabled><option value="" selected>— escolha um caçador —</option></select>
+            </div>
+          </div>
+          <p class="xsub" id="sv-weapon-note" style="margin:6px 0 0;"></p>
+          <div class="sv-field" style="margin-top:12px;">
+            <label for="sv-weak">Fraqueza ★3 do alvo</label>
+            <select id="sv-weak">
+              <option value="Fogo">Fogo</option>
+              <option value="Raio" selected>Raio</option>
+              <option value="Água">Água</option>
+              <option value="Gelo">Gelo</option>
+              <option value="Dragão">Dragão</option>
+            </select>
+          </div>
+          <div class="sv-field" style="margin-top:12px;">
+            <label for="sv-monster">Monstro-alvo (matchup)</label>
+            <select id="sv-monster"><option value="" selected>Sem monstro — geral/Radiante</option></select>
+            <p class="xsub" id="sv-monster-note" style="margin:6px 0 0;">Monstros da Temporada 1 com fraqueza publicada: escolher um ajusta a fraqueza ★3, o modo e a razão físico/elemental (premissa do painel — sem tabela de hitzone publicada).</p>
+          </div>
+            </div>
+          <div style="margin-top:12px;">
+            <label style="font-weight:700;">Travas mínimas do matchup</label>
+            <p class="xsub" style="margin:4px 0 0;">Exigir nível mínimo na build — o Solver só retorna builds com a trava e mostra o custo em dano.</p>
+            <div class="sv-trap-grid">
+              <div class="sv-field"><label for="sv-trap-stun">Resistência a Atordoamento</label>
+                <select id="sv-trap-stun"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
+              <div class="sv-field"><label for="sv-trap-tremor">Resistência a Tremor</label>
+                <select id="sv-trap-tremor"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
+              <div class="sv-field"><label for="sv-trap-para">Resistência a Paralisia</label>
+                <select id="sv-trap-para"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
+            </div>
+          </div>
+        <details class="sb-fold">
+          <summary>Exigências</summary>
+        <div class="sb-block">
+          <h4>Exigir habilidade <small>(a build precisa ter pelo menos este nível)</small></h4>
+          <div class="sb-row">
+            <select id="rq-skill" aria-label="Habilidade exigida"></select>
+            <select id="rq-lv" aria-label="Nível mínimo"></select>
+            <button type="button" class="btn-soft" id="rq-add">Adicionar</button>
+          </div>
+        </div>
+        <div class="sb-block">
+          <div class="sb-row">
+            <div class="field"><label class="field-label" for="rq-def">Defesa mínima (soma das 5 peças)</label>
+            <input type="number" enterkeyhint="done" autocomplete="off" id="rq-def" min="0" step="10" inputmode="numeric" placeholder="ex.: 500" /></div>
+            <small id="rq-def-hint"></small>
+          </div>
+        </div>
+        </details>
+        <details class="sb-fold">
+          <summary>Habilidades excluídas <span class="sum-count" id="sb-ban-count"></span></summary>
+        <div class="sb-block">
+          <p class="xsub" style="margin:0;">Não contam no dano nem na escolha das peças.</p>
+          <div class="field"><label class="field-label" for="sb-search">Habilidade para excluir</label><input type="search" enterkeyhint="search" id="sb-search" placeholder="Parte do nome da habilidade" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="sb-search-help" /><p class="field-help" id="sb-search-help">A lista abaixo filtra enquanto você digita; marque para excluir da build.</p></div>
+          <div class="sb-list" id="sb-list"></div>
+        </div>
+        </details>
+        <div class="sb-actions">
+          <button type="button" class="btn-soft" id="sb-reset">Restaurar padrão</button>
+          <button type="button" class="btn-soft" id="sb-clear">Incluir todas</button>
+          <button type="button" class="btn-soft" id="sb-clearrules">Limpar regras</button>
+        </div>
+          <p class="empty" style="margin:12px 0 0;" id="sv-ban-note">As regras da build valem aqui.</p>
+          </div>
+        </details>
+
+        <details class="fold" id="drawer-numbers">
+          <summary>Meus números e cálculo <span class="sum-count" id="d2-count"></span><span class="drawer-sum" id="d2-sum"></span></summary>
+          <div class="drawer-body">
+            <div>
               <h3 style="margin-top:18px;">Meus números</h3>
               <p class="xsub" style="margin:0 0 10px;">Seus valores, antes/depois. A base não muda.</p>
               <div class="sv-field">
@@ -6398,86 +6492,15 @@ section > .sub { opacity: 1; }
                 <div class="sv-field"><label for="my-atk">Ataque da arma</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-atk" min="0" step="1" inputmode="numeric" /></div>
                 <div class="sv-field"><label for="my-elem">Elemento da arma</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-elem" min="0" step="1" inputmode="numeric" /></div>
                 <div class="sv-field"><label for="my-aff">Afinidade total (%)</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-aff" min="-100" max="100" step="1" inputmode="numeric" /></div>
-                <div class="simctrl">
-                  <label for="my-bento"><span>Uptime do Fã de Marmita</span><span id="my-bento-val">0%</span></label>
-                  <input type="range" id="my-bento" min="0" max="100" step="5" value="0" />
-                </div>
               </div>
               <div id="b-mynumbers" style="margin-top:10px;"></div>
               <button type="button" class="btn-soft" id="my-reset" style="margin-top:10px;">Restaurar números base</button>
             </div>
-          </div>
+        <div class="sb-block">
+          <h4>Objetivo</h4>
+          <label class="sb-item"><input type="radio" name="obj" value="peak" /><span>Dano máximo (pico)</span></label>
+          <label class="sb-item"><input type="radio" name="obj" value="robust" /><span>Build robusta (estável em vários cenários)</span></label>
         </div>
-
-    <!-- SOLVER (unificado com a Melhor build) -->
-    <details class="fold" id="solver-fold">
-      <summary>Solver</summary>
-    <div id="solver-block">
-      <p class="sub" style="color:var(--muted-foreground);margin:0 0 16px;max-width:65ch;">Busca exata da melhor build, em segundo plano — mesmo caçador da ficha acima. Pool: 245 peças R14 + 51 peças S1 R15–17 (49 equipáveis); visagem: melhor combinação núcleo + tinta publicada para o elemento e a arma, com a condição de cada efeito na ficha.</p>
-      <div class="buildgrid">
-        <div class="panel">
-          <h3>Alvo e modo</h3>
-          <div class="sv-field">
-            <label for="sv-hunter">Caçador</label>
-            <select id="sv-hunter"><option value="" selected>Escolher caçador…</option></select>
-          </div>
-          <div class="sv-weapon-row" style="margin-top:12px;">
-            <div class="sv-field">
-              <label for="sv-weapon">Arma</label>
-              <select id="sv-weapon" disabled><option value="" selected>— escolha um caçador —</option></select>
-            </div>
-            <div class="sv-field">
-              <label for="sv-element">Elemento</label>
-              <select id="sv-element" disabled><option value="" selected>— escolha um caçador —</option></select>
-            </div>
-          </div>
-          <p class="xsub" id="sv-weapon-note" style="margin:6px 0 0;"></p>
-          <div class="sv-field" style="margin-top:12px;">
-            <label>Modo</label>
-            <div class="seg" role="group" aria-label="Modo do Solver">
-              <button id="sv-geral" type="button" class="on" aria-pressed="true">Monstro normal</button>
-              <button id="sv-radiant" type="button" aria-pressed="false">Monstro Radiante</button>
-            </div>
-          </div>
-          <div class="sv-field" style="margin-top:12px;">
-            <label for="sv-weak">Fraqueza ★3 do alvo</label>
-            <select id="sv-weak">
-              <option value="Fogo">Fogo</option>
-              <option value="Raio" selected>Raio</option>
-              <option value="Água">Água</option>
-              <option value="Gelo">Gelo</option>
-              <option value="Dragão">Dragão</option>
-            </select>
-          </div>
-          <div class="sv-field" style="margin-top:12px;">
-            <label for="sv-monster">Monstro-alvo (matchup)</label>
-            <select id="sv-monster"><option value="" selected>Sem monstro — geral/Radiante</option></select>
-            <p class="xsub" id="sv-monster-note" style="margin:6px 0 0;">Monstros da Temporada 1 com fraqueza publicada: escolher um ajusta a fraqueza ★3, o modo e a razão físico/elemental (premissa do painel — sem tabela de hitzone publicada).</p>
-          </div>
-          <div class="sv-field" style="margin-top:12px;">
-            <label for="sv-window">Janela de conteúdo (cronograma)</label>
-            <select id="sv-window">
-              <option value="completo" selected>Catálogo completo</option>
-              <option value="atual">Atual — segunda onda (live)</option>
-              <option value="pre-s1">Pré-S1 — só R14</option>
-              <option value="apex">Apex — R14 + S1 até Apex</option>
-              <option value="r16">R16</option>
-              <option value="r17">R17 — R15–17 até o gear final</option>
-            </select>
-            <p class="xsub" id="sv-window-note" style="margin:6px 0 0;">A janela restringe o pool às peças que existem nela, pelas ondas do catálogo.</p>
-          </div>
-          <div style="margin-top:12px;">
-            <label style="font-weight:700;">Travas mínimas do matchup</label>
-            <p class="xsub" style="margin:4px 0 0;">Exigir nível mínimo na build — o Solver só retorna builds com a trava e mostra o custo em dano.</p>
-            <div class="sv-trap-grid">
-              <div class="sv-field"><label for="sv-trap-stun">Resistência a Atordoamento</label>
-                <select id="sv-trap-stun"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
-              <div class="sv-field"><label for="sv-trap-tremor">Resistência a Tremor</label>
-                <select id="sv-trap-tremor"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
-              <div class="sv-field"><label for="sv-trap-para">Resistência a Paralisia</label>
-                <select id="sv-trap-para"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
-            </div>
-          </div>
           <div class="simctrl" style="margin-top:16px;">
             <label for="sv-bento"><span>Fã de Marmita — uptime do buff</span><span id="sv-bento-val">0% (desligado)</span></label>
             <input type="range" id="sv-bento" min="0" max="100" step="5" value="0" aria-describedby="sv-bento-note" />
@@ -6518,16 +6541,25 @@ section > .sub { opacity: 1; }
             </div>
             </div>
           </details>
-          <p class="empty" style="margin:12px 0 0;" id="sv-ban-note">As regras da build valem aqui.</p>
-          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-primary" id="sv-run" type="button" style="flex:1 1 180px;">Resolver build</button>
-            <button class="btn-soft" id="sv-cancel" type="button" hidden>Cancelar</button>
           </div>
-          <div class="sv-prog" id="sv-prog" hidden><i id="sv-prog-bar"></i></div>
-          <p class="empty" id="sv-status" style="margin:12px 0 0;" role="status" aria-live="polite">Escolha um caçador para resolver a build.</p>
+        </details>
+
+        <details class="fold" id="drawer-inventory">
+          <summary>Inventário e travas <span class="sum-count" id="d3-count"></span><span class="drawer-sum" id="d3-sum"></span></summary>
+          <div class="drawer-body">
+        <div class="sb-block">
+          <h4>Peças</h4>
+          <label class="sb-item"><input type="checkbox" id="ow-on" /><span>Usar só as peças que eu tenho</span></label>
+          <details id="ow-wrap">
+            <summary>Escolher peças (<span id="ow-count">0</span>)</summary>
+            <div class="field"><label class="field-label" for="ow-search">Peça</label><input type="search" enterkeyhint="search" id="ow-search" placeholder="Parte do nome da peça" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="ow-search-help" /><p class="field-help" id="ow-search-help">A lista abaixo filtra enquanto você digita; marque as peças que você tem.</p></div>
+            <div class="sb-list" id="ow-list"></div>
+            <div class="sb-actions">
+              <button type="button" class="btn-soft" id="ow-all">Marcar todas</button>
+              <button type="button" class="btn-soft" id="ow-none">Desmarcar todas</button>
+            </div>
+          </details>
         </div>
-        <details class="fold solver-locks" id="sv-inventory-fold">
-          <summary>Inventário: travar peças e excluir monstros <span class="sum-count" id="sv-lock-count"></span></summary>
           <p class="xsub" style="margin:0 0 8px;">Trave peças já forjadas — o Solver respeita as travas e otimiza os demais slots. Exclua monstros/conjuntos fora do seu alcance atual — as peças deles (normal e Radiante) saem do pool. Travas e exclusões ficam salvas neste navegador e são validadas contra o catálogo ao abrir.</p>
           <h4 style="margin:12px 0 0;font-size:1rem;">Peças travadas</h4>
           <p class="xsub" style="margin:4px 0 0;">Deixe em <b>Livre</b> para busca automática ou fixe a peça que você já forjou.</p>
@@ -6551,11 +6583,9 @@ section > .sub { opacity: 1; }
             </span>
             <span class="empty" id="sv-inv-badge">Catálogo calculado · 245 peças R14 + 51 peças S1 R15–17 no Solver (49 equipáveis; 2 sem slot publicado) · defesa R15–17 sem dado — vale a de R14 onde publicada</span>
           </div>
+          </div>
         </details>
-      </div>
       <div id="sv-result" style="margin-top:18px;"></div>
-    </div>
-    </details>
 
       </div>
       </details>
@@ -7096,6 +7126,7 @@ section > .sub { opacity: 1; }
         </div>
         <ul class="noteslist">
           <li><b>Painel v5.76 — Biblioteca de Escolhas + afinidade/inactive (29/12/2026):</b> organização pela Biblioteca sem tocar em número: o Time abre pelo time (o painel da Temporada 1 desceu para depois do esquadrão), uma ação primária por bloco (as secundárias dos blocos S1 quietaram), grade de caçadores com o contexto do número (“dano esperado por golpe”), rótulos pequenos com piso de 12 px, texto corrido com largura de leitura e “Copiar build” desabilitado sem caçador. No export: afinidade com 2 casas recalculada da build (matchup da Arkaya 12,2 → 12,15) e <i>inactive: true</i> propagado para <i>heavySkillsPresent</i> quando a atribuição marca a skill desligada no contexto. Nenhum dano, build ou preset mudou; Oráculo não re-rodado.</li>
+          <li><b>Painel v5.77 — Build + Solver em 2 níveis (29/12/2026):</b> camada essencial sempre visível (caçador, Modo, janela, presets rápidos de cenário e Resolver build) e 3 gavetas recolhidas — Restrições e matchup, Meus números e cálculo (Fã de Marmita só aqui, fonte única) e Inventário e travas — cada uma com badge de contagem ativa; seletor de caçador deduplicado (só no cabeçalho da aba, o Solver herda o ativo) e faixa da Temporada 1 fina e dispensável. Nenhum número, dano, build, preset ou lógica do Solver mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.75 — Auditoria #12: EHP e critério de Conforto (29/12/2026):</b> o EHP agora soma o Reforço de Vida (+10/+20/+30 de Vida máxima, antes do corte do Surto), conta o +50 de defesa da Desesperança só no trecho até 61 de Vida e entra a Bênção pelo valor esperado da redução — Surto Lv1 deixou de parecer mais tanque que Surto Lv0. Conforto exige sem Desesperança/Surto, ou remoção/queda vs máximo com EHP maior, ou EHP pelo menos 5% maior: os quatro casos "+2 de defesa" perderam o status. Comfort trocou de build em 7 dos 32; nenhum dano máximo mudou; Oráculo re-rodado com os quatro carimbos alinhados.</li>
           <li><b>Painel v5.74 — Motor do auditor portado para dentro do painel (29/12/2026):</b> os módulos puros do <i>mho-muse-engine.mjs</i> viraram a fonte única do pool canônico (273 peças), da ordem de slots, do matchup do Predestinado (todas as fraquezas, visagem do elemento ativo, arma S1 compartilhada) e da re-otimização exata do Main no squad; o <i>auditExport</i> entrou como segunda camada do gatekeeper pré-download (erro barra com regra, caminho e correção). Constantes conferidas contra o catálogo antes de adotar — onde o script divergia do painel (pool de 267 fundindo os aliases vazios, nome genérico da arma S0), o painel venceu e a divergência ficou registrada no código. As 14 entradas do Predestinado ainda em arma S0 fora do pre-s1 (Raio, Dragão e Gelo) não têm Fuzilarco Pesado S1 publicado para o par: S0 marcada e justificada na nota. Nenhum dano, build ou preset mudou; Oráculo re-rodado 32/32 + 32/32 e gatekeeper completo com 0 erros.</li>
           <li><b>Painel v5.73 — Auditorias #10 e #11 da v5.72 corrigidas na origem (29/12/2026):</b> cada achado conferido contra o export da v5.72 antes de mudar — todos se confirmaram. (1) <b>Comfort não duplica mais o máximo:</b> o pool de busca é canônico (273 peças; 21 clones S1 com habilidades idênticas à base R14 fora da busca, 6 aliases de habilidades vazias mantidos sem herdar stats) e a distinção da fronteira resolve <i>aliasOf</i> — os 4 casos (Predestinado/Freya Radiante, Keres geral/Radiante) têm perda real. (2) <b>Comfort de verdade:</b> sem Desesperança e sem Surto, ou com EHP maior que o do máximo; 26/32 dentro do teto de 3% e todos com EHP maior; <i>noHeavy</i> referencia o comfort quando ele já é livre de pesados. (3) <b>Predestinado no matchup:</b> visagem derivada do elemento ativo, arma S1 compartilhada de Água (Radiant Dual Threat R15, 4.961 em apex/r17) e todas as fraquezas testadas (Ruger Aidal Umbral em Dragão 4.395; Zinogre em Água). Critério único da arma de Fogo: sem stats R15 publicados da Radiant Gama Cannon VI, mantém a S0 marcada. (4) <i>pieceIds</i> sempre na ordem dos slots. (5) <b>Squad com busca exata</b> para o Main sob os buffs do time: em 31/32 a build do Top 1 já era a ótima exata sob os buffs; muda a Haze geral. (6) Skills inativas sinalizadas na atribuição, ruído de ponto flutuante arredondado, <i>piecesBySlot</i> nos membros do squad e nota do Cravo Ósseo sem dupla contagem. (7) Textos alinhados: <i>s1WeaponSource</i> com afinidades conferidas em 29/12, lista de 15 caçadores por referência única, Carve Master normalizada para Mestre da Extração, Acúmulo calibrado para Luka/Stylia/Madelyn/Rhodes e campo órfão do Luka removido. Oráculo re-rodado sobre o pool canônico: teórico 32/32 e realista 32/32 (1.056.941.279 combinações cada), subconjuntos fronteira 64/64 e matchup 32/32 — 0 divergências. Ótimos, realista, Prova S1, linha S0, Yumia sem número e schemaVersion 3 preservados.</li>
@@ -8180,8 +8211,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.76",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.76)",
+  version: "v5.77",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.77)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -16257,9 +16288,9 @@ function s1Go(action){
       S1_VIEW = null;
       switchTab("build", true, true);
       var bm = document.getElementById("build-more"); if(bm) bm.open = true;
-      var sf = document.getElementById("solver-fold"); if(sf) sf.open = true;
+      var dr = document.getElementById("drawer-restrictions"); if(dr) dr.open = true;
       setTimeout(function(){
-        var el = document.getElementById("solver-fold");
+        var el = document.getElementById("sv-essential");
         if(el && state.tab === "build") el.scrollIntoView({ block: "start" });
       }, 520);
       if(typeof svRenderResult === "function") svRenderResult();
@@ -16273,6 +16304,158 @@ document.addEventListener("click", function(ev){
   var b = ev.target && ev.target.closest ? ev.target.closest("[data-s1-go]") : null;
   if(b) s1Go(b.getAttribute("data-s1-go"));
 });
+/* ===== v5.77 — presets rápidos de cenário + badges das gavetas + faixa S1 dispensável ===== */
+var SV_SCENARIO_PRESETS = {
+  solo: { objective: "robust", uptime: "solo", bento: 0, keepsake: "80", peprofile: "1:1" },
+  coop: { objective: "robust", uptime: "coop", bento: 0, keepsake: "80", peprofile: "1:1" },
+  pico: { objective: "peak", uptime: "pico", bento: 0, keepsake: "80", peprofile: "1:1" }
+};
+function svScenarioBaseline(){
+  var cur = null;
+  document.querySelectorAll('#sv-preset-seg [data-sv-preset]').forEach(function(b){
+    if(b.classList.contains('on')) cur = b.getAttribute('data-sv-preset');
+  });
+  return cur ? SV_SCENARIO_PRESETS[cur] : SV_SCENARIO_PRESETS.pico;
+}
+function svReadScenario(){
+  return {
+    objective: (typeof Rules !== "undefined" && Rules.objective) ? Rules.objective() : "peak",
+    uptime: (document.getElementById('sv-uptime') || {}).value || "pico",
+    bento: (typeof BentoUptime !== "undefined" && BentoUptime.pct) ? BentoUptime.pct() : 0,
+    keepsake: (document.getElementById('sv-keepsake') || {}).value || "80",
+    peprofile: (document.getElementById('sv-peprofile') || {}).value || "1:1"
+  };
+}
+function svScenarioMatches(base){
+  var cur = svReadScenario();
+  return cur.objective === base.objective && cur.uptime === base.uptime &&
+    Number(cur.bento) === Number(base.bento) && String(cur.keepsake) === String(base.keepsake) &&
+    cur.peprofile === base.peprofile;
+}
+function svSyncScenarioPreset(){
+  var seg = document.getElementById('sv-preset-seg');
+  if(!seg) return;
+  var matched = null;
+  Object.keys(SV_SCENARIO_PRESETS).forEach(function(k){
+    if(svScenarioMatches(SV_SCENARIO_PRESETS[k])) matched = k;
+  });
+  seg.querySelectorAll('[data-sv-preset]').forEach(function(b){
+    var on = b.getAttribute('data-sv-preset') === matched;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var custom = document.getElementById('sv-preset-custom');
+  if(custom) custom.hidden = !!matched;
+}
+function svApplyScenarioPreset(name){
+  var p = SV_SCENARIO_PRESETS[name];
+  if(!p) return;
+  if(typeof Rules !== "undefined" && Rules.setObjective) Rules.setObjective(p.objective);
+  var up = document.getElementById('sv-uptime');
+  if(up){ up.value = p.uptime; up.dispatchEvent(new Event('change', { bubbles: true })); }
+  if(typeof BentoUptime !== "undefined" && BentoUptime.set) BentoUptime.set(p.bento);
+  var ks = document.getElementById('sv-keepsake');
+  if(ks){ ks.value = p.keepsake; ks.dispatchEvent(new Event('change', { bubbles: true })); }
+  var pe = document.getElementById('sv-peprofile');
+  if(pe){ pe.value = p.peprofile; pe.dispatchEvent(new Event('change', { bubbles: true })); }
+  svSyncScenarioPreset();
+  syncDrawerBadges();
+}
+function initScenarioPresets(){
+  var seg = document.getElementById('sv-preset-seg');
+  if(seg){
+    seg.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-sv-preset]');
+      if(!b) return;
+      svApplyScenarioPreset(b.getAttribute('data-sv-preset'));
+    });
+  }
+  var tab = document.getElementById('tab-build');
+  if(tab){
+    tab.addEventListener('change', function(){ svSyncScenarioPreset(); syncDrawerBadges(); });
+    tab.addEventListener('click', function(){ setTimeout(syncDrawerBadges, 0); });
+  }
+  svSyncScenarioPreset();
+  syncDrawerBadges();
+  (function(){
+    var KEY = "mho.s1banner.v1";
+    var banner = document.getElementById('s1-banner');
+    if(!banner) return;
+    try{ if(localStorage.getItem(KEY) === "off") banner.style.display = "none"; }catch(e){}
+    var btn = document.getElementById('s1-banner-dismiss');
+    if(btn) btn.addEventListener('click', function(){
+      banner.style.display = "none";
+      try{ localStorage.setItem(KEY, "off"); }catch(e){}
+    });
+  })();
+}
+function syncDrawerBadges(){
+  var d1 = document.getElementById('d1-count'), s1 = document.getElementById('d1-sum');
+  if(d1){
+    var n1 = 0, parts1 = [];
+    if(typeof Rules !== "undefined"){
+      var req = Rules.required ? Rules.required() : null;
+      var reqN = Array.isArray(req) ? req.length : Object.keys(req || {}).length;
+      if(reqN){ n1 += reqN; parts1.push(reqN + (reqN === 1 ? ' exigência' : ' exigências')); }
+      var md = Rules.minDef ? Rules.minDef() : 0;
+      if(md){ n1 += 1; parts1.push('defesa mín. ' + md); }
+    }
+    if(typeof SkillBan !== "undefined" && SkillBan.list){
+      var bc = SkillBan.list().length;
+      if(bc){ n1 += bc; parts1.push(bc + (bc === 1 ? ' habilidade excluída' : ' habilidades excluídas')); }
+    }
+    if(typeof svState !== "undefined" && svState){
+      ['stun', 'tremor', 'para'].forEach(function(t){
+        var el = document.getElementById('sv-trap-' + t);
+        var v = el ? Number(el.value || 0) : 0;
+        if(v > 0){ n1 += 1; parts1.push('resistência ' + t + ' Lv' + v + '+'); }
+      });
+      if(svState.monster){ n1 += 1; parts1.push('monstro: ' + svState.monster); }
+      if(svState.weakness){ n1 += 1; parts1.push('fraqueza ★3 ' + svState.weakness); }
+    }
+    d1.textContent = n1 ? '(' + n1 + ')' : '';
+    if(s1) s1.textContent = parts1.length ? parts1.join(' · ') : '';
+  }
+  var d2 = document.getElementById('d2-count'), s2 = document.getElementById('d2-sum');
+  if(d2){
+    var n2 = 0, parts2 = [];
+    var base = svScenarioBaseline(), cur = svReadScenario();
+    if(cur.objective !== base.objective){ n2 += 1; parts2.push('objetivo ' + (cur.objective === 'robust' ? 'robusto' : 'pico')); }
+    if(cur.uptime !== base.uptime){ n2 += 1; parts2.push('uptime ' + cur.uptime); }
+    if(Number(cur.bento) !== Number(base.bento)){ n2 += 1; parts2.push('Fã de Marmita ' + cur.bento + '%'); }
+    if(String(cur.keepsake) !== String(base.keepsake)){ n2 += 1; parts2.push('Keepsake ' + cur.keepsake); }
+    if(cur.peprofile !== base.peprofile){ n2 += 1; parts2.push('físico×elemental ' + cur.peprofile); }
+    var mn = 0;
+    try{ if(typeof MyNumbers !== "undefined" && typeof state !== "undefined" && state.hunter) mn = Object.keys(MyNumbers.get(state.hunter) || {}).length; }catch(e){ mn = 0; }
+    if(mn){ n2 += 1; parts2.push('meus números'); }
+    var gf = document.getElementById('sv-goldenfood');
+    if(gf && gf.checked){ n2 += 1; parts2.push('comida dourada'); }
+    var beads = 0;
+    ['sv-bead1-skill', 'sv-bead2-skill'].forEach(function(id){ var el = document.getElementById(id); if(el && el.value) beads += 1; });
+    if(beads){ n2 += beads; parts2.push(beads + (beads === 1 ? ' bead' : ' beads')); }
+    var ea = document.getElementById('sv-extaff');
+    if(ea && Number(ea.value)){ n2 += 1; parts2.push('afinidade externa +' + ea.value + '%'); }
+    d2.textContent = n2 ? '(' + n2 + ')' : '';
+    if(s2) s2.textContent = parts2.length ? parts2.join(' · ') : '';
+  }
+  var d3 = document.getElementById('d3-count'), s3 = document.getElementById('d3-sum');
+  if(d3){
+    var n3 = 0, parts3 = [];
+    if(typeof svState !== "undefined" && svState && typeof SLOTS !== "undefined"){
+      var locks = SLOTS.filter(function(s){ return !!svState.locks[s]; }).length;
+      if(locks){ n3 += locks; parts3.push(locks + (locks === 1 ? ' peça travada' : ' peças travadas')); }
+      if(svState.excludedMonsters && svState.excludedMonsters.length){
+        n3 += svState.excludedMonsters.length;
+        parts3.push(svState.excludedMonsters.length + ' monstros excluídos');
+      }
+    }
+    var ow = document.getElementById('ow-on');
+    if(ow && ow.checked){ n3 += 1; parts3.push('só peças que tenho'); }
+    d3.textContent = n3 ? '(' + n3 + ')' : '';
+    if(s3) s3.textContent = parts3.length ? parts3.join(' · ') : '';
+  }
+}
+
 
 /* ============ TELA 1: GRADE COM FILTROS E ORDENAÇÃO ============ */
 function renderGrid(){
@@ -18797,7 +18980,7 @@ function svBuildMonsterChips(filterText){
 }
 function svInit(){
   var sel = document.getElementById('sv-hunter');
-  sel.innerHTML = '<option value=""' + (!svState.hunter ? ' selected' : '') + '>Escolher caçador…</option>' +
+  if(sel) sel.innerHTML = '<option value=""' + (!svState.hunter ? ' selected' : '') + '>Escolher caçador…</option>' +
     HUNTERS.map(function(h){
     return '<option value="' + h.id + '"' + (h.id === svState.hunter ? ' selected' : '') +
       (h.noDamage ? ' disabled' : '') + '>' +
@@ -18806,6 +18989,7 @@ function svInit(){
   }).join('');
   svBuildLockSelects();
   svBuildMonsterChips('');
+  initScenarioPresets();
   svSyncModeButtons();
   svResetWeakness(true);
   svSyncWeapon();
@@ -18832,7 +19016,7 @@ function svInit(){
       svRunDeferred();
     });
   }
-  sel.addEventListener('change', function(){
+  if(sel) sel.addEventListener('change', function(){
     S1_VIEW = null;
     svState.hunter = sel.value || null;
     state.hunter = sel.value || null;
@@ -19920,8 +20104,8 @@ function renderSolver(){
     svState.mode = state.mode;
     svState.weapon = state.weapon || null;
     svState.element = state.element || null;
-    document.getElementById('sv-hunter').value = svState.hunter;
-    svSyncSelectBtn(document.getElementById('sv-hunter'));
+    var hs = document.getElementById('sv-hunter');
+    if(hs){ hs.value = svState.hunter; svSyncSelectBtn(hs); }
     svSyncModeButtons();
     svSyncWeapon();
     svResetWeakness(false);
@@ -22597,6 +22781,7 @@ var FilterUI = (function(){
     });
     BuildRules.onChange(function(){
       BuildStore.onRulesChange(state.hunter); state.teamIds = null; renderOwnedList(); render(); refreshAll();
+      if(typeof syncDrawerBadges === "function") syncDrawerBadges();
     });
     BuildStore.onUpdate(function(){ render(); refreshAll(); });
     if(BuildRules.isActive()) BuildStore.onRulesChange(state.hunter);
@@ -24620,6 +24805,7 @@ function buildMhoExportPayload(){
         "Visagem derivada referencia visageCoreId/visageInkId de catalog.visages; o texto é gerado da mesma fonte dos caçadores.",
         "Peças equivalentes PT-BR/EN trazem aliasOf; namePt/nameEn só com nome publicado no mesmo grau — sem fonte ou grau diferente, o outro idioma é null.",
         "v5.76: afinidade serializada com 2 casas em matchup/optimals/optimalRealistic (recalculada da build com roundMetric(aff, 2) — o precomputado guardava 1 casa e perdia a fração da arma: arkaya Deviljho apex 12,2 → 12,15 com arma 3,15; frontier já preservava 2 casas). condition.heavySkillsPresent propaga inactive: true das skills que attribution.skills marca inactive (gatilho de arma/modo desligado no contexto — ex.: Defesa Ofensiva em haze|geral|comfort e madelyn|radiant|comfort, armas Duplas-lâminas/Arco), com o gatekeeper conferindo a coerência. Nenhum dano, build ou preset mudou; Oráculo não re-rodado (ajuste de serialização). Biblioteca de Escolhas UX aplicada na organização da tela (hierarquia, 1 ação primária, número com contexto, fonte mínima de rótulo) sem tocar em números. Premissa da ordem Reforço de Vida vs Surto Lv3 mantida — checagem em jogo, não correção.",
+        "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "Auditoria #12 (v5.75): modelo de EHP refeito — Reforço de Vida soma +10/+20/+30 de Vida máxima antes do corte percentual do Surto, o +50 de defesa da Desesperança protege só o trecho da barra até 61 de Vida e Bênção entra pelo valor esperado da redução (Lv1 3,75%, Lv2 7,5%, Lv3 12,5%, Lv4 15%, Lv5 24%; meta.solverConfig.ehpModel). Critério de comfort novo (meta.solverConfig.comfortCriterion, condition.comfortBasis): sem Desesperança e sem Surto; ou removeu a Desesperança do máximo ou caiu o nível de Surto vs máximo com EHP maior que o do máximo; ou EHP pelo menos 5% maior que o do máximo (máximo com Desesperança ou Surto) — os quatro casos \"+2 de defesa\" da v5.74 (haze|geral, luxheart|radiant, fated|geral, fated|radiant) perderam o status e trocaram de build. Comfort mudou em 7/32 (fated geral/radiante, haze geral, raya geral/radiante, ryunosuke radiante, luxheart radiante; vias: 30 remoção/queda, 1 sem Desesperança/Surto, 1 EHP +5%); noHeavy não trocou de build em nenhum dos 32, só o EHP recalculado; nenhum dano máximo mudou e o teto de perda de 3% passou a cobrir 23/32 (antes 26/32). maxEhp conferido: é o EHP genuíno do glass cannon (Surto Lv3 corta a Vida para 40–44), agora com Reforço de Vida somado (keres|geral 448 → 493, luka|geral 446 → 464, midori|radiant 449 → 494). skills[] do matchup ordenadas por nível desc, nome asc; auditExport ganhou FRONTIER_COMFORT_CRITERION e MATCHUP_SKILLS_ORDER; types.ts sincronizado (acumuloRule, canonicalPool, comfortCriterion, ehpModel, comfortBasis; buddy órfão removido). Oráculo re-rodado de uma vez (teórico 32/32, realista 32/32, fronteira 64/64, matchup 32/32, 0 divergências) com os quatro carimbos alinhados.",
         "Motor do auditor portado (v5.74): buildCanonicalPool/getCanonicalBuildKey (pool canônico de 273 peças e identidade física da fronteira), canonicalizeSlotOrder/roundMetric (pieceIds na ordem de slots, sem ruído de ponto flutuante), resolveBestMatchupConfig/buildSharedS1WeaponIndex (Predestinado testa todas as fraquezas, visagem do elemento ativo, arma S1 compartilhada por tipo/elemento fora do pre-s1), reoptimizeSquadMainExact/pruneSlotPareto (fallback exato do Main no squadCross, sem busca local de 1 peça) e auditExport como segunda camada do validateMhoExport (erro barra o download com ruleId/path/fixHint). Constantes reconciliadas contra o catálogo: visagens por elemento conferidas, sinônimos EN→PT conferidos, Acúmulo calibrado nos 16 caçadores. As 14 entradas do Predestinado em arma S0 fora do pre-s1 (Raio 4, Dragão 8, Gelo 2) não têm Fuzilarco Pesado S1 R15 publicado para o par — S0 marcada e justificada. Nenhum dano, build ou preset mudou em relação à v5.73; Oráculo re-rodado sobre o pool canônico (teórico 32/32, realista 32/32, 0 divergências) e auditExport no export completo com 0 erros.",
         "Auditorias #10/#11 (v5.73): pool de busca canônico de 273 peças (294 equipáveis de 296 do catálogo; 21 clones S1 com habilidades idênticas à base R14 fora da busca, 6 aliases de habilidades vazias mantidos como peças distintas sem herdar stats — coverage.canonicalPoolPieces); comfort da fronteira sem Desesperança/Surto ou com EHP maior que o do máximo (condition.surtoLevel/ehp, maxEhp por entrada), distinção física por canonicalId e noHeavy referenciando o comfort quando ele já é livre de condicionais pesados; Predestinado no matchup com visagem do elemento ativo, arma S1 compartilhada por (tipo, elemento) fora do pre-s1 onde há stats publicados (Água: Radiant Dual Threat R15) e todas as fraquezas publicadas testadas; pieceIds na ordem canônica de slots; squadCross com busca exata pré-calculada do Main sob os buffs do esquadrão (mainReoptimized só quando o candidato exato muda a build — 31/32 já eram ótimos sob os buffs); attribution.skills com inactive/inactiveNote no contexto; affinity/passiveMult arredondados; piecesBySlot em squadCross.members[]; s1WeaponSource com ataque/elemento/afinidade reais conferidos em 29/12/2026 (nomes VI+R15 como publicados); matchup.weaponNote referenciando weapons.s1WeaponHunters (15 caçadores); Carve Master normalizada para Mestre da Extração; Acúmulo de Energização calibrado para luka/stylia/madelyn/rhodes; campo órfão luka.geral.buddy removido; Oráculo re-rodado sobre o pool canônico: teórico 32/32 e realista 32/32 (1.056.941.279 combinações cada), fronteira 64/64 e matchup 32/32 nos subconjuntos — 0 divergências. A validação pré-export cobre cada regra nova.",
