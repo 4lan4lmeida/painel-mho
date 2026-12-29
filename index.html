@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.78)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.79)</title>
     <script>
       (function(){
         try{
@@ -886,10 +886,43 @@ details.sb-fold .sb-block { background: transparent; border: 0; padding: 6px 0 2
 .drawer-body { display: grid; gap: 16px; }
 .drawer-body h4 { margin: 0 0 8px; }
 .drawer-body > .sb-fold { margin-top: 0; }
-.drawer-sum { flex: 1 1 auto; min-width: 0; font-size: .82rem; font-weight: 400; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer-sum { flex: 1 1 auto; min-width: 0; display: flex; font-size: .82rem; font-weight: 400; color: var(--muted-foreground); }
 .drawer-title { flex: 0 0 auto; white-space: nowrap; }
 /* v5.78 — status do Solver e linha de alvo: secundário escuro legível no pergaminho nos dois temas */
 #sv-status, #sv-target-note { color: #65502e; }
+
+/* v5.79 — copy enxuta (frente C): chips ativos, popovers ?, segmented mobile, tabela Intervalo sem quebra de dígito */
+.cmptable td.num { white-space: nowrap; min-width: 64px; }
+.sv-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; min-height: 0; }
+.sv-chips-line { font-size: .88rem; color: var(--muted-foreground); }
+.sv-chip { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--border); background: var(--surface-card); color: var(--text-primary); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: .85rem; font-weight: 600; line-height: 1.3; }
+.sv-chip.amb { background: color-mix(in srgb, #b45309 10%, var(--surface-card)); border-color: color-mix(in srgb, #b45309 45%, transparent); }
+.sv-chip.cyan { background: color-mix(in srgb, #0e7490 10%, var(--surface-card)); border-color: color-mix(in srgb, #0e7490 45%, transparent); }
+.sv-chip button { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: none; background: transparent; color: inherit; font-size: .9rem; line-height: 1; cursor: pointer; border-radius: 50%; padding: 0; }
+.sv-chip button:hover { background: rgba(0,0,0,.08); }
+.sv-chips-more, .sv-chips-clear { font-size: .85rem; font-weight: 700; }
+.help-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; min-width: 22px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-card); color: var(--muted-foreground); font-size: .8rem; font-weight: 700; cursor: pointer; vertical-align: -5px; margin-left: 6px; padding: 0; }
+.sv-popover { position: fixed; z-index: 70; max-width: min(92vw, 340px); max-height: min(70vh, 420px); overflow: auto; background: var(--surface-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-lift); padding: 12px 14px; }
+.sv-popover h4 { margin: 0 0 6px; font-size: .95rem; }
+.sv-popover p { margin: 0; font-size: .88rem; line-height: 1.5; }
+.sv-linkbtn { background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+.sv-status-sub { display: block; font-size: .85rem; color: var(--muted-foreground); margin-top: 2px; }
+.tag-auto { font-size: .72rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 7px; white-space: nowrap; margin-left: 6px; vertical-align: middle; }
+.dirty-badge { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--bad); border: 1px solid var(--bad); border-radius: 999px; padding: 2px 9px; margin: 0 0 8px; }
+#sv-undo { position: fixed; left: 50%; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), 0px)); z-index: 65; transform: translate(-50%, 16px) scale(.96); opacity: 0; pointer-events: none; background: var(--snackbar-bg); color: var(--snackbar-ink); border-radius: var(--radius-md); padding: 10px 12px 10px 18px; font-weight: 500; font-size: .94rem; box-shadow: var(--shadow-lift); transition: transform var(--motion-med) var(--motion-ease), opacity var(--motion-med) var(--motion-ease); display: flex; gap: 12px; align-items: center; max-width: min(92vw, 480px); }
+#sv-undo.show { transform: translate(-50%, 0) scale(1); opacity: 1; pointer-events: auto; }
+#sv-undo button { background: transparent; border: 1px solid currentColor; color: inherit; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+#sv-mobile-switch { display: none; }
+.drawer-sum { flex: 1 1 auto; min-width: 0; display: flex; font-size: .82rem; font-weight: 400; color: var(--muted-foreground); }
+.sum-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sum-rest { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 700px) {
+  #sv-mobile-switch { display: flex; margin-bottom: 12px; }
+  #tab-build.sv-mobile-solver #build-detail, #tab-build.sv-mobile-solver #build-compare, #tab-build.sv-mobile-solver #build-empty, #tab-build.sv-mobile-solver #b-presets-fold, #tab-build.sv-mobile-solver #b-weapon, #tab-build.sv-mobile-solver #build-status, #tab-build.sv-mobile-solver #build-content, #tab-build.sv-mobile-solver #sv-result { display: none; }
+  #tab-build.sv-mobile-build #sv-essential, #tab-build.sv-mobile-build #drawer-restrictions, #tab-build.sv-mobile-build #drawer-numbers, #tab-build.sv-mobile-build #drawer-inventory { display: none; }
+  #sv-chips { position: sticky; bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 0px)); z-index: 40; background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; box-shadow: var(--shadow-lift); margin-bottom: 12px; }
+}
+
 #tab-build details.fold > summary .sum-count { flex: 0 0 auto; }
 #build-nav details.sb-fold { flex: 1 1 100%; margin: 2px 0 0; }
 #build-nav details.sb-fold > summary { cursor: pointer; font-weight: 600; }
@@ -6239,13 +6272,7 @@ section > .sub { opacity: 1; }
     <!-- TELA 1: CAÇADORES -->
     <section id="tab-cacadores" role="tabpanel" aria-labelledby="tabbtn-cacadores">
       <div class="panel s1-banner s1-slim" id="s1-banner">
-        <p><b>Temporada 1</b> — Yumia, presets S1 e monstros novos no Solver.</p>
-        <div class="s1-actions" style="margin-top:0;">
-          <button type="button" class="btn-primary" data-s1-go="build:yumia">Build da Yumia</button>
-          <button type="button" class="btn-soft btn-tertiary" data-s1-go="presets:Temporada 1">Presets S1</button>
-          <button type="button" class="btn-soft btn-tertiary" data-s1-go="time">Time S1</button>
-          <button type="button" class="btn-soft btn-tertiary" id="s1-banner-btn">Calendário</button>
-        </div>
+        <p>Temporada 1 ativa: regras S0 expiradas e Yumia adicionada. <a href="#" data-s1-go="season">Ver S1</a></p>
         <button type="button" class="btn-soft s1-dismiss" id="s1-banner-dismiss" aria-label="Dispensar aviso da Temporada 1">×</button>
       </div>
       </div>
@@ -6256,14 +6283,19 @@ section > .sub { opacity: 1; }
     </section>
 
     <!-- TELA 2: MELHOR BUILD -->
-    <section id="tab-build" role="tabpanel" aria-labelledby="tabbtn-build" hidden>
+    <section id="tab-build" role="tabpanel" aria-labelledby="tabbtn-build" class="sv-mobile-build" hidden>
+      <div class="seg" id="sv-mobile-switch" role="group" aria-label="Alternar entre resultado e controles do Solver">
+        <button type="button" id="sv-view-build" class="on" aria-pressed="true">Build</button>
+        <button type="button" id="sv-view-solver" aria-pressed="false">Solver</button>
+      </div>
       <div class="build-nav panel" id="build-nav">
         <div class="bn-sel">
-          <select id="b-quick-hunter" aria-label="Trocar caçador rapidamente"></select>
+          <label for="b-quick-hunter">Caçador</label>
+          <select id="b-quick-hunter" aria-label="Escolher caçador"></select>
         </div>
         <div class="bn-arrows">
-          <button type="button" class="btn-soft btn-tertiary" id="b-prev-hunter" aria-label="Caçador anterior">← Anterior</button>
-          <button type="button" class="btn-soft btn-tertiary" id="b-next-hunter" aria-label="Próximo caçador">Próximo →</button>
+          <button type="button" class="btn-soft btn-tertiary" id="b-prev-hunter" aria-label="Caçador anterior">←</button>
+          <button type="button" class="btn-soft btn-tertiary" id="b-next-hunter" aria-label="Próximo caçador">→</button>
           <button type="button" class="btn-soft btn-tertiary" id="b-copy-build">Copiar build</button>
         </div>
         <details class="sb-fold">
@@ -6271,9 +6303,9 @@ section > .sub { opacity: 1; }
         <div class="sb-block">
           <div class="sb-row">
             <select id="pf-select" aria-label="Perfil de filtro"></select>
-            <button type="button" class="btn-soft" id="pf-apply">Aplicar</button>
-            <button type="button" class="btn-soft" id="pf-save">Salvar atual…</button>
-            <button type="button" class="btn-soft" id="pf-del">Excluir</button>
+            <button type="button" class="btn-soft" id="pf-apply">Aplicar perfil</button>
+            <button type="button" class="btn-soft" id="pf-save">Salvar regras atuais…</button>
+            <button type="button" class="btn-soft" id="pf-del">Excluir perfil</button>
           </div>
           <div class="sb-row" id="pf-name-row" hidden>
             <div class="field"><label class="field-label" for="pf-name">Nome do perfil</label>
@@ -6295,7 +6327,7 @@ section > .sub { opacity: 1; }
       <div class="empty-state" id="build-empty" hidden>
         <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.8 2.5 2.3 2.5 4.6"/></svg></div>
         <h3>Nenhum caçador selecionado</h3>
-        <p>Escolha um caçador para ver a build.</p>
+        <p>Escolha um caçador para montar a build</p>
         <button type="button" class="btn-primary" id="build-empty-go">Escolher caçador</button>
       </div>
       <details class="fold" id="build-more">
@@ -6305,6 +6337,7 @@ section > .sub { opacity: 1; }
         <div id="b-presets-body"></div>
       </details>
       <div id="b-weapon"></div>
+      <span class="dirty-badge" id="build-dirty" hidden>Build desatualizada</span>
       <div class="optstatus empty" id="build-status" role="status" aria-live="polite"></div>
       <div id="build-content" hidden>
         <div class="buildgrid ord-grid" id="build-body">
@@ -6350,48 +6383,49 @@ section > .sub { opacity: 1; }
 
     <!-- SOLVER (unificado com a Melhor build) — v5.77: camada essencial + 3 gavetas -->
         <div class="panel" id="sv-essential">
-          <h3>Resolver build</h3>
-      <p class="sub" style="color:var(--muted-foreground);margin:0 0 16px;max-width:65ch;">Busca exata da melhor build, em segundo plano — mesmo caçador da ficha acima. Pool: 245 peças R14 + 51 peças S1 R15–17 (49 equipáveis); visagem: melhor combinação núcleo + tinta publicada para o elemento e a arma, com a condição de cada efeito na ficha.</p>
+          <h3>Solver</h3>
           <div class="sv-presets">
-            <span class="sv-presets-label">Cenário rápido</span>
-            <div class="seg" role="group" aria-label="Cenário rápido" id="sv-preset-seg">
-              <button type="button" data-sv-preset="solo" aria-pressed="false">Solo realista</button>
-              <button type="button" data-sv-preset="coop" aria-pressed="false">Coop 4p</button>
-              <button type="button" data-sv-preset="pico" class="on" aria-pressed="true">Teto teórico</button>
+            <span class="sv-presets-label">Cenário <button type="button" class="help-btn" data-pop="scenario" aria-label="Como funciona Cenários rápidos">?</button></span>
+            <div class="seg" role="group" aria-label="Cenário" id="sv-preset-seg">
+              <button type="button" data-sv-preset="solo" aria-pressed="false" title="Objetivo robusto, uptime Solo, Fã de Marmita 0%, Keepsake 80, 1:1.">Solo realista</button>
+              <button type="button" data-sv-preset="coop" aria-pressed="false" title="Objetivo robusto, uptime Coop 4p, Fã de Marmita 0%, Keepsake 80, 1:1.">Coop 4p</button>
+              <button type="button" data-sv-preset="pico" class="on" aria-pressed="true" title="Objetivo dano máximo, uptime Pico, Fã de Marmita 0%, Keepsake 50, 1:1.">Teto teórico</button>
             </div>
             <span class="sv-preset-custom" id="sv-preset-custom" hidden>Personalizado</span>
           </div>
           <div class="sv-essential-grid">
           <div class="sv-field" style="margin-top:12px;">
-            <label>Modo</label>
-            <div class="seg" role="group" aria-label="Modo do Solver">
-              <button id="sv-geral" type="button" class="on" aria-pressed="true">Monstro normal</button>
-              <button id="sv-radiant" type="button" aria-pressed="false">Monstro Radiante</button>
+            <label>Alvo</label>
+            <div class="seg" role="group" aria-label="Alvo">
+              <button id="sv-geral" type="button" class="on" aria-pressed="true">Normal</button>
+              <button id="sv-radiant" type="button" aria-pressed="false">Radiante</button>
             </div>
           </div>
           <div class="sv-field" style="margin-top:12px;">
-            <label for="sv-window">Janela de conteúdo (cronograma)</label>
+            <label for="sv-window">Janela <button type="button" class="help-btn" data-pop="window" aria-label="Como funciona Janela de conteúdo">?</button></label>
             <select id="sv-window">
               <option value="completo" selected>Catálogo completo</option>
-              <option value="atual">Atual — segunda onda (live)</option>
-              <option value="pre-s1">Pré-S1 — só R14</option>
-              <option value="apex">Apex — R14 + S1 até Apex</option>
+              <option value="atual">Live (2ª onda)</option>
+              <option value="pre-s1">Pré-S1 (só R14)</option>
+              <option value="apex">Apex (até R15)</option>
               <option value="r16">R16</option>
-              <option value="r17">R17 — R15–17 até o gear final</option>
+              <option value="r17">R17 (final)</option>
             </select>
             <p class="xsub" id="sv-window-note" style="margin:6px 0 0;">A janela restringe o pool às peças que existem nela, pelas ondas do catálogo.</p>
+            <p class="xsub" id="sv-window-warn" style="margin:6px 0 0;" hidden>Datas de R16/R17 divergem entre fontes. <a href="#" data-s1-go="season">Ver cronograma</a></p>
           </div>
           </div>
+          <div class="sv-chips-bar" id="sv-chips" aria-live="polite"></div>
           <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-primary" id="sv-run" type="button" style="flex:1 1 180px;">Resolver build</button>
             <button class="btn-soft" id="sv-cancel" type="button" hidden>Cancelar</button>
           </div>
           <div class="sv-prog" id="sv-prog" hidden><i id="sv-prog-bar"></i></div>
-          <p class="empty" id="sv-status" style="margin:12px 0 0;" role="status" aria-live="polite">Escolha um caçador para resolver a build.</p>
+          <p class="empty" id="sv-status" style="margin:12px 0 0;" role="status" aria-live="polite">Escolha um caçador para montar a build</p>
         </div>
 
         <details class="fold" id="drawer-restrictions">
-          <summary><span class="drawer-title">Restrições e matchup</span> <span class="sum-count" id="d1-count"></span><span class="drawer-sum" id="d1-sum"></span></summary>
+          <summary><span class="drawer-title">Restrições e matchup</span> <span class="sum-count" id="d1-count"></span><span class="drawer-sum" id="d1-sum"><span class="sum-name" id="d1-sum-name"></span><span class="sum-rest" id="d1-sum-rest"></span></span></summary>
           <div class="drawer-body">
         <div class="sb-chips" id="sb-chips"><span id="sb-chip-list"></span><p class="sb-status" id="sb-status" role="status" aria-live="polite"></p></div>
             <div>
@@ -6408,7 +6442,7 @@ section > .sub { opacity: 1; }
           </div>
           <p class="xsub" id="sv-weapon-note" style="margin:6px 0 0;"></p>
           <div class="sv-field" style="margin-top:12px;">
-            <label for="sv-weak">Fraqueza ★3 do alvo</label>
+            <label for="sv-weak">Fraqueza ★3 do alvo <span class="tag-auto" id="sv-weak-auto" hidden>Automático</span></label>
             <select id="sv-weak">
               <option value="Fogo">Fogo</option>
               <option value="Raio" selected>Raio</option>
@@ -6416,11 +6450,12 @@ section > .sub { opacity: 1; }
               <option value="Gelo">Gelo</option>
               <option value="Dragão">Dragão</option>
             </select>
+            <p class="xsub" id="sv-weak-note" style="margin:6px 0 0;">Escolha manual se o monstro não tem fraqueza ★3.</p>
           </div>
           <div class="sv-field" style="margin-top:12px;">
-            <label for="sv-monster">Monstro-alvo (matchup)</label>
+            <label for="sv-monster">Monstro-alvo <button type="button" class="help-btn" data-pop="monster" aria-label="Como funciona Monstro-alvo">?</button></label>
             <select id="sv-monster"><option value="" selected>Sem monstro — geral/Radiante</option></select>
-            <p class="xsub" id="sv-monster-note" style="margin:6px 0 0;">Monstros da Temporada 1 com fraqueza publicada: escolher um ajusta a fraqueza ★3, o modo e a razão físico/elemental (premissa do painel — sem tabela de hitzone publicada).</p>
+            <p class="xsub" id="sv-monster-note" style="margin:6px 0 0;">Preenche fraqueza ★3, modo e razão físico/elemental.</p>
           </div>
             </div>
           <div style="margin-top:12px;">
@@ -6447,8 +6482,9 @@ section > .sub { opacity: 1; }
         </div>
         <div class="sb-block">
           <div class="sb-row">
-            <div class="field"><label class="field-label" for="rq-def">Defesa mínima (soma das 5 peças)</label>
-            <input type="number" enterkeyhint="done" autocomplete="off" id="rq-def" min="0" step="10" inputmode="numeric" placeholder="ex.: 500" /></div>
+            <div class="field"><label class="field-label" for="rq-def">Defesa mínima</label>
+            <input type="number" enterkeyhint="done" autocomplete="off" id="rq-def" min="0" step="10" inputmode="numeric" placeholder="Ex.: 620" />
+            <p class="xsub" style="margin:4px 0 0;">Corta as builds abaixo do valor mínimo.</p></div>
             <small id="rq-def-hint"></small>
           </div>
         </div>
@@ -6464,14 +6500,14 @@ section > .sub { opacity: 1; }
         <div class="sb-actions">
           <button type="button" class="btn-soft" id="sb-reset">Restaurar padrão</button>
           <button type="button" class="btn-soft" id="sb-clear">Incluir todas</button>
-          <button type="button" class="btn-soft" id="sb-clearrules">Limpar regras</button>
+          <button type="button" class="btn-soft" id="sb-clearrules" hidden>Limpar restrições</button>
         </div>
           <p class="empty" style="margin:12px 0 0;" id="sv-ban-note">As regras da build valem aqui.</p>
           </div>
         </details>
 
         <details class="fold" id="drawer-numbers">
-          <summary><span class="drawer-title">Meus números e cálculo</span> <span class="sum-count" id="d2-count"></span><span class="drawer-sum" id="d2-sum"></span></summary>
+          <summary><span class="drawer-title">Meus números e cálculo</span> <span class="sum-count" id="d2-count"></span><span class="drawer-sum" id="d2-sum"><span class="sum-name" id="d2-sum-name"></span><span class="sum-rest" id="d2-sum-rest"></span></span></summary>
           <div class="drawer-body">
             <div>
               <h3 style="margin-top:18px;">Meus números</h3>
@@ -6479,12 +6515,12 @@ section > .sub { opacity: 1; }
               <div class="sv-field">
                 <label for="my-gear">Rank de gear</label>
                 <select id="my-gear">
-                  <option value="R14">R14 (máximo)</option>
-                  <option value="R11">R11</option>
+                  <option value="R14">R14 (atual)</option>
+                  <option value="R11">R11 (base)</option>
                 </select>
               </div>
               <div class="sv-field" style="margin-top:10px;">
-                <label for="my-apex">Arma do Ápice?</label>
+                <label for="my-apex">Arma do Ápice <button type="button" class="help-btn" data-pop="apex" aria-label="Como funciona Arma do Ápice">?</button></label>
                 <select id="my-apex">
                   <option value="sim">Sim, tenho</option>
                   <option value="nao">Não tenho</option>
@@ -6492,50 +6528,52 @@ section > .sub { opacity: 1; }
                 <p class="xsub" style="margin:4px 0 0;">Só troca a base da arma no recálculo — <b>não aplica a Maestria Apex da Temporada 0</b> (expirou na Temporada 1: ×1, 0% no cálculo).</p>
               </div>
               <div class="simgrid" style="margin-top:12px;">
-                <div class="sv-field"><label for="my-atk">Ataque da arma</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-atk" min="0" step="1" inputmode="numeric" /></div>
+                <div class="sv-field"><label for="my-atk">ATK base</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-atk" min="0" step="1" inputmode="numeric" /></div>
                 <div class="sv-field"><label for="my-elem">Elemento da arma</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-elem" min="0" step="1" inputmode="numeric" /></div>
                 <div class="sv-field"><label for="my-aff">Afinidade total (%)</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-aff" min="-100" max="100" step="1" inputmode="numeric" /></div>
               </div>
               <div id="b-mynumbers" style="margin-top:10px;"></div>
-              <button type="button" class="btn-soft" id="my-reset" style="margin-top:10px;">Restaurar números base</button>
+              <button type="button" class="btn-soft" id="my-reset" style="margin-top:10px;" hidden>Restaurar base</button>
             </div>
         <div class="sb-block">
           <h4>Objetivo</h4>
-          <label class="sb-item"><input type="radio" name="obj" value="peak" /><span>Dano máximo (pico)</span></label>
-          <label class="sb-item"><input type="radio" name="obj" value="robust" /><span>Build robusta (estável em vários cenários)</span></label>
+          <label class="sb-item"><input type="radio" name="obj" value="peak" /><span>Dano máximo</span></label>
+          <label class="sb-item"><input type="radio" name="obj" value="robust" /><span>Build robusta</span></label>
         </div>
           <div class="simctrl" style="margin-top:16px;">
-            <label for="sv-bento"><span>Fã de Marmita — uptime do buff</span><span id="sv-bento-val">0% (desligado)</span></label>
+            <label for="sv-bento"><span>Fã de Marmita <button type="button" class="help-btn" data-pop="bento" aria-label="Como funciona Fã de Marmita">?</button></span><span id="sv-bento-val">0% (desligado)</span></label>
             <input type="range" id="sv-bento" min="0" max="100" step="5" value="0" aria-describedby="sv-bento-note" />
+            <p class="xsub" id="sv-bento-note" style="margin:4px 0 0;">Desligado por padrão (buff de 30 s). Recalcula o painel.</p>
           </div>
-          <details class="mini-fold"><summary>Por que o padrão é desligado?</summary><p class="xsub" id="sv-bento-note">O jogo não bane o Fã de Marmita: ele é um buff condicional (comer em combate, 30 s; Lv7: +31% de dano e +50 de Ataque Elemental). Como no mhobuilds, o padrão é <b>desligado (0%)</b> porque o uptime real é baixo e incerto. Suba o uptime para o Solver considerá-lo — o efeito entra proporcional ao uptime, nunca como bônus permanente assumido. Vale para o painel inteiro (builds e time recalculam junto). Exceção: o Ryunosuke dispara o efeito com as próprias skills de comer, então o uptime real dele tende a ser maior.</p></details>
           <details class="mini-fold sv-advanced">
             <summary>Ajustes avançados</summary>
             <div style="margin-top:6px;">
             <div class="sv-field">
-              <label for="sv-extaff">Afinidade externa (%)</label>
+              <label for="sv-extaff">Afinidade externa <button type="button" class="help-btn" data-pop="extaff" aria-label="Como funciona Afinidade externa">?</button></label>
               <input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-extaff" min="0" max="40" step="1" value="0" />
-              <p class="xsub" style="margin:4px 0 0;">Ex.: Haze +15%, Arkaya +10%. Teto total 100% — acima disso o Solver não desperdiça afinidade. A Tinta do Combate 2p (Afinidade +5%) já conta na visagem de papel do esquadrão; o 4p está em divergência entre fontes e não conta.</p>
+              <p class="xsub" style="margin:4px 0 0;">Buff fora da build.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
-              <label for="sv-keepsake">Keepsake (teto das passivas)</label>
-              <select id="sv-keepsake"><option value="80" selected>Keepsake 80</option><option value="50">Keepsake 50 (tetos ×0,4 — ex.: Ouyang 9% em vez de 22,5%)</option></select>
+              <label for="sv-keepsake">Keepsake <button type="button" class="help-btn" data-pop="keepsake" aria-label="Como funciona Keepsake">?</button></label>
+              <select id="sv-keepsake"><option value="80" selected>Keepsake 80</option><option value="50">Keepsake 50</option></select>
+              <p class="xsub" style="margin:4px 0 0;">Multiplica o teto das passivas.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
-              <label for="sv-peprofile">Físico × Elemental</label>
-              <select id="sv-peprofile"><option value="1:1" selected>1:1 padrão</option><option value="fisico">Foco Físico (2:1)</option><option value="elemental">Fraqueza ★3 Elemental (1:2)</option></select>
-              <p class="xsub" style="margin:4px 0 0;">Hipótese do painel — sem tabela oficial de HZV/MV.</p>
+              <label for="sv-peprofile">Físico × Elemental <button type="button" class="help-btn" data-pop="peprofile" aria-label="Como funciona Físico × Elemental">?</button></label>
+              <select id="sv-peprofile"><option value="1:1" selected>1:1 — equilibrado</option><option value="fisico">2:1 — físico</option><option value="elemental">1:2 — elemental</option></select>
+              <p class="xsub" style="margin:4px 0 0;">Hipótese da razão físico/elemental.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
-              <label for="sv-uptime">Uptime</label>
-              <select id="sv-uptime"><option value="pico" selected>Pico</option><option value="solo">Médio — Solo</option><option value="coop">Médio — Coop 4p</option></select>
-              <p class="xsub" style="margin:4px 0 0;">Solo/Coop usam uptime por gatilho (hipótese do painel): Contra e Defesa Ofensiva caem em 4p; Energização zera em esquiva/corrida/bloqueio; Impecável depende de escudo/cura. Frenesi Radiante sem Determinação Inabalável Lv3 não conta no dano médio. Skill de gatilho multiplica só a fração da rotação que afeta (Damage Share, premissa do painel); o bônus de 10 s do Amigo entra a 70% no Solo e 50% no Coop; Golpe Perfurante (Luka) e Disparo Potente Energizado (Madelyn) são núcleo de kit e ficam quase integrais. No Pico, o resultado mostra o teto teórico ao lado do ótimo realista — a build re-otimizada direto para o perfil Solo, com o delta e a razão.</p>
+              <label for="sv-uptime">Uptime <button type="button" class="help-btn" data-pop="uptime" aria-label="Como funciona Uptime">?</button></label>
+              <select id="sv-uptime"><option value="pico" selected>Pico</option><option value="solo">Solo</option><option value="coop">Coop 4p</option></select>
+              <p class="xsub" style="margin:4px 0 0;">Tempo ativo estimado de cada skill de gatilho.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
-              <label for="sv-goldenfood"><input type="checkbox" id="sv-goldenfood" /> Comida dourada (Vida acima de 61 com Surto Lv3 — desliga Desesperança)</label>
+              <label for="sv-goldenfood"><input type="checkbox" id="sv-goldenfood" /> Comida dourada — buff de 10 s do Amigo</label>
+              <p class="xsub" style="margin:4px 0 0;"><span id="sv-goldenfood-state">Desligada</span> — 30 s de recarga. Não se aplica ao Teto teórico.</p>
             </div>
             <div style="margin-top:10px;">
-              <label style="font-weight:700;">Skill Beads / Engraving</label>
+              <label style="font-weight:700;">Skill Beads <button type="button" class="help-btn" data-pop="beads" aria-label="Como funciona Skill Beads">?</button></label>
               <div class="sv-field" style="margin-top:6px;"><label for="sv-bead1-skill">Bead 1 — habilidade</label><select id="sv-bead1-skill"><option value="">— nenhuma —</option></select></div>
               <div class="sv-field"><label for="sv-bead1-lv">Bead 1 — níveis</label><input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-bead1-lv" min="0" max="7" step="1" value="0" /></div>
               <div class="sv-field" style="margin-top:6px;"><label for="sv-bead2-skill">Bead 2 — habilidade</label><select id="sv-bead2-skill"><option value="">— nenhuma —</option></select></div>
@@ -6548,11 +6586,12 @@ section > .sub { opacity: 1; }
         </details>
 
         <details class="fold" id="drawer-inventory">
-          <summary><span class="drawer-title">Inventário e travas</span> <span class="sum-count" id="d3-count"></span><span class="drawer-sum" id="d3-sum"></span></summary>
+          <summary><span class="drawer-title">Inventário e travas</span> <span class="sum-count" id="d3-count"></span><span class="drawer-sum" id="d3-sum"><span class="sum-name" id="d3-sum-name"></span><span class="sum-rest" id="d3-sum-rest"></span></span></summary>
           <div class="drawer-body">
         <div class="sb-block">
           <h4>Peças</h4>
-          <label class="sb-item"><input type="checkbox" id="ow-on" /><span>Usar só as peças que eu tenho</span></label>
+          <label class="sb-item"><input type="checkbox" id="ow-on" /><span>Só peças que tenho</span></label>
+          <p class="xsub" style="margin:4px 0 0;">Seu inventário: o Solver usa só o que você já tem.</p>
           <details id="ow-wrap">
             <summary>Escolher peças (<span id="ow-count">0</span>)</summary>
             <div class="field"><label class="field-label" for="ow-search">Peça</label><input type="search" enterkeyhint="search" id="ow-search" placeholder="Parte do nome da peça" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="ow-search-help" /><p class="field-help" id="ow-search-help">A lista abaixo filtra enquanto você digita; marque as peças que você tem.</p></div>
@@ -6565,23 +6604,23 @@ section > .sub { opacity: 1; }
         </div>
           <p class="xsub" style="margin:0 0 8px;">Trave peças já forjadas — o Solver respeita as travas e otimiza os demais slots. Exclua monstros/conjuntos fora do seu alcance atual — as peças deles (normal e Radiante) saem do pool. Travas e exclusões ficam salvas neste navegador e são validadas contra o catálogo ao abrir.</p>
           <h4 style="margin:12px 0 0;font-size:1rem;">Peças travadas</h4>
-          <p class="xsub" style="margin:4px 0 0;">Deixe em <b>Livre</b> para busca automática ou fixe a peça que você já forjou.</p>
+          <p class="xsub" style="margin:4px 0 0;">Travar um slot impede o Solver de trocar a peça dele. Uma peça travada pode ficar fora de alcance na janela atual.</p>
           <div class="sv-locks" id="sv-locks-wrap"></div>
           <div class="sv-inv-head">
             <div>
               <h4>Monstros/conjuntos fora de alcance</h4>
-              <p class="xsub" style="margin:4px 0 0;">Toque para excluir ou voltar a incluir. Excluir um monstro solta a trava de peças dele.</p>
+              <p class="xsub" style="margin:4px 0 0;">Excluir um monstro tira do pool as peças do conjunto dele. Travar e excluir o mesmo monstro libera a trava.</p>
             </div>
             <div class="sv-field sv-monster-search">
               <label for="sv-monster-search">Buscar monstro/conjunto</label>
-              <input type="search" id="sv-monster-search" inputmode="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="ex.: Diablos, Rathian" />
+              <input type="search" id="sv-monster-search" inputmode="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Filtrar por nome…" />
             </div>
           </div>
           <div class="sv-monster-grid" id="sv-excluded-monsters" role="group" aria-label="Excluir monstros ou conjuntos do pool do Solver"></div>
           <p class="empty" id="sv-inventory-note" style="margin:10px 0 0;" role="status" aria-live="polite"></p>
           <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
             <span style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-soft" id="sv-clear-locks" type="button">Limpar travas</button>
+              <button class="btn-soft" id="sv-clear-locks" type="button">Soltar travas</button>
               <button class="btn-soft" id="sv-clear-inventory" type="button">Limpar inventário</button>
             </span>
             <span class="empty" id="sv-inv-badge">Catálogo calculado · 245 peças R14 + 51 peças S1 R15–17 no Solver (49 equipáveis; 2 sem slot publicado) · defesa R15–17 sem dado — vale a de R14 onde publicada</span>
@@ -7129,6 +7168,7 @@ section > .sub { opacity: 1; }
         </div>
         <ul class="noteslist">
           <li><b>Painel v5.76 — Biblioteca de Escolhas + afinidade/inactive (29/12/2026):</b> organização pela Biblioteca sem tocar em número: o Time abre pelo time (o painel da Temporada 1 desceu para depois do esquadrão), uma ação primária por bloco (as secundárias dos blocos S1 quietaram), grade de caçadores com o contexto do número (“dano esperado por golpe”), rótulos pequenos com piso de 12 px, texto corrido com largura de leitura e “Copiar build” desabilitado sem caçador. No export: afinidade com 2 casas recalculada da build (matchup da Arkaya 12,2 → 12,15) e <i>inactive: true</i> propagado para <i>heavySkillsPresent</i> quando a atribuição marca a skill desligada no contexto. Nenhum dano, build ou preset mudou; Oráculo não re-rodado.</li>
+          <li><b>Painel v5.79 — Reescrita de copy da Build + Solver (frente C, 29/12/2026):</b> glossário unificado (Resolver/Recalcular build, Peça travada, Monstro excluído, Exigência, Cenário, Perfil, Base); faixa S1 em 1 linha; segmented mobile Build · Solver (n); presets com tooltips; gavetas com resumos e badges ocultos quando 0; microcopy de 1 linha; 10 popovers ?; barra de chips ativos com Limpar ajustes; 9 estados de sistema com undo inline; tabela Intervalo e robustez sem quebra de dígito em 390px. Nenhum número, dano, build ou preset mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.78 — Correção dos 3 defeitos da conferência ao vivo da v5.77 (29/12/2026):</b> (1) badges das 3 gavetas sempre visíveis — contam (0) quando não há item ativo, igual em todas; (2) status do Solver (“Ótimo pré-provado…”) e linha de alvo (“Alvo: fraqueza ★3…”) com o secundário escuro legível no pergaminho nos dois temas; (3) título da gaveta em uma linha e resumo da gaveta 1 encurtado (“★3 Raio”), sem corte em 390px. Nenhum número, dano, build, preset ou lógica do Solver mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.77 — Build + Solver em 2 níveis (29/12/2026):</b> camada essencial sempre visível (caçador, Modo, janela, presets rápidos de cenário e Resolver build) e 3 gavetas recolhidas — Restrições e matchup, Meus números e cálculo (Fã de Marmita só aqui, fonte única) e Inventário e travas — cada uma com badge de contagem ativa; seletor de caçador deduplicado (só no cabeçalho da aba, o Solver herda o ativo) e faixa da Temporada 1 fina e dispensável. Nenhum número, dano, build, preset ou lógica do Solver mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.75 — Auditoria #12: EHP e critério de Conforto (29/12/2026):</b> o EHP agora soma o Reforço de Vida (+10/+20/+30 de Vida máxima, antes do corte do Surto), conta o +50 de defesa da Desesperança só no trecho até 61 de Vida e entra a Bênção pelo valor esperado da redução — Surto Lv1 deixou de parecer mais tanque que Surto Lv0. Conforto exige sem Desesperança/Surto, ou remoção/queda vs máximo com EHP maior, ou EHP pelo menos 5% maior: os quatro casos "+2 de defesa" perderam o status. Comfort trocou de build em 7 dos 32; nenhum dano máximo mudou; Oráculo re-rodado com os quatro carimbos alinhados.</li>
@@ -7268,6 +7308,8 @@ section > .sub { opacity: 1; }
       </div>
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
+    <div class="sv-popover" id="sv-popover" hidden role="dialog" aria-labelledby="sv-popover-title"><h4 id="sv-popover-title"></h4><p id="sv-popover-body"></p></div>
+    <div id="sv-undo" role="status"><span id="sv-undo-msg"></span><button type="button" id="sv-undo-btn">Desfazer</button></div>
   </main>
 
 <script id="mho-core">
@@ -8215,8 +8257,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.78",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.78)",
+  version: "v5.79",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.79)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -11532,18 +11574,18 @@ function svFrontierStored(h, mode){
 var SV_MATCHUP_WINDOWS = [
   { id: 'completo', label: 'Catálogo completo', waves: null, opensAt: null,
     note: 'pool inteiro do Solver: 245 peças R14 + 49 peças S1 mapeadas (2 sem slot fora do pool)' },
-  { id: 'atual', label: 'Atual — segunda onda', waves: ['dia-1', 'segunda-onda'],
+  { id: 'atual', label: 'Live (2ª onda)', waves: ['dia-1', 'segunda-onda'],
     opensAt: '2026-12-27T18:00:00-03:00',
     note: 'conteúdo live em 28 dez: R14 + ondas dia 1 e segunda onda da Temporada 1 (275 peças equipáveis)' },
   { id: 'pre-s1', label: 'Pré-S1 (só R14)', waves: [], opensAt: null,
     note: 'antes da Temporada 1: só as 245 peças R14, nenhuma peça S1' },
-  { id: 'apex', label: 'Apex', waves: ['dia-1', 'segunda-onda', 'apex'],
+  { id: 'apex', label: 'Apex (até R15)', waves: ['dia-1', 'segunda-onda', 'apex'],
     opensAt: '2026-12-31T18:00:00-03:00',
     note: 'R14 + peças S1 das ondas dia 1, segunda onda e Apex (Mad King); arma Apex S1 sem stats publicados para todos — arma do modo mantida' },
   { id: 'r16', label: 'R16', waves: ['dia-1', 'segunda-onda', 'apex', 'r16'],
     opensAt: '2027-01-10T18:00:00-03:00',
     note: 'janela Apex + onda R16 (10 jan)' },
-  { id: 'r17', label: 'R17', waves: ['dia-1', 'segunda-onda', 'apex', 'r16', 'r17', 'gear-final'],
+  { id: 'r17', label: 'R17 (final)', waves: ['dia-1', 'segunda-onda', 'apex', 'r16', 'r17', 'gear-final'],
     opensAt: '2027-01-17T18:00:00-03:00',
     note: 'R15–17 até o gear final (21 jan); peças citadas sem data ficam fora' }
 ];
@@ -16376,11 +16418,14 @@ function initScenarioPresets(){
   }
   var tab = document.getElementById('tab-build');
   if(tab){
-    tab.addEventListener('change', function(){ svSyncScenarioPreset(); syncDrawerBadges(); });
-    tab.addEventListener('click', function(){ setTimeout(syncDrawerBadges, 0); });
+    tab.addEventListener('change', function(){ svSyncScenarioPreset(); syncDrawerBadges(); svSyncDirty(); svSyncPoolState(); });
+    tab.addEventListener('click', function(){ setTimeout(function(){ syncDrawerBadges(); svSyncDirty(); svSyncPoolState(); }, 0); });
   }
   svSyncScenarioPreset();
   syncDrawerBadges();
+  initSolverCopy();
+  svSyncDirty();
+  svSyncPoolState();
   (function(){
     var KEY = "mho.s1banner.v1";
     var banner = document.getElementById('s1-banner');
@@ -16393,73 +16438,494 @@ function initScenarioPresets(){
     });
   })();
 }
+function svSetSum(prefix, name, rest){
+  var n = document.getElementById(prefix + '-sum-name'), r = document.getElementById(prefix + '-sum-rest');
+  if(n) n.textContent = name;
+  if(r) r.textContent = rest;
+}
+function d1AdjDesc(adj){
+  if(!adj) return '';
+  if(adj.kind === 'req') return 'Exige ' + adj.skill + ' Lv' + adj.lv;
+  if(adj.kind === 'def') return 'Def. mín. ' + adj.n;
+  if(adj.kind === 'ban') return adj.count === 1 ? '1 skill excluída' : adj.count + ' skills excluídas';
+  if(adj.kind === 'trap') return adj.label + ' Lv' + adj.lv + '+';
+  return '';
+}
+function svSyncWeakAuto(){
+  var tag = document.getElementById('sv-weak-auto');
+  if(!tag) return;
+  tag.hidden = !(svState.monster && !svState.weaknessManual);
+}
+function svSyncGoldenfoodState(){
+  var el = document.getElementById('sv-goldenfood-state');
+  var gf = document.getElementById('sv-goldenfood');
+  if(el && gf) el.textContent = gf.checked ? 'Ativa' : 'Desligada';
+}
 function syncDrawerBadges(){
-  var d1 = document.getElementById('d1-count'), s1 = document.getElementById('d1-sum');
-  if(d1){
-    var n1 = 0, parts1 = [];
-    if(typeof Rules !== "undefined"){
-      var req = Rules.required ? Rules.required() : null;
-      var reqN = Array.isArray(req) ? req.length : Object.keys(req || {}).length;
-      if(reqN){ n1 += reqN; parts1.push(reqN + (reqN === 1 ? ' exigência' : ' exigências')); }
-      var md = Rules.minDef ? Rules.minDef() : 0;
-      if(md){ n1 += 1; parts1.push('defesa mín. ' + md); }
-    }
-    if(typeof SkillBan !== "undefined" && SkillBan.list){
-      var bc = SkillBan.list().length;
-      if(bc){ n1 += bc; parts1.push(bc + (bc === 1 ? ' habilidade excluída' : ' habilidades excluídas')); }
-    }
-    if(typeof svState !== "undefined" && svState){
-      ['stun', 'tremor', 'para'].forEach(function(t){
-        var el = document.getElementById('sv-trap-' + t);
-        var v = el ? Number(el.value || 0) : 0;
-        if(v > 0){ n1 += 1; parts1.push('resistência ' + t + ' Lv' + v + '+'); }
-      });
-      if(svState.monster){ n1 += 1; parts1.push('monstro: ' + svState.monster); }
-      if(svState.weakness){ n1 += 1; parts1.push('★3 ' + svState.weakness); }
-    }
-    d1.textContent = '(' + n1 + ')';
-    if(s1) s1.textContent = parts1.length ? parts1.join(' · ') : '';
+  /* Gaveta 1 — Restrições e matchup (v5.79: badge oculto quando 0; monstro é contexto, não contagem) */
+  var d1 = document.getElementById('d1-count');
+  var n1 = 0, adj1 = null;
+  if(typeof Rules !== "undefined"){
+    var req = Rules.required ? Rules.required() : null;
+    var reqKeys = req ? Object.keys(req) : [];
+    if(reqKeys.length){ n1 += reqKeys.length; adj1 = { kind: 'req', skill: reqKeys[0], lv: req[reqKeys[0]], count: reqKeys.length }; }
+    var md = Rules.minDef ? Rules.minDef() : 0;
+    if(md){ n1 += 1; if(!adj1) adj1 = { kind: 'def', n: md }; }
   }
-  var d2 = document.getElementById('d2-count'), s2 = document.getElementById('d2-sum');
-  if(d2){
-    var n2 = 0, parts2 = [];
-    var base = svScenarioBaseline(), cur = svReadScenario();
-    if(cur.objective !== base.objective){ n2 += 1; parts2.push('objetivo ' + (cur.objective === 'robust' ? 'robusto' : 'pico')); }
-    if(cur.uptime !== base.uptime){ n2 += 1; parts2.push('uptime ' + cur.uptime); }
-    if(Number(cur.bento) !== Number(base.bento)){ n2 += 1; parts2.push('Fã de Marmita ' + cur.bento + '%'); }
-    if(String(cur.keepsake) !== String(base.keepsake)){ n2 += 1; parts2.push('Keepsake ' + cur.keepsake); }
-    if(cur.peprofile !== base.peprofile){ n2 += 1; parts2.push('físico×elemental ' + cur.peprofile); }
-    var mn = 0;
-    try{ if(typeof MyNumbers !== "undefined" && typeof state !== "undefined" && state.hunter) mn = Object.keys(MyNumbers.get(state.hunter) || {}).length; }catch(e){ mn = 0; }
-    if(mn){ n2 += 1; parts2.push('meus números'); }
-    var gf = document.getElementById('sv-goldenfood');
-    if(gf && gf.checked){ n2 += 1; parts2.push('comida dourada'); }
-    var beads = 0;
-    ['sv-bead1-skill', 'sv-bead2-skill'].forEach(function(id){ var el = document.getElementById(id); if(el && el.value) beads += 1; });
-    if(beads){ n2 += beads; parts2.push(beads + (beads === 1 ? ' bead' : ' beads')); }
-    var ea = document.getElementById('sv-extaff');
-    if(ea && Number(ea.value)){ n2 += 1; parts2.push('afinidade externa +' + ea.value + '%'); }
-    d2.textContent = '(' + n2 + ')';
-    if(s2) s2.textContent = parts2.length ? parts2.join(' · ') : '';
+  if(typeof SkillBan !== "undefined" && SkillBan.list){
+    var bc = SkillBan.list().length;
+    if(bc){ n1 += bc; if(!adj1) adj1 = { kind: 'ban', count: bc }; }
   }
-  var d3 = document.getElementById('d3-count'), s3 = document.getElementById('d3-sum');
-  if(d3){
-    var n3 = 0, parts3 = [];
-    if(typeof svState !== "undefined" && svState && typeof SLOTS !== "undefined"){
-      var locks = SLOTS.filter(function(s){ return !!svState.locks[s]; }).length;
-      if(locks){ n3 += locks; parts3.push(locks + (locks === 1 ? ' peça travada' : ' peças travadas')); }
-      if(svState.excludedMonsters && svState.excludedMonsters.length){
-        n3 += svState.excludedMonsters.length;
-        parts3.push(svState.excludedMonsters.length + ' monstros excluídos');
-      }
-    }
-    var ow = document.getElementById('ow-on');
-    if(ow && ow.checked){ n3 += 1; parts3.push('só peças que tenho'); }
-    d3.textContent = '(' + n3 + ')';
-    if(s3) s3.textContent = parts3.length ? parts3.join(' · ') : '';
+  if(typeof svState !== "undefined" && svState){
+    SV_MATCHUP_TRAPS.forEach(function(t){
+      var v = svState.traps[t.skill] | 0;
+      if(v > 0){ n1 += 1; if(!adj1) adj1 = { kind: 'trap', label: t.label, lv: v }; }
+    });
   }
+  var monster1 = (typeof svState !== "undefined" && svState) ? (svState.monster || '') : '';
+  if(d1) d1.textContent = n1 > 0 ? '(' + n1 + ')' : '';
+  if(n1 === 0 && !monster1) svSetSum('d1', 'Matchup geral', ' · sem travas');
+  else if(n1 === 0) svSetSum('d1', 'Alvo: ' + monster1, '');
+  else if(n1 === 1) svSetSum('d1', monster1 || 'Matchup geral', ' · ' + d1AdjDesc(adj1));
+  else svSetSum('d1', monster1 || 'Geral', ' · ' + n1 + ' restrições ativas');
+  var clr = document.getElementById('sb-clearrules');
+  if(clr) clr.hidden = !(n1 > 0);
+  /* Gaveta 2 — Meus números e cálculo (desvios vs cenário ativo) */
+  var d2 = document.getElementById('d2-count');
+  var n2 = 0, dev2 = null, gearR11 = false;
+  var base = svScenarioBaseline(), cur = svReadScenario();
+  function noteDev(kind, desc){ n2 += 1; if(!dev2) dev2 = { kind: kind, desc: desc }; }
+  if(cur.objective !== base.objective) noteDev('objective', cur.objective === 'robust' ? 'Build robusta' : 'Dano máximo');
+  if(cur.uptime !== base.uptime) noteDev('uptime', 'Uptime ' + (cur.uptime === 'solo' ? 'Solo' : cur.uptime === 'coop' ? 'Coop 4p' : 'Pico'));
+  if(Number(cur.bento) !== Number(base.bento)) noteDev('bento', 'Fã de Marmita ' + cur.bento + '%');
+  if(String(cur.keepsake) !== String(base.keepsake)) noteDev('keepsake', 'Keepsake ' + cur.keepsake);
+  if(cur.peprofile !== base.peprofile) noteDev('peprofile', cur.peprofile === 'fisico' ? 'Físico (2:1)' : 'Elemental (1:2)');
+  var mn = 0;
+  try{ if(typeof MyNumbers !== "undefined" && typeof state !== "undefined" && state.hunter){ var sv2 = MyNumbers.get(state.hunter) || {}; mn = Object.keys(sv2).length; gearR11 = sv2.gear === 'R11'; } }catch(e){ mn = 0; }
+  if(mn) noteDev('numbers', 'Arma personalizada');
+  var gf = document.getElementById('sv-goldenfood');
+  if(gf && gf.checked) noteDev('goldenfood', 'Comida dourada');
+  var beads = 0;
+  ['sv-bead1-skill', 'sv-bead2-skill'].forEach(function(id){ var el = document.getElementById(id); if(el && el.value) beads += 1; });
+  if(beads){ n2 += beads; if(!dev2) dev2 = { kind: 'beads', desc: beads === 1 ? '1 Bead' : '2 Beads' }; }
+  var ea = document.getElementById('sv-extaff');
+  if(ea && Number(ea.value)) noteDev('extaff', 'Afinidade externa +' + ea.value + '%');
+  if(d2) d2.textContent = n2 > 0 ? '(' + n2 + ')' : '';
+  if(n2 === 0) svSetSum('d2', 'Base R14', ' · Keepsake 80 · 1:1');
+  else if(n2 === 1 && dev2.kind === 'beads') svSetSum('d2', 'Base R14', ' · ' + dev2.desc);
+  else if(n2 === 1) svSetSum('d2', gearR11 ? 'R11' : 'R14', ' · ' + dev2.desc);
+  else svSetSum('d2', '', n2 + ' ajustes sobre a base');
+  /* Gaveta 3 — Inventário e travas */
+  var d3 = document.getElementById('d3-count');
+  var n3 = 0, locks = 0, excl = 0, owOn = false, owCount = 0;
+  if(typeof svState !== "undefined" && svState && typeof SLOTS !== "undefined"){
+    locks = SLOTS.filter(function(s){ return !!svState.locks[s]; }).length;
+    excl = svState.excludedMonsters ? svState.excludedMonsters.length : 0;
+  }
+  var ow = document.getElementById('ow-on');
+  owOn = !!(ow && ow.checked);
+  if(owOn){ n3 += 1; var owc = document.getElementById('ow-count'); owCount = owc ? parseInt(owc.textContent || '0', 10) || 0 : 0; }
+  n3 += locks + excl;
+  if(d3) d3.textContent = n3 > 0 ? '(' + n3 + ')' : '';
+  var lockTxt = locks === 1 ? '1 peça travada' : locks + ' peças travadas';
+  var exclTxt = excl === 1 ? '1 monstro excluído' : excl + ' monstros excluídos';
+  if(n3 === 0) svSetSum('d3', 'Pool livre', ' · todas as peças');
+  else if(owOn && !locks && !excl) svSetSum('d3', 'Só peças que tenho (' + owCount + ')', '');
+  else if(locks && !excl && !owOn) svSetSum('d3', lockTxt, '');
+  else if(excl && !locks && !owOn) svSetSum('d3', exclTxt, '');
+  else if(locks && excl && !owOn) svSetSum('d3', locks === 1 ? '1 travada' : locks + ' travadas', ' · ' + (excl === 1 ? '1 excluído' : excl + ' excluídos'));
+  else {
+    var parts3 = [];
+    if(owOn) parts3.push('Só peças que tenho (' + owCount + ')');
+    if(locks) parts3.push(lockTxt);
+    if(excl) parts3.push(exclTxt);
+    svSetSum('d3', parts3[0] || '', parts3.length > 1 ? ' · ' + parts3.slice(1).join(' · ') : '');
+  }
+  var svBtn = document.getElementById('sv-view-solver');
+  if(svBtn){ var total = n1 + n2 + n3; svBtn.textContent = total > 0 ? 'Solver (' + total + ')' : 'Solver'; }
+  svSyncWeakAuto();
+  svSyncGoldenfoodState();
+  svRenderChips();
 }
 
+/* ============ v5.79 — copy enxuta (frente C): popovers ?, chips ativos, estados, undo ============ */
+function svSetStatus(html){ var st = document.getElementById('sv-status'); if(st) st.innerHTML = html; }
+function svSetPoolStatus(){
+  var st = document.getElementById('sv-status');
+  if(!st || !svState.hunter) return;
+  var n = svWindowPoolCount(svState.window || 'completo');
+  var sub = (svState.window || 'completo') !== 'pre-s1' ? '2 sem slot publicado fora da busca' : '';
+  st.innerHTML = esc(n + ' peças no pool') + (sub ? '<span class="sv-status-sub">' + esc(sub) + '</span>' : '');
+}
+function svSetNoCombo(){
+  svSetStatus('Nenhuma build cumpre todas as regras' +
+    '<span class="sv-status-sub">O pool tem peças, mas nenhuma fecha as exigências juntas (defesa mínima, habilidades ou resistências).</span>' +
+    '<button type="button" class="sv-linkbtn" data-open-drawer="drawer-restrictions">Abrir Restrições e matchup</button>');
+}
+function svSetPoolZero(){
+  var runBtn = document.getElementById('sv-run');
+  if(runBtn) runBtn.disabled = true;
+  var parts = [];
+  var locks = SLOTS.filter(function(s){ return !!svState.locks[s]; }).length;
+  var excl = svState.excludedMonsters.length;
+  if(locks) parts.push(locks + (locks === 1 ? ' peça travada' : ' peças travadas'));
+  if(excl) parts.push(excl + (excl === 1 ? ' monstro excluído' : ' monstros excluídos'));
+  if(typeof Rules !== "undefined" && Rules.owned && Rules.owned()) parts.push('só peças que tenho');
+  var origin = (locks || excl) ? 'as travas e exclusões' : 'o inventário';
+  var detail = parts.length ? parts.join(' e ') : 'as restrições atuais';
+  svSetStatus('Nenhuma peça compatível no pool' +
+    '<span class="sv-status-sub">As restrições atuais eliminaram todas as opções. Revise ' + esc(origin) + ': ' + esc(detail) + '.</span>' +
+    '<button type="button" class="sv-linkbtn" data-open-drawer="drawer-inventory">Abrir Inventário e travas</button>');
+}
+function svSetCancelled(){
+  svSetStatus('Cálculo cancelado<span class="sv-status-sub">A build anterior continua visível.</span>');
+}
+function svPoolIsEmpty(){
+  var excluded = svExcludedMonsterSet(svState.excludedMonsters);
+  var owned = (typeof Rules !== "undefined" && Rules.allowedMap) ? Rules.allowedMap() : null;
+  var win = svState.window || 'completo';
+  for(var i = 0; i < SLOTS.length; i++){
+    var slot = SLOTS[i];
+    var lock = svState.locks[slot];
+    var cands = SV_PIECES.filter(function(p){
+      if(p.slot !== slot) return false;
+      if(!svWindowAllowsPiece(win, p)) return false;
+      if(excluded[svMonsterFamily(p.set)]) return false;
+      if(owned && !owned[p.name]) return false;
+      if(lock && p.name !== lock) return false;
+      return true;
+    });
+    if(!cands.length) return true;
+  }
+  return false;
+}
+function svCurrentRunKey(){
+  if(!state.hunter) return '';
+  var h = hunterById(state.hunter);
+  var wVar = state.hunter === 'fated' ? svVariantFromChoice(state.weapon, state.element, state.mode) : null;
+  return svRunKey(h, state.mode, wVar);
+}
+function svSyncDirty(){
+  var runBtn = document.getElementById('sv-run');
+  var badge = document.getElementById('build-dirty');
+  var running = !!svState.activeSearch || (runBtn && runBtn.getAttribute('aria-busy') === 'true');
+  var dirty = false;
+  try{
+    dirty = !running && !!svState.hasRun && !!svState.hunter && !!svState.lastRunKey && svCurrentRunKey() !== svState.lastRunKey;
+    var hNow = svState.hunter ? hunterById(svState.hunter) : null;
+    if(hNow && hNow.noDamage) dirty = false;
+    if(dirty && svPoolIsEmpty()) dirty = false;
+  }catch(e){ dirty = false; }
+  if(runBtn) runBtn.textContent = dirty ? 'Recalcular build' : 'Resolver build';
+  if(badge) badge.hidden = !dirty;
+  if(dirty){
+    var st = document.getElementById('sv-status');
+    if(st && !running) st.innerHTML = 'Build desatualizada<span class="sv-status-sub">Os parâmetros mudaram desde o último cálculo.</span>';
+  }
+}
+function svSyncPoolState(){
+  var runBtn = document.getElementById('sv-run');
+  if(!runBtn || !svState.hunter) return;
+  if(runBtn.getAttribute('aria-busy') === 'true' || svState.activeSearch) return;
+  if(svPoolIsEmpty()){ runBtn.disabled = true; svSetPoolZero(); }
+  else if(runBtn.disabled){
+    runBtn.disabled = false;
+    var st = document.getElementById('sv-status');
+    if(st && st.textContent.indexOf('Nenhuma peça compatível') === 0) svSetPoolStatus();
+  }
+}
+var SV_POPOVERS = {
+  scenario: { title: 'O que o cenário altera', body: 'Troca objetivo, uptime, Fã de Marmita, Keepsake e razão físico/elemental. Não apaga travas, exclusões, Beads nem exigências.' },
+  monster: { title: 'Ajuste automático de matchup', body: 'Usa as fraquezas publicadas da Temporada 1 para definir fraqueza ★3, modo e razão físico/elemental. A razão é uma hipótese do painel, pois não há tabela oficial de hitzone.' },
+  window: { title: 'Pool por onda da Temporada 1', body: 'Limita o Solver às peças disponíveis na etapa escolhida. As datas de R16 e R17 divergem entre MHOBuilds (fim de janeiro) e fontes anteriores (10, 17 e 21 jan).' },
+  apex: { title: 'Sem bônus da Temporada 0', body: 'Atualiza apenas os status base da arma no cálculo. A Maestria Apex da Temporada 0 expirou e entra como ×1 (0%) na Temporada 1.' },
+  uptime: { title: 'Uptime por gatilho (hipótese)', body: 'Solo e Coop ponderam cada skill pelo tempo ativo provável: Contra e Defesa Ofensiva caem em 4p; Energização zera ao esquivar, correr ou bloquear; Impecável depende de escudo ou cura; Frenesi Radiante exige Determinação Inabalável Lv3. O bônus de 10 s do Amigo entra em 70% (Solo) e 50% (Coop). Skills de gatilho multiplicam só sua fração da rotação (Damage Share). Golpe Perfurante (Luka) e Disparo Potente Energizado (Madelyn) entram quase integrais. No Pico, o ótimo realista aparece ao lado.' },
+  bento: { title: 'Por que o padrão é 0%', body: 'Buff condicional de 30 s ao comer em combate (Lv7: +31% de dano e +50 Elemental). Como o uptime real costuma ser baixo e incerto, começa desligado. O valor escolhido entra de forma proporcional e recalcula builds e time. Ryunosuke ativa com as próprias skills e tende a ter uptime maior.' },
+  extaff: { title: 'Fontes e teto', body: 'Exemplos: Haze (+15%) e Arkaya (+10%). O cálculo limita a afinidade total em 100%. A Tinta do Combate 2p (+5%) já entra na visagem de papel; o efeito 4p diverge entre fontes e fica fora.' },
+  keepsake: { title: 'Teto das passivas', body: 'O nível 50 multiplica o teto das passivas por 0,4 (ex.: Ouyang cai de 22,5% para 9%).' },
+  peprofile: { title: 'Proporção de dano', body: 'Sem tabela oficial de HZV/MV, o painel testa três hipóteses: 1:1 equilibrado, 2:1 físico ou 1:2 elemental contra fraqueza ★3.' },
+  beads: { title: 'Encaixe na conta', body: 'Soma os níveis direto na build e libera slots de armadura. Exemplo: fechar Mais Dano Elemental Lv7 (+70% vs Radiante) usando 1 peça a menos.' }
+};
+function svTogglePopover(btn){
+  var pop = document.getElementById('sv-popover');
+  if(!pop) return;
+  var key = btn.getAttribute('data-pop');
+  if(pop._key === key && !pop.hidden){ pop.hidden = true; pop._key = ''; return; }
+  var d = SV_POPOVERS[key]; if(!d) return;
+  document.getElementById('sv-popover-title').textContent = d.title;
+  document.getElementById('sv-popover-body').textContent = d.body;
+  pop.hidden = false; pop._key = key;
+  var r = btn.getBoundingClientRect();
+  var w = Math.min(window.innerWidth - 16, 340);
+  var left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+  var top = r.bottom + 6;
+  if(top + 180 > window.innerHeight) top = Math.max(8, r.top - 190);
+  pop.style.left = left + 'px'; pop.style.top = top + 'px'; pop.style.width = w + 'px';
+}
+function svChipList(){
+  var chips = [];
+  var solo = SV_SCENARIO_PRESETS.solo;
+  var cur = svReadScenario();
+  var matched = null;
+  Object.keys(SV_SCENARIO_PRESETS).forEach(function(k){ if(svScenarioMatches(SV_SCENARIO_PRESETS[k])) matched = k; });
+  function setSel(id, val){ var el = document.getElementById(id); if(el){ el.value = val; el.dispatchEvent(new Event('change', { bubbles: true })); } }
+  if(matched && matched !== 'solo'){
+    chips.push({ id: 'scenario', label: matched === 'coop' ? 'Coop 4p' : 'Teto teórico', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ svApplyScenarioPreset('solo'); } });
+  } else if(!matched){
+    if(cur.objective !== solo.objective) chips.push({ id: 'objective', label: cur.objective === 'robust' ? 'Build robusta' : 'Dano máximo', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ Rules.setObjective('robust'); } });
+    if(cur.uptime !== solo.uptime) chips.push({ id: 'uptime', label: cur.uptime === 'coop' ? 'Uptime Coop 4p' : 'Uptime Pico', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ setSel('sv-uptime', 'solo'); } });
+    if(Number(cur.bento) !== Number(solo.bento)) chips.push({ id: 'bento', label: 'Fã de Marmita ' + cur.bento + '%', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ BentoUptime.set(0); svSyncBento(); } });
+    if(String(cur.keepsake) !== String(solo.keepsake)) chips.push({ id: 'keepsake', label: 'Keepsake 50', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ setSel('sv-keepsake', '80'); } });
+    if(cur.peprofile !== solo.peprofile) chips.push({ id: 'peprofile', label: cur.peprofile === 'fisico' ? 'Físico (2:1)' : 'Elemental (1:2)', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ setSel('sv-peprofile', '1:1'); } });
+  }
+  if(svState.monster) chips.push({ id: 'monster', label: 'Alvo: ' + svState.monster, kind: 'neu', drawer: 'drawer-restrictions', remove: function(){ svState.monster = ''; svState.weaknessManual = false; var ms = document.getElementById('sv-monster'); if(ms){ ms.value = ''; svSyncSelectBtn(ms); } svResetWeakness(true); } });
+  var gear = null;
+  try{ if(svState.hunter) gear = (MyNumbers.get(svState.hunter) || {}).gear; }catch(e){}
+  if(gear === 'R11') chips.push({ id: 'gear', label: 'R11', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ var el = document.getElementById('my-gear'); if(el){ el.value = 'R14'; el.dispatchEvent(new Event('input', { bubbles: true })); } if(svState.hunter){ var v = Object.assign({}, MyNumbers.get(svState.hunter)); v.gear = 'R14'; MyNumbers.set(svState.hunter, v); if(typeof IMPROVE_R !== 'undefined' && IMPROVE_R) renderMyNumbers(IMPROVE_R); } } });
+  if(svState.goldenFood) chips.push({ id: 'goldenfood', label: 'Comida dourada', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ var el = document.getElementById('sv-goldenfood'); if(el){ el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); } } });
+  var beads = 0;
+  ['sv-bead1-skill', 'sv-bead2-skill'].forEach(function(id){ var el = document.getElementById(id); if(el && el.value) beads += 1; });
+  if(beads) chips.push({ id: 'beads', label: beads === 1 ? '1 Bead' : '2 Beads', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ setSel('sv-bead1-skill', ''); setSel('sv-bead2-skill', ''); var l1 = document.getElementById('sv-bead1-lv'); if(l1){ l1.value = 0; l1.dispatchEvent(new Event('change', { bubbles: true })); } var l2 = document.getElementById('sv-bead2-lv'); if(l2){ l2.value = 0; l2.dispatchEvent(new Event('change', { bubbles: true })); } } });
+  if(svState.extAff) chips.push({ id: 'extaff', label: 'Afinidade externa +' + svState.extAff + '%', kind: 'neu', drawer: 'drawer-numbers', remove: function(){ var el = document.getElementById('sv-extaff'); if(el){ el.value = 0; el.dispatchEvent(new Event('change', { bubbles: true })); } } });
+  var trapSel = { 'Resistência a Atordoamento': 'sv-trap-stun', 'Resistência a Tremor': 'sv-trap-tremor', 'Resistência a Paralisia': 'sv-trap-para' };
+  SV_MATCHUP_TRAPS.forEach(function(t){
+    var lv = svState.traps[t.skill] | 0;
+    if(lv > 0) chips.push({ id: 'trap-' + t.skill, label: t.label + ' Lv' + lv + '+', kind: 'amb', drawer: 'drawer-restrictions', remove: function(){ setSel(trapSel[t.skill], '0'); } });
+  });
+  var md = Rules.minDef(); if(md) chips.push({ id: 'mindef', label: 'Defesa mín. ' + md, kind: 'amb', drawer: 'drawer-restrictions', remove: function(){ Rules.setMinDef(0); } });
+  var bans = SkillBan.list(); if(bans.length) chips.push({ id: 'bans', label: bans.length === 1 ? '1 skill excluída' : bans.length + ' skills excluídas', kind: 'amb', drawer: 'drawer-restrictions', remove: function(){ SkillBan.clear(); } });
+  var req = Rules.required(); Object.keys(req).sort().forEach(function(sk){ chips.push({ id: 'req-' + sk, label: 'Exige ' + sk + ' Lv' + req[sk], kind: 'amb', drawer: 'drawer-restrictions', remove: function(){ Rules.setRequired(sk, 0); } }); });
+  var locks = SLOTS.filter(function(s){ return !!svState.locks[s]; }).length;
+  if(locks) chips.push({ id: 'locks', label: locks === 1 ? '1 peça travada' : locks + ' peças travadas', kind: 'cyan', drawer: 'drawer-inventory', remove: function(){ svState.locks = {}; svSaveInventory(); svBuildLockSelects(); } });
+  var excl = svState.excludedMonsters.length;
+  if(excl) chips.push({ id: 'excluded', label: excl === 1 ? '1 monstro excluído' : excl + ' monstros excluídos', kind: 'cyan', drawer: 'drawer-inventory', remove: function(){ svState.excludedMonsters = []; svSaveInventory(); svBuildLockSelects(); svBuildMonsterChips(''); } });
+  var ow = document.getElementById('ow-on');
+  if(ow && ow.checked) chips.push({ id: 'owned', label: 'Só peças que tenho', kind: 'cyan', drawer: 'drawer-inventory', remove: function(){ var el = document.getElementById('ow-on'); if(el){ el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); } } });
+  return chips;
+}
+var svLastChips = [];
+function svRenderChips(){
+  var bar = document.getElementById('sv-chips');
+  if(!bar) return;
+  var chips = svChipList();
+  svLastChips = chips;
+  if(!chips.length){
+    var pool = svWindowPoolCount(svState.window || 'completo');
+    bar.innerHTML = '<span class="sv-chips-line">' + esc('Padrão: Solo realista · ' + (svState.window === 'completo' ? 'R14 · ' : '') + pool + ' peças equipáveis') + '</span>';
+    return;
+  }
+  var html = chips.slice(0, 5).map(function(c){
+    return '<span class="sv-chip ' + c.kind + '">' + esc(c.label) +
+      '<button type="button" data-chip="' + esc(c.id) + '" aria-label="Remover ' + esc(c.label) + '">×</button></span>';
+  }).join('');
+  if(chips.length > 5){
+    var firstDrawer = (chips[5] && chips[5].drawer) || 'drawer-restrictions';
+    html += '<button type="button" class="btn-soft sv-chips-more" data-open-drawer="' + firstDrawer + '">+' + (chips.length - 5) + ' ajustes</button>';
+  }
+  if(chips.length >= 2) html += '<button type="button" class="btn-soft sv-chips-clear" id="sv-chips-clear">Limpar ajustes</button>';
+  bar.innerHTML = html;
+}
+function svAfterAdjustmentChange(){
+  syncDrawerBadges();
+  svRenderChips();
+  svSyncDirty();
+  svSyncPoolState();
+  svRunDeferred();
+}
+function svSnapshotAdjustments(){
+  var snap = {
+    objective: Rules.objective(), uptime: svState.uptimeMode || 'pico', bento: BentoUptime.pct(),
+    keepsake: svState.keepsake, peprofile: svState.peProfile, extaff: svState.extAff, goldenfood: !!svState.goldenFood,
+    bead1Skill: svState.bead1Skill, bead1Lv: svState.bead1Lv, bead2Skill: svState.bead2Skill, bead2Lv: svState.bead2Lv,
+    traps: Object.assign({}, svState.traps), rules: Rules.snapshot(), bans: SkillBan.list(),
+    monster: svState.monster, weakness: svState.weakness, weaknessManual: !!svState.weaknessManual,
+    locks: Object.assign({}, svState.locks), excluded: svState.excludedMonsters.slice(),
+    numbers: null, hunter: svState.hunter
+  };
+  if(svState.hunter){ try{ snap.numbers = JSON.parse(JSON.stringify(MyNumbers.get(svState.hunter) || {})); }catch(e){ snap.numbers = {}; } }
+  return snap;
+}
+function svRestoreAdjustments(snap){
+  if(!snap) return;
+  Rules.applyAll(snap.rules);
+  SkillBan.setAll(snap.bans || []);
+  svState.uptimeMode = snap.uptime || 'pico';
+  BentoUptime.set(snap.bento || 0);
+  svState.keepsake = snap.keepsake || 80;
+  svState.peProfile = snap.peprofile || '1:1';
+  svState.extAff = snap.extaff || 0;
+  svState.goldenFood = !!snap.goldenfood;
+  svState.bead1Skill = snap.bead1Skill || ''; svState.bead1Lv = snap.bead1Lv || 0;
+  svState.bead2Skill = snap.bead2Skill || ''; svState.bead2Lv = snap.bead2Lv || 0;
+  svState.traps = Object.assign({}, snap.traps || {});
+  svState.monster = snap.monster || '';
+  svState.weakness = snap.weakness || 'Raio';
+  svState.weaknessManual = !!snap.weaknessManual;
+  svState.locks = Object.assign({}, snap.locks || {});
+  svState.excludedMonsters = (snap.excluded || []).slice();
+  svSaveInventory();
+  if(snap.hunter){
+    if(snap.numbers && Object.keys(snap.numbers).length) MyNumbers.set(snap.hunter, snap.numbers);
+    else MyNumbers.clear(snap.hunter);
+  }
+  svSyncAllSolverUI();
+  syncDrawerBadges();
+  svRenderChips();
+  svSyncDirty();
+  svSyncPoolState();
+  svRunDeferred();
+}
+function svSyncAllSolverUI(){
+  var wsel = document.getElementById('sv-window'); if(wsel){ wsel.value = svState.window || 'completo'; svSyncSelectBtn(wsel); }
+  var ks = document.getElementById('sv-keepsake'); if(ks){ ks.value = String(svState.keepsake || 80); svSyncSelectBtn(ks); }
+  var pe = document.getElementById('sv-peprofile'); if(pe){ pe.value = svState.peProfile || '1:1'; svSyncSelectBtn(pe); }
+  var up = document.getElementById('sv-uptime'); if(up){ up.value = svState.uptimeMode || 'pico'; svSyncSelectBtn(up); }
+  var ea = document.getElementById('sv-extaff'); if(ea) ea.value = svState.extAff || 0;
+  var gf = document.getElementById('sv-goldenfood'); if(gf) gf.checked = !!svState.goldenFood;
+  var b1s = document.getElementById('sv-bead1-skill'); if(b1s){ b1s.value = svState.bead1Skill || ''; svSyncSelectBtn(b1s); }
+  var b1l = document.getElementById('sv-bead1-lv'); if(b1l) b1l.value = svState.bead1Lv || 0;
+  var b2s = document.getElementById('sv-bead2-skill'); if(b2s){ b2s.value = svState.bead2Skill || ''; svSyncSelectBtn(b2s); }
+  var b2l = document.getElementById('sv-bead2-lv'); if(b2l) b2l.value = svState.bead2Lv || 0;
+  var trapSel = { 'Resistência a Atordoamento': 'sv-trap-stun', 'Resistência a Tremor': 'sv-trap-tremor', 'Resistência a Paralisia': 'sv-trap-para' };
+  Object.keys(trapSel).forEach(function(sk){ var el = document.getElementById(trapSel[sk]); if(el){ el.value = String(svState.traps[sk] || 0); svSyncSelectBtn(el); } });
+  var ms = document.getElementById('sv-monster'); if(ms){ ms.value = svState.monster || ''; svSyncSelectBtn(ms); }
+  var wk = document.getElementById('sv-weak'); if(wk){ wk.value = svState.weakness || 'Raio'; svSyncSelectBtn(wk); }
+  document.querySelectorAll('input[name="obj"]').forEach(function(r){ r.checked = r.value === Rules.objective(); });
+  svBuildLockSelects();
+  svBuildMonsterChips((document.getElementById('sv-monster-search') || {}).value || '');
+  svSyncWeapon(); svSyncBento(); svSyncModeButtons();
+  if(typeof IMPROVE_R !== 'undefined' && IMPROVE_R) renderMyNumbers(IMPROVE_R);
+  var ow = document.getElementById('ow-on'); if(ow) ow.checked = !!Rules.owned();
+  var w = svMatchupWindow(svState.window || 'completo');
+  var note = document.getElementById('sv-window-note');
+  if(note) note.textContent = w.note + ' · pool: ' + svWindowPoolCount(w.id) + ' peças equipáveis.';
+  var warn = document.getElementById('sv-window-warn');
+  if(warn) warn.hidden = !(svState.window === 'r16' || svState.window === 'r17');
+}
+function svClearAllAdjustments(){
+  var snap = svSnapshotAdjustments();
+  svApplyScenarioPreset('solo');
+  if(svState.hunter){ MyNumbers.clear(svState.hunter); if(typeof IMPROVE_R !== 'undefined' && IMPROVE_R) renderMyNumbers(IMPROVE_R); }
+  BentoUptime.set(0);
+  svState.extAff = 0; svState.goldenFood = false;
+  svState.bead1Skill = ''; svState.bead1Lv = 0; svState.bead2Skill = ''; svState.bead2Lv = 0;
+  svState.traps = {};
+  Rules.applyAll({ required: {}, minDef: 0, owned: null, objective: 'robust' });
+  SkillBan.clear();
+  svState.monster = ''; svState.weaknessManual = false;
+  svState.locks = {}; svState.excludedMonsters = [];
+  svSaveInventory();
+  svSyncAllSolverUI();
+  syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState();
+  svUndoToast('Ajustes limpos.', function(){ svRestoreAdjustments(snap); });
+  svRunDeferred();
+}
+function svClearRestrictions(){
+  var snap = svSnapshotAdjustments();
+  Rules.applyAll({ required: {}, minDef: 0, owned: Rules.owned(), objective: Rules.objective() });
+  SkillBan.clear();
+  svState.traps = {};
+  svState.monster = ''; svState.weaknessManual = false;
+  svResetWeakness(true);
+  svSyncAllSolverUI();
+  syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState();
+  svUndoToast('Restrições limpas.', function(){ svRestoreAdjustments(snap); });
+  svRunDeferred();
+}
+function svUndoClearLocks(){
+  var prev = Object.assign({}, svState.locks);
+  svState.locks = {};
+  svSaveInventory();
+  svBuildLockSelects();
+  syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState();
+  svUndoToast('Travas removidas.', function(){
+    svState.locks = prev; svSaveInventory(); svBuildLockSelects();
+    syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState(); svRunDeferred();
+  });
+  svRunDeferred();
+}
+function svUndoClearInventory(){
+  var prevLocks = Object.assign({}, svState.locks);
+  var prevExcl = svState.excludedMonsters.slice();
+  svState.locks = {}; svState.excludedMonsters = [];
+  svSaveInventory(); svBuildLockSelects();
+  var search = document.getElementById('sv-monster-search'); if(search) search.value = '';
+  svBuildMonsterChips('');
+  syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState();
+  svUndoToast('Inventário limpo.', function(){
+    svState.locks = prevLocks; svState.excludedMonsters = prevExcl; svSaveInventory();
+    svBuildLockSelects(); svBuildMonsterChips('');
+    syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState(); svRunDeferred();
+  });
+  svRunDeferred();
+}
+function svUndoToast(msg, restoreFn){
+  var box = document.getElementById('sv-undo');
+  if(!box){ if(restoreFn) restoreFn(); return; }
+  document.getElementById('sv-undo-msg').textContent = msg;
+  box.classList.add('show');
+  clearTimeout(svUndoToast._h);
+  svUndoToast._h = setTimeout(function(){ box.classList.remove('show'); svUndoToast._fn = null; }, 5000);
+  svUndoToast._fn = restoreFn || null;
+}
+function svMobileView(){ var t = document.getElementById('tab-build'); return t && t.classList.contains('sv-mobile-solver') ? 'solver' : 'build'; }
+function svSetMobileView(v){
+  var t = document.getElementById('tab-build');
+  if(!t) return;
+  t.classList.toggle('sv-mobile-solver', v === 'solver');
+  t.classList.toggle('sv-mobile-build', v !== 'solver');
+  var b = document.getElementById('sv-view-build'), s = document.getElementById('sv-view-solver');
+  if(b){ b.classList.toggle('on', v !== 'solver'); b.setAttribute('aria-pressed', v !== 'solver' ? 'true' : 'false'); }
+  if(s){ s.classList.toggle('on', v === 'solver'); s.setAttribute('aria-pressed', v === 'solver' ? 'true' : 'false'); }
+  if(v === 'solver'){ var bm = document.getElementById('build-more'); if(bm) bm.open = true; }
+}
+function initMobileSolverSwitch(){
+  var b = document.getElementById('sv-view-build'), s = document.getElementById('sv-view-solver');
+  if(b) b.addEventListener('click', function(){ svSetMobileView('build'); });
+  if(s) s.addEventListener('click', function(){ svSetMobileView('solver'); });
+}
+function initSolverCopy(){
+  initMobileSolverSwitch();
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('.help-btn') : null;
+    var pop = document.getElementById('sv-popover');
+    if(b){ ev.preventDefault(); svTogglePopover(b); return; }
+    if(pop && !pop.hidden && !(ev.target.closest && ev.target.closest('#sv-popover'))) { pop.hidden = true; pop._key = ''; }
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){ var pop = document.getElementById('sv-popover'); if(pop){ pop.hidden = true; pop._key = ''; } }
+  });
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-open-drawer]') : null;
+    if(!b) return;
+    var d = document.getElementById(b.getAttribute('data-open-drawer'));
+    if(d){ d.open = true; d.scrollIntoView({ block: 'start' }); }
+  });
+  var bar = document.getElementById('sv-chips');
+  if(bar) bar.addEventListener('click', function(ev){
+    var rm = ev.target && ev.target.closest ? ev.target.closest('[data-chip]') : null;
+    if(rm){
+      var id = rm.getAttribute('data-chip'), c = null;
+      svLastChips.forEach(function(x){ if(x.id === id) c = x; });
+      if(c && c.remove){ c.remove(); svAfterAdjustmentChange(); }
+      return;
+    }
+    var clr = ev.target && ev.target.closest ? ev.target.closest('#sv-chips-clear') : null;
+    if(clr) svClearAllAdjustments();
+  });
+  var ub = document.getElementById('sv-undo-btn');
+  if(ub && !ub.dataset.wired){
+    ub.dataset.wired = '1';
+    ub.addEventListener('click', function(){
+      var box = document.getElementById('sv-undo');
+      if(box) box.classList.remove('show');
+      clearTimeout(svUndoToast._h);
+      var fn = svUndoToast._fn; svUndoToast._fn = null;
+      if(fn) fn();
+    });
+  }
+  svRenderChips();
+}
 
 /* ============ TELA 1: GRADE COM FILTROS E ORDENAÇÃO ============ */
 function renderGrid(){
@@ -16880,6 +17346,8 @@ function renderMyNumbers(r, ctx, base){
     '<tr><td>Diferença</td><td class="num">' + (delta >= 0 ? "+" : "") + delta.toFixed(1).replace(".", ",") + '%</td></tr>' +
     '</tbody></table>' +
     notes.map(function(n){ return '<p class="xsub">' + n + '</p>'; }).join("");
+  var rb = document.getElementById("my-reset");
+  if(rb) rb.hidden = !(saved.gear === "R11" || saved.apex === "nao" || saved.atk || saved.elem || saved.aff);
 }
 function initImprove(){
   var ids = ["my-gear", "my-apex", "my-atk", "my-elem", "my-aff"];
@@ -16923,7 +17391,7 @@ var LAST_BUILD_R = null;
 function initBuildNav(){
   var sel = document.getElementById("b-quick-hunter");
   if(sel){
-    sel.innerHTML = '<option value="">Escolher caçador…</option>' +
+    sel.innerHTML = '<option value="">Escolher caçador</option>' +
       HUNTERS.map(function(h){
         return '<option value="' + h.id + '">' + esc(h.name) + ' — ' + h.element + ' · ' + esc(h.weapon) +
           (hunterBadge(h) ? ' (nova, Temporada 1)' : '') + '</option>';
@@ -16961,10 +17429,10 @@ function initBuildNav(){
   if(next) next.addEventListener("click", function(){ stepHunter(1); });
   if(copyBtn) copyBtn.addEventListener("click", function(){
     if(state.hunter === "yumia" && !S1_VIEW){
-      copyText("Yumia — Serralâmina · Dragão · Assalto (Temporada 1)\nGameWith: Radiant Hate's Undying Flame VI (944/472) + Radiant Rath Heart VI · núcleo Black Diablos + Ink of Dragon 4p · amigo Thornwind · time Keres + Freya + Stylia\nMHOBuilds (previsão): Radiant Diablos Tyrannis R15 (1224/612) + Rath Heart V/Hornetaur/Diablos Nero/Bone R15\nDano: sem número publicado.", "Build da Yumia copiada!");
+      copyText("Yumia — Serralâmina · Dragão · Assalto (Temporada 1)\nGameWith: Radiant Hate's Undying Flame VI (944/472) + Radiant Rath Heart VI · núcleo Black Diablos + Ink of Dragon 4p · amigo Thornwind · time Keres + Freya + Stylia\nMHOBuilds (previsão): Radiant Diablos Tyrannis R15 (1224/612) + Rath Heart V/Hornetaur/Diablos Nero/Bone R15\nDano: sem número publicado.", "Build copiada");
     } else if(S1_VIEW === "vitrana"){
       copyText("Vitrana — Lança · Gelo · Assalto (chega 22 jan, Temporada 1)\nSem build publicada ainda.", "Prévia da Vitrana copiada!");
-    } else if(LAST_BUILD_R) copyText(formatBuildSummary(LAST_BUILD_R), "Build copiada!");
+    } else if(LAST_BUILD_R) copyText(formatBuildSummary(LAST_BUILD_R), "Build copiada");
     else showToast("Escolha um caçador para copiar a build.");
   });
 }
@@ -18972,19 +19440,43 @@ function svBuildMonsterChips(filterText){
     btn.addEventListener('click', function(){
       var fam = btn.getAttribute('data-family');
       var idx = svState.excludedMonsters.indexOf(fam);
+      var released = [];
       if(idx >= 0) svState.excludedMonsters.splice(idx, 1);
-      else svState.excludedMonsters.push(fam);
+      else {
+        svState.excludedMonsters.push(fam);
+        SLOTS.forEach(function(slot){
+          var locked = svState.locks[slot];
+          if(locked){
+            var pc = SV_PIECE_BY_NAME && SV_PIECE_BY_NAME[locked];
+            if(pc && svMonsterFamily(pc.set) === fam){ released.push({ slot: slot, piece: locked }); delete svState.locks[slot]; }
+          }
+        });
+      }
       svSaveInventory();
       svBuildLockSelects();
       var search = document.getElementById('sv-monster-search');
       svBuildMonsterChips(search ? search.value : '');
+      if(released.length){
+        var rmsg = released.length === 1
+          ? 'Trava em ' + SLOTLBL[released[0].slot] + ' (' + released[0].piece + ') liberada porque ' + fam + ' foi excluído.'
+          : 'Travas em ' + released.map(function(x){ return SLOTLBL[x.slot]; }).join(', ') + ' liberadas porque ' + fam + ' foi excluído.';
+        svUndoToast(rmsg, function(){
+          var i2 = svState.excludedMonsters.indexOf(fam);
+          if(i2 >= 0) svState.excludedMonsters.splice(i2, 1);
+          released.forEach(function(x){ svState.locks[x.slot] = x.piece; });
+          svSaveInventory();
+          svBuildLockSelects();
+          svBuildMonsterChips((document.getElementById('sv-monster-search') || {}).value || '');
+          syncDrawerBadges(); svRenderChips(); svSyncDirty(); svSyncPoolState(); svRunDeferred();
+        });
+      }
       svRunDeferred();
     });
   });
 }
 function svInit(){
   var sel = document.getElementById('sv-hunter');
-  if(sel) sel.innerHTML = '<option value=""' + (!svState.hunter ? ' selected' : '') + '>Escolher caçador…</option>' +
+  if(sel) sel.innerHTML = '<option value=""' + (!svState.hunter ? ' selected' : '') + '>Escolher caçador</option>' +
     HUNTERS.map(function(h){
     return '<option value="' + h.id + '"' + (h.id === svState.hunter ? ' selected' : '') +
       (h.noDamage ? ' disabled' : '') + '>' +
@@ -19055,7 +19547,7 @@ function svInit(){
         svState.weaknessManual = false;
         svResetWeakness(true);
         var note = document.getElementById('sv-monster-note');
-        if(note) note.textContent = 'Monstros da Temporada 1 com fraqueza publicada: escolher um ajusta a fraqueza ★3, o modo e a razão físico/elemental (premissa do painel — sem tabela de hitzone publicada).';
+        if(note) note.textContent = 'Preenche fraqueza ★3, modo e razão físico/elemental.';
       }
       svRunDeferred();
     });
@@ -19069,6 +19561,8 @@ function svInit(){
       var note = document.getElementById('sv-window-note');
       if(note) note.textContent = w.note + ' · pool: ' +
         svWindowPoolCount(w.id) + ' peças equipáveis.';
+      var warn = document.getElementById('sv-window-warn');
+      if(warn) warn.hidden = !(svState.window === 'r16' || svState.window === 'r17');
     };
     syncWindowNote();
     windowSel.addEventListener('change', function(){
@@ -19099,23 +19593,9 @@ function svInit(){
     });
     bentoEl.addEventListener('change', function(){ BentoUptime.set(parseInt(this.value, 10) || 0); });
   }
-  document.getElementById('sv-clear-locks').addEventListener('click', function(){
-    svState.locks = {};
-    svSaveInventory();
-    svBuildLockSelects();
-    svRunDeferred();
-  });
+  document.getElementById('sv-clear-locks').addEventListener('click', function(){ svUndoClearLocks(); });
   var clearInvBtn = document.getElementById('sv-clear-inventory');
-  if(clearInvBtn) clearInvBtn.addEventListener('click', function(){
-    svState.locks = {};
-    svState.excludedMonsters = [];
-    svSaveInventory();
-    svBuildLockSelects();
-    var search = document.getElementById('sv-monster-search');
-    if(search) search.value = '';
-    svBuildMonsterChips('');
-    svRunDeferred();
-  });
+  if(clearInvBtn) clearInvBtn.addEventListener('click', function(){ svUndoClearInventory(); });
   var monsterSearch = document.getElementById('sv-monster-search');
   if(monsterSearch) monsterSearch.addEventListener('input', function(){
     svBuildMonsterChips(this.value);
@@ -19130,7 +19610,8 @@ function svInit(){
     rb.disabled = false; rb.removeAttribute('aria-busy');
     if(svState.result) svRenderResult();
     else document.getElementById('sv-result').innerHTML = '';
-    document.getElementById('sv-status').textContent = 'Busca cancelada.';
+    svSetCancelled();
+    svSyncDirty();
   });
 }
 function svSetSolverMode(m){
@@ -19151,14 +19632,6 @@ function svSyncBento(){
   var p = BentoUptime.pct();
   if(document.activeElement !== el) el.value = p;
   val.textContent = p > 0 ? p + '%' : '0% (desligado)';
-}
-function svFastStatus(r, h, mode){
-  var nm = h.name + ', ' + (mode === 'radiant' ? 'Radiante' : 'normal');
-  if(!BuildRules.isActive()) return 'Ótimo pré-provado (32/32) carregado para ' + h.name + ' (' + (mode === 'radiant' ? 'Radiante' : 'normal') + ').';
-  if(r.infeasible) return r.message || 'Nenhuma build cumpre as regras ativas.';
-  if(r.peakPending || r.robustPending) return 'Valor provisório com as regras ativas — recalculando em segundo plano…';
-  if(r.exact === false) return 'Melhor build encontrada com as regras aplicadas (' + nm + ').';
-  return 'Ótima com as regras aplicadas (' + nm + ').';
 }
 function svOnBanChange(){ if(svState._init && svState.hasRun) svRunDeferred(); }
 function svHasCustomConstraints(){
@@ -19182,7 +19655,7 @@ function svScrollResult(){
 function svRunDeferred(fromUser){
   if(!svState.hunter) return;
   var status = document.getElementById('sv-status');
-  if(status) status.textContent = 'Calculando…';
+  if(status) status.textContent = 'Calculando melhor build…';
   scheduleTransition("solver", function(){ svRun(fromUser); },
     document.getElementById('sv-result'));
 }
@@ -19192,8 +19665,14 @@ function svRun(fromUser){
   if(h && h.noDamage){
     svState.result = null; svState.hasRun = false;
     document.getElementById('sv-result').innerHTML = '';
-    document.getElementById('sv-status').textContent =
-      h.name + ' está fora do Solver: sem número de dano publicado e sem modelo do kit da Serralâmina no motor (frascos, modo Machado, passiva de especialização). Escolha outro caçador para calcular.';
+    svSetStatus('Yumia fora do Solver por enquanto' +
+      '<span class="sv-status-sub">Sem rota de Combo DPS publicada para estimar dano. Veja a build recomendada da Temporada 1.</span>' +
+      '<button type="button" class="sv-linkbtn" data-s1-go="presets:Temporada 1">Abrir Presets S1</button>');
+    return;
+  }
+  if(svPoolIsEmpty()){
+    svSetPoolZero();
+    svSyncDirty();
     return;
   }
   if(svState.activeSearch){ svState.activeSearch.cancel(); svState.activeSearch = null; }
@@ -19224,7 +19703,9 @@ function svRun(fromUser){
     svState.hasRun = true;
     svState.lastRunKey = svRunKey(h, mode, null);
     svRenderResult();
-    status.textContent = svFastStatus(r, h, mode);
+    if(r.infeasible) svSetNoCombo(); else svSetPoolStatus();
+    svSyncDirty();
+    if(fromUser && typeof isPhone === 'function' && isPhone() && svMobileView() === 'solver') svSetMobileView('build');
     if(fromUser) svScrollResult();
     return;
   }
@@ -19244,7 +19725,9 @@ function svRun(fromUser){
       svState.hasRun = true;
       svState.lastRunKey = svRunKey(h, mode, variant);
       svRenderResult();
-      status.textContent = 'Ótimo provado para ' + variant.weaponType + ' de ' + variant.element + ' (busca exata já feita para esta arma).';
+      svSetPoolStatus();
+      svSyncDirty();
+      if(fromUser && typeof isPhone === 'function' && isPhone() && svMobileView() === 'solver') svSetMobileView('build');
       if(fromUser) svScrollResult();
       return;
     }
@@ -19256,7 +19739,7 @@ function svRun(fromUser){
   runBtn.disabled = true;
   runBtn.setAttribute('aria-busy', 'true');
   runBtn.classList.remove('is-success', 'is-error');
-  status.textContent = 'Buscando ótima com motor branch-and-bound v5…';
+  status.textContent = 'Calculando melhor build…';
   document.getElementById('sv-result').innerHTML =
     '<div class="skel-result" aria-hidden="true">' +
     '<div class="skel-panel"><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div>' +
@@ -19275,7 +19758,7 @@ function svRun(fromUser){
     function(pr){
       var ratio = pr.total > 0 ? Math.min(0.95, Math.max(0.08, (pr.leaves + pr.pruned) / pr.total)) : 0.5;
       progBar.style.transform = 'scaleX(' + ratio + ')';
-      status.textContent = 'Avaliando… melhor até agora: ' + fmt(Math.round(pr.best)) + ' (' + fmt(pr.nodes) + ' nós)';
+      status.textContent = 'Avaliando ' + fmt(svWindowPoolCount(svState.window || 'completo')) + ' peças no pool. Pode cancelar a qualquer momento.';
     },
     function(out){
      scheduleTransition("solver-result", function(){
@@ -19285,14 +19768,21 @@ function svRun(fromUser){
         runBtn.disabled = false; runBtn.removeAttribute('aria-busy');
         if(svState.result) svRenderResult();
         else document.getElementById('sv-result').innerHTML = '';
-        status.textContent = 'Busca cancelada.';
+        svSetCancelled();
+        svSyncDirty();
         return;
       }
       progWrap.hidden = true;
       cancelBtn.hidden = true;
       runBtn.disabled = false;
       runBtn.removeAttribute('aria-busy');
-      if(out.error){ runBtn.classList.add('is-error'); status.textContent = out.error; return; }
+      if(out.error){
+        runBtn.classList.add('is-error');
+        if(out.error.indexOf('Nenhuma build cumpre') === 0) svSetNoCombo();
+        else status.textContent = out.error;
+        svSyncDirty();
+        return;
+      }
       runBtn.classList.add('is-success');
       setTimeout(function(){ runBtn.classList.remove('is-success'); }, 1600);
       var b = out.best, d = out.doc;
@@ -19315,12 +19805,13 @@ function svRun(fromUser){
       svState.hasRun = true;
       svState.lastRunKey = svRunKey(h, mode, variant);
       svRenderResult();
-      status.textContent = (out.proven ? 'Ótimo provado' : 'Melhor encontrado') + ' em ' + out.ms + ' ms (' + fmt(out.nodes) + ' nós avaliados).';
+      svSetPoolStatus();
+      svSyncDirty();
+      if(fromUser && typeof isPhone === 'function' && isPhone() && svMobileView() === 'solver') svSetMobileView('build');
       if(fromUser) svScrollResult();
       /* Custo da trava: mesma busca exata, mesmo monstro/janela/opções,
          sem as travas mínimas — a diferença é o preço da trava. */
       if(matchupCtx && trapConstraints){
-        status.textContent += ' Medindo o custo da trava (mesma busca sem trava)…';
         var trapRunKey = svState.lastRunKey;
         SearchRunner.run({ hid: h.id, mode: mode, lockedBySlot: svState.locks,
           excludedMonsters: svState.excludedMonsters, constraints: null,
@@ -19344,8 +19835,8 @@ function svRun(fromUser){
               'busca sem trava não concluiu' };
           }
           svRenderResult();
-          status.textContent = (out.proven ? 'Ótimo provado' : 'Melhor encontrado') +
-            ' em ' + out.ms + ' ms (' + fmt(out.nodes) + ' nós avaliados).';
+          svSetPoolStatus();
+          svSyncDirty();
         });
       }
      }, document.getElementById('sv-result'));
@@ -20096,7 +20587,7 @@ function renderSolver(){
     if(hs && hs.value !== ''){ hs.value = ''; svSyncSelectBtn(hs); }
     svSyncWeapon();
     var st0 = document.getElementById('sv-status');
-    if(st0) st0.textContent = 'Escolha um caçador para resolver a build.';
+    if(st0) st0.textContent = 'Escolha um caçador para montar a build';
     var rs0 = document.getElementById('sv-result');
     if(rs0) rs0.innerHTML = '';
     return;
@@ -20210,7 +20701,7 @@ function renderInsights(r){
   if(BuildRules.isActive()){
     html += '<div class="ins-block"><div class="ins-title">Regras ativas' + esc(BuildRules.label()) + "</div>";
     var c = Insights.cost(r);
-    if(r.infeasible) html += '<p class="ins-warn">' + esc(r.message || "Nenhuma build cumpre as regras ativas.") + "</p>";
+    if(r.infeasible) html += '<p class="ins-warn">Nenhuma build cumpre todas as regras.</p>';
     else if(r.violates) html += '<p class="ins-warn">Estimativa provisória: ainda não cumpre todas as regras. A busca exata está rodando.</p>';
     else if(r.peakPending || r.robustPending) html += '<p class="ins-note">Valor provisório — recalculando em segundo plano…</p>';
     if(c && !r.infeasible){
@@ -22763,7 +23254,7 @@ var FilterUI = (function(){
     document.querySelectorAll('input[name="obj"]').forEach(function(r){ r.addEventListener("change", function(){ if(this.checked) Rules.setObjective(this.value); }); });
     $("sb-reset").addEventListener("click", function(){ BuildRules.batch(function(){ SkillBan.reset(); Rules.clear(); BentoUptime.set(0); }); });
     $("sb-clear").addEventListener("click", function(){ SkillBan.clear(); });
-    $("sb-clearrules").addEventListener("click", function(){ Rules.clear(); });
+    $("sb-clearrules").addEventListener("click", function(){ svClearRestrictions(); });
     $("pf-select").addEventListener("change", function(){ $("pf-del").disabled = !Profiles.isUser(this.value); });
     $("pf-apply").addEventListener("click", function(){ Profiles.apply($("pf-select").value); });
     $("pf-save").addEventListener("click", function(){ $("pf-name-row").hidden = false; $("pf-name").focus(); });
@@ -22777,7 +23268,7 @@ var FilterUI = (function(){
       var opt = sel.options[sel.selectedIndex];
       var pname = opt ? opt.textContent : "este perfil";
       ConfirmModal.ask({
-        title: "Excluir perfil?",
+        title: "Excluir \"" + pname + "\"?",
         body: "O perfil \u201C" + pname + "\u201D é apagado. As regras atuais da build continuam como estão. Não dá para desfazer.",
         confirmLabel: "Excluir perfil",
         onConfirm: function(){ Profiles.remove(id); renderProfiles(); showToast("Perfil excluído."); }
@@ -24810,6 +25301,7 @@ function buildMhoExportPayload(){
         "Peças equivalentes PT-BR/EN trazem aliasOf; namePt/nameEn só com nome publicado no mesmo grau — sem fonte ou grau diferente, o outro idioma é null.",
         "v5.76: afinidade serializada com 2 casas em matchup/optimals/optimalRealistic (recalculada da build com roundMetric(aff, 2) — o precomputado guardava 1 casa e perdia a fração da arma: arkaya Deviljho apex 12,2 → 12,15 com arma 3,15; frontier já preservava 2 casas). condition.heavySkillsPresent propaga inactive: true das skills que attribution.skills marca inactive (gatilho de arma/modo desligado no contexto — ex.: Defesa Ofensiva em haze|geral|comfort e madelyn|radiant|comfort, armas Duplas-lâminas/Arco), com o gatekeeper conferindo a coerência. Nenhum dano, build ou preset mudou; Oráculo não re-rodado (ajuste de serialização). Biblioteca de Escolhas UX aplicada na organização da tela (hierarquia, 1 ação primária, número com contexto, fonte mínima de rótulo) sem tocar em números. Premissa da ordem Reforço de Vida vs Surto Lv3 mantida — checagem em jogo, não correção.",
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
+        "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.78: correção dos 3 defeitos da conferência ao vivo da v5.77 — badges das 3 gavetas sempre visíveis com a contagem (0 quando vazia); status do Solver e linha de alvo com o secundário escuro legível no pergaminho nos dois temas; título da gaveta em uma linha e resumo da gaveta 1 encurtado (★3 Raio). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "Auditoria #12 (v5.75): modelo de EHP refeito — Reforço de Vida soma +10/+20/+30 de Vida máxima antes do corte percentual do Surto, o +50 de defesa da Desesperança protege só o trecho da barra até 61 de Vida e Bênção entra pelo valor esperado da redução (Lv1 3,75%, Lv2 7,5%, Lv3 12,5%, Lv4 15%, Lv5 24%; meta.solverConfig.ehpModel). Critério de comfort novo (meta.solverConfig.comfortCriterion, condition.comfortBasis): sem Desesperança e sem Surto; ou removeu a Desesperança do máximo ou caiu o nível de Surto vs máximo com EHP maior que o do máximo; ou EHP pelo menos 5% maior que o do máximo (máximo com Desesperança ou Surto) — os quatro casos \"+2 de defesa\" da v5.74 (haze|geral, luxheart|radiant, fated|geral, fated|radiant) perderam o status e trocaram de build. Comfort mudou em 7/32 (fated geral/radiante, haze geral, raya geral/radiante, ryunosuke radiante, luxheart radiante; vias: 30 remoção/queda, 1 sem Desesperança/Surto, 1 EHP +5%); noHeavy não trocou de build em nenhum dos 32, só o EHP recalculado; nenhum dano máximo mudou e o teto de perda de 3% passou a cobrir 23/32 (antes 26/32). maxEhp conferido: é o EHP genuíno do glass cannon (Surto Lv3 corta a Vida para 40–44), agora com Reforço de Vida somado (keres|geral 448 → 493, luka|geral 446 → 464, midori|radiant 449 → 494). skills[] do matchup ordenadas por nível desc, nome asc; auditExport ganhou FRONTIER_COMFORT_CRITERION e MATCHUP_SKILLS_ORDER; types.ts sincronizado (acumuloRule, canonicalPool, comfortCriterion, ehpModel, comfortBasis; buddy órfão removido). Oráculo re-rodado de uma vez (teórico 32/32, realista 32/32, fronteira 64/64, matchup 32/32, 0 divergências) com os quatro carimbos alinhados.",
         "Motor do auditor portado (v5.74): buildCanonicalPool/getCanonicalBuildKey (pool canônico de 273 peças e identidade física da fronteira), canonicalizeSlotOrder/roundMetric (pieceIds na ordem de slots, sem ruído de ponto flutuante), resolveBestMatchupConfig/buildSharedS1WeaponIndex (Predestinado testa todas as fraquezas, visagem do elemento ativo, arma S1 compartilhada por tipo/elemento fora do pre-s1), reoptimizeSquadMainExact/pruneSlotPareto (fallback exato do Main no squadCross, sem busca local de 1 peça) e auditExport como segunda camada do validateMhoExport (erro barra o download com ruleId/path/fixHint). Constantes reconciliadas contra o catálogo: visagens por elemento conferidas, sinônimos EN→PT conferidos, Acúmulo calibrado nos 16 caçadores. As 14 entradas do Predestinado em arma S0 fora do pre-s1 (Raio 4, Dragão 8, Gelo 2) não têm Fuzilarco Pesado S1 R15 publicado para o par — S0 marcada e justificada. Nenhum dano, build ou preset mudou em relação à v5.73; Oráculo re-rodado sobre o pool canônico (teórico 32/32, realista 32/32, 0 divergências) e auditExport no export completo com 0 erros.",
