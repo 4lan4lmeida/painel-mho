@@ -1,0 +1,8 @@
+{
+  "description": "Painel de Monster Hunter Outlanders com as melhores builds de armadura e skills de dano para os 16 caçadores, com Solver e checklist da Season 0.",
+  "entry": "index.html",
+  "name": "Painel MHO",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "painel-mho"
+}
