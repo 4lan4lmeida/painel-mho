@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.81)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.82)</title>
     <script>
       (function(){
         try{
@@ -1188,24 +1188,25 @@ details.mini-fold > summary .sum-count, details.sb-fold > summary .sum-count, de
 .ins-act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
 .ins-res { color: var(--text-secondary); font-size: .85rem; }
 
-/* ===== Melhor Time ===== */
-.team-controls { margin-bottom: 16px; }
-.team-controls .toolbar { gap: 12px; }
-.team-controls .seg { flex: 1 1 320px; max-width: none !important; }
-.team-controls .seg button { white-space: normal; font-size: .95rem; padding: 12px 10px; }
-.team-controls .twhy { margin: 14px 0 0; }
+/* ===== Melhor Time (v5.82) ===== */
+.team-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+.team-head-left { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; min-width: 0; }
+.team-head-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.team-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.team-field > label, .team-label { font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+.team-field select { min-width: 180px; }
+.team-head-flags { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.team-head-flags:empty { display: none; }
+.team-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.fold-sum { display: inline-flex; align-items: center; gap: 6px; }
+.tbscore-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.tb-swap-btn { min-height: 44px; padding: 8px 16px; font-size: .9rem; }
+.team-swap-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.team-swap-list .btn-soft { width: 100%; justify-content: flex-start; min-height: 44px; text-align: left; }
+.tbuddy-seal { margin: 8px 0 10px; font-size: .86rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .twhy { font-size: .97rem; margin: 0 0 14px; max-width: 72ch; overflow-wrap: break-word; }
 .twhy b { color: var(--accent); }
-.teamcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(var(--space-3), 2vw, 18px); margin-bottom: clamp(12px, 2vw, 18px); }
-@container (max-width: 900px) { .teamcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tcard { padding: 12px; position: relative; }
-.tcard.main, .tbcard.main, .fated-solve { box-shadow: 0 0 0 2px var(--action-primary), var(--shadow-lift); }
-.tcard .tnm { font-family: var(--font-body); font-size: 1.1rem; font-weight: 500; line-height: 1.25; margin-top: 10px; }
-.tcard .trole { font-size: .8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-top: 1px; }
-.tcard .tdmg { font-family: var(--font-body); font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: var(--action-primary); margin-top: var(--space-2); font-variant-numeric: tabular-nums; }
-.tcard .tdmg small { font-family: var(--font-body); font-size: .8rem; font-weight: 600; color: var(--text-secondary); }
-.tcard .tmeta { font-size: .86rem; color: var(--text-secondary); margin-top: 2px; }
-.tbuddy-pill { display: flex; align-items: center; gap: 6px; margin-top: 13px; padding: 5px 8px; border-radius: var(--radius-md); background: var(--surface-tint); font-size: .8rem; font-weight: 600; }
+.tbcard.main, .fated-solve { box-shadow: 0 0 0 2px var(--action-primary), var(--shadow-lift); }
 .tloss { font-size: .87rem; line-height: 1.45; margin-top: 8px; padding: 7px 9px; border-radius: var(--radius-sm); background: var(--surface-tint); color: var(--text-secondary); }
 .tloss b { color: var(--text-primary); }
 .trolefocus { font-size: .87rem; color: var(--text-secondary); margin: 0 0 8px; }
@@ -2452,7 +2453,6 @@ button[data-tip] { cursor: pointer; }
   .pr-more > summary { min-height: 48px; }
 
   /* Time e Temporada */
-  .team-controls .seg button { font-size: .9rem; padding: 10px 6px; }
   .check li { padding: 8px 6px; }
   .evgrid { gap: 10px; }
 
@@ -2603,7 +2603,7 @@ button[data-tip] { cursor: pointer; }
   body[data-tab="time"] .gsearch { display: none; }
 
   /* Modos: sem nowrap, palavra quebra em duas linhas, nada corta */
-  .bsum-modes button, .bh-seg button, .seg button, .team-controls .seg button {
+  .bsum-modes button, .bh-seg button, .seg button {
     white-space: normal; overflow-wrap: break-word; min-width: 0;
   }
   .bsum-modes button { font-size: .86rem; padding: 7px 6px; }
@@ -4670,32 +4670,7 @@ section > .sub { font-size: .92rem; opacity: .85; }
 @media (max-width: 560px) {
   .bsum-pieces { grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); }
 }
-/* Time: os 4 botoes numa unica fileira, um trilho so */
-.team-controls .toolbar {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0; padding: 4px; border-radius: 6px;
-  background: linear-gradient(180deg, #3a2c18, #2a1f10);
-  border: 1px solid rgba(122,90,40,.8);
-  box-shadow: inset 0 1px 0 rgba(246,221,142,.25), 0 3px 8px rgba(12,7,2,.35);
-}
-.team-controls .seg {
-  display: contents;
-}
-.team-controls .seg button {
-  min-height: 52px; padding: 8px 6px; border: 0; border-radius: 4px;
-  background: transparent; color: #e8dcc0; font-size: .94rem; font-weight: 600;
-  line-height: 1.2; white-space: normal; overflow-wrap: normal; word-break: normal;
-}
-.team-controls .seg button + button { box-shadow: inset 1px 0 0 rgba(246,221,142,.18); }
-.team-controls #t-harm-on { box-shadow: inset 2px 0 0 rgba(246,221,142,.45); }
-.team-controls .seg button.on, .team-controls .seg button[aria-pressed="true"] {
-  background: linear-gradient(180deg, #f6dd8e, #e9c25c 55%, #d9a93a);
-  color: #33240a; font-weight: 800;
-  box-shadow: inset 0 1px 0 rgba(255,252,240,.8), 0 2px 6px rgba(12,7,2,.45);
-}
-@media (max-width: 640px) {
-  .team-controls .seg button { font-size: .8rem; padding: 8px 3px; min-height: 56px; }
-}
+
 
 /* Harmonia: dano do esquadrão herói, explicação escaneável */
 .harm-hero { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 6px 0 10px; }
@@ -4845,19 +4820,7 @@ section > .sub { font-size: .92rem; opacity: .85; }
 .pr-item .pr-dmg { font-size: 2.3rem; margin: 4px 0 6px; }
 .pr-item .pr-meta { color: #6b5836; }
 
-/* Time: um único controle, 4 botões na mesma linha, um só ativo */
-.team-controls .toolbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.team-controls .toolbar > button {
-  min-height: 52px; padding: 8px 4px; border: 0; border-radius: 4px;
-  background: transparent; color: #e8dcc0; font-size: clamp(.78rem, 2.6vw, .98rem);
-  font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.team-controls .toolbar > button + button { box-shadow: inset 1px 0 0 rgba(246,221,142,.18); }
-.team-controls .toolbar > button.on {
-  background: linear-gradient(180deg, #f6dd8e, #e9c25c 55%, #d9a93a);
-  color: #33240a; font-weight: 800;
-  box-shadow: inset 0 1px 0 rgba(255,252,240,.8), 0 2px 6px rgba(12,7,2,.45);
-}
+
 
 /* Nav como a do jogo: aba ativa com fundo dourado limpo e divisor
    decorativo, sem brilho difuso/mancha atrás do texto */
@@ -5079,8 +5042,6 @@ section > .sub { font-size: .92rem; opacity: .85; }
   .sb-chip button { min-width: 44px; min-height: 44px; }
   .gsearch-item { min-height: 56px; }
   .pr-actions .btn-primary, .pr-actions .btn-soft { min-height: 52px; }
-  .team-controls .toolbar > button { min-height: 56px; white-space: normal;
-    overflow: visible; text-overflow: clip; }
   .build-nav .bn-arrows button { min-height: 52px; }
   details.fold > summary, .pr-more > summary { min-height: 52px; }
 }
@@ -5169,9 +5130,7 @@ section > .sub { font-size: .92rem; opacity: .85; }
   line-height: 1.12; text-align: center;
 }
 .hcard .hmeta { margin-top: auto; }
-.team-controls .toolbar > button {
-  min-width: 0; overflow-wrap: normal; word-break: normal; hyphens: none;
-}
+
 @media (max-width: 700px), (orientation: landscape) and (max-height: 500px) {
   html { scroll-padding-top: calc(48px + env(safe-area-inset-top, 0px));
     scroll-padding-bottom: calc(140px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
@@ -5180,34 +5139,7 @@ section > .sub { font-size: .92rem; opacity: .85; }
   .filterbar .field-label { line-height: 1.35; }
   .hcard .hnm { padding-inline: 8px; }
 
-  /* Time: um unico controle 2x2, segmentos do mesmo tamanho, palavra
-     nunca quebra no meio (antes "Otimas individuais" virava 3 linhas
-     com um "s" sozinho na fileira de 4) e um so ativo em dourado */
-  .team-controls .toolbar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr; gap: 0;
-  }
-  .team-controls .toolbar > button {
-    width: 100%; height: 100%; min-width: 0; min-height: 56px;
-    padding: 8px 6px; font-size: .92rem; line-height: 1.18;
-    white-space: normal; overflow-wrap: normal; word-break: normal;
-    hyphens: none; text-wrap: balance;
-  }
-  .team-controls .toolbar > button + button { box-shadow: none; }
-  .team-controls .toolbar > button:nth-child(even) {
-    box-shadow: inset 1px 0 0 rgba(246,221,142,.18);
-  }
-  .team-controls .toolbar > button:nth-child(n+3) {
-    box-shadow: inset 0 1px 0 rgba(246,221,142,.18);
-  }
-  .team-controls .toolbar > button:nth-child(n+3):nth-child(even) {
-    box-shadow: inset 1px 0 0 rgba(246,221,142,.18),
-      inset 0 1px 0 rgba(246,221,142,.18);
-  }
-  .team-controls #t-harm-on { box-shadow: inset 0 1px 0 rgba(246,221,142,.18); }
-  .team-controls .toolbar > button.on {
-    box-shadow: inset 0 1px 0 rgba(255,252,240,.8), 0 2px 6px rgba(12,7,2,.45);
-  }
+
 }
 
 /* v5.28 — alinhamento dos cards do Time (print com linhas vermelhas,
@@ -6047,16 +5979,14 @@ select, .sel-search { font-size: 16px; }
 #tab-time, #tab-build { display: flex; flex-direction: column; }
 #tab-time > *, #tab-build > * { min-width: 0; }
 #tab-time > h2 { order: 0; }
-#tab-time > #team-sub { order: 1; }
-#tab-time > #team-empty { order: 2; }
-#tab-time > #team-controls { order: 3; }
-#tab-time > #team-cards { order: 4; }
-#tab-time > #team-fated { order: 5; }
-#tab-time > #team-grid { order: 6; }
-#tab-time > #team-builds-fold { order: 7; }
-#tab-time > #balanced-title { order: 8; }
-#tab-time > #balanced-team { order: 9; }
-#tab-time > #s1-team { order: 10; }
+#tab-time > #team-head { order: 1; }
+#tab-time > #team-chips { order: 2; }
+#tab-time > #team-empty { order: 3; }
+#tab-time > #team-fated { order: 4; }
+#tab-time > #team-score-panel { order: 5; }
+#tab-time > #team-grid4 { order: 6; }
+#tab-time > #balanced-fold { order: 7; }
+#tab-time > #s1-team { order: 8; }
 #tab-build > #build-nav { order: 0; }
 #tab-build > #build-skeleton { order: 1; }
 #tab-build > #build-empty { order: 2; }
@@ -6580,62 +6510,70 @@ section > .sub { opacity: 1; }
     <!-- TELA 4: MELHOR TIME -->
     <section id="tab-time" role="tabpanel" aria-labelledby="tabbtn-time" hidden>
       <h2>Melhor time</h2>
-      <p class="sub" id="team-sub">Principal: <b id="team-for"></b></p>
-      <div class="empty-state" id="team-empty" hidden>
-        <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg></div>
-        <h3>Nenhum caçador selecionado</h3>
-        <p>Escolha o principal para montar o time.</p>
-        <button type="button" class="btn-primary" id="team-empty-go">Escolher caçador</button>
-      </div>
-      <div id="s1-team"></div>
-      <div class="panel team-controls" id="team-controls"><div class="toolbar" role="group" aria-label="Modo do time">
-          <button type="button" id="t-geral" class="on" aria-pressed="true">Monstro normal</button>
-          <button type="button" id="t-radiant" aria-pressed="false">Monstro Radiante</button>
-          <button type="button" id="t-harm-on" aria-pressed="true" aria-label="Builds em harmonia (Esquadrão)">Harmonia</button>
-          <button type="button" id="t-harm-off" aria-pressed="false">Ótimas individuais</button>
-      </div>
-      <details class="mini-fold">
-        <summary>Como funciona</summary>
-        <p class="twhy" id="team-why"></p>
-        <p class="xsub" id="team-how"></p>
-      </details>
-      </div>
-      <div class="teamcards" id="team-cards"></div>
-      <div class="panel fated-solve" id="team-fated" hidden></div>
-      <div class="buildgrid" id="team-grid">
-        <div class="panel">
-          <h3>Dano do esquadrão</h3>
-          <div class="scorewrap">
-            <div class="scorebig"><span id="team-score">—</span></div>
-            <div>
-              <div class="verdict" id="team-verdict"></div>
-              <div class="empty" id="team-base-note"></div>
+      <div class="panel team-head" id="team-head">
+        <div class="team-head-left">
+          <div class="team-field">
+            <label for="team-principal">Principal</label>
+            <select id="team-principal" aria-label="Caçador principal do time"></select>
+          </div>
+          <div class="team-field">
+            <span class="team-label" id="team-alvo-label">Alvo</span>
+            <div class="seg" role="group" aria-labelledby="team-alvo-label">
+              <button type="button" id="t-geral" class="on" aria-pressed="true">Normal</button>
+              <button type="button" id="t-radiant" aria-pressed="false">Radiante</button>
             </div>
           </div>
-          <div id="team-meter"></div>
-          <details class="fold" style="margin-top:12px;">
-            <summary>Harmonia e sinergias</summary>
-            <div class="harm-pillars" id="team-pillars"></div>
-            <div id="team-synergies"></div>
-          </details>
-        </div>
-        <div class="panel">
-          <h3>Trocar companheiros</h3>
-          <div id="team-selects"></div>
-          <div style="display:grid;gap:8px;margin-top:12px;">
-            <button type="button" class="btn-primary" id="btn-best-team" style="width:100%;">Restaurar melhor time</button>
-            <button type="button" class="btn-soft" id="btn-copy-team" style="width:100%;">Copiar resumo</button>
+          <div class="team-field">
+            <span class="team-label">Critério <button type="button" class="help-btn" data-pop="team-criterion" aria-label="Como funciona o critério">?</button></span>
+            <div class="seg" role="group" aria-label="Critério do time">
+              <button type="button" id="t-harm-on" class="on" aria-pressed="true">Harmonia</button>
+              <button type="button" id="t-harm-off" aria-pressed="false">Ótimas individuais</button>
+            </div>
           </div>
         </div>
+        <div class="team-head-right">
+          <button type="button" class="btn-soft" id="btn-use-build" hidden>Usar caçador da Build</button>
+          <button type="button" class="btn-primary" id="btn-best-team">Restaurar melhor time</button>
+          <button type="button" class="btn-soft" id="btn-copy-team">Copiar resumo</button>
+        </div>
+        <div class="team-head-flags" id="team-head-flags" aria-live="polite"></div>
       </div>
-
-      <details class="fold" id="team-builds-fold">
-        <summary>Builds dos 4</summary>
-        <div class="teambuilds" id="team-builds"></div>
+      <div class="sv-chips-bar" id="team-chips" hidden>
+        <span class="sv-chips-line">Calculando com ajustes do Solver:</span>
+        <span id="team-chips-list"></span>
+        <button type="button" class="sv-linkbtn" id="team-chips-edit">Editar no Solver</button>
+      </div>
+      <div class="empty-state" id="team-empty" hidden>
+        <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg></div>
+        <h3>Escolha o caçador principal para montar o time</h3>
+        <p>Selecione acima ou pressione / para buscar.</p>
+        <div class="team-quick" id="team-quick"></div>
+      </div>
+      <div id="s1-team"></div>
+      <div class="panel fated-solve" id="team-fated" hidden></div>
+      <div class="panel" id="team-score-panel" hidden>
+        <h3>Dano do esquadrão</h3>
+        <div class="scorewrap">
+          <div class="scorebig"><span id="team-score">—</span></div>
+          <div>
+            <div class="verdict" id="team-verdict"></div>
+            <div class="empty" id="team-base-note"></div>
+          </div>
+        </div>
+        <p class="twhy" id="team-delta" style="margin:8px 0 0;"></p>
+        <p class="twhy" id="team-syn-summary" style="margin:8px 0 0;"></p>
+        <div id="team-meter"></div>
+        <details class="fold" id="team-syn-fold" style="margin-top:12px;">
+          <summary><span class="fold-sum">Sinergias ativas <button type="button" class="help-btn" data-pop="team-synergies" aria-label="De onde vêm as sinergias">?</button></span></summary>
+          <div class="harm-pillars" id="team-pillars"></div>
+          <div id="team-synergies"></div>
+        </details>
+      </div>
+      <div class="teambuilds" id="team-grid4" hidden></div>
+      <details class="fold" id="balanced-fold" hidden>
+        <summary><span class="fold-sum">Alternativa equilibrada <button type="button" class="help-btn" data-pop="team-balanced" aria-label="O que é a alternativa equilibrada">?</button></span></summary>
+        <div id="balanced-team"></div>
       </details>
-
-      <h3 class="group-title" id="balanced-title">Time equilibrado</h3>
-      <div id="balanced-team"></div>
     </section>
 
     <!-- TELA 5: TEMPORADA -->
@@ -7088,6 +7026,7 @@ section > .sub { opacity: 1; }
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.82 — Aba Time no padrão do Solver (29/12/2026):</b> cabeçalho fixo com Principal (busca com /), Alvo (Normal/Radiante) e Critério (Harmonia/Ótimas individuais) + Restaurar melhor time e Copiar resumo; "Usar caçador da Build" quando o Principal diverge da Build e badge "Composição personalizada" quando há troca manual; faixa read-only "Calculando com ajustes do Solver:" só com os parâmetros que de fato recalculam o time (Fã de Marmita, skills excluídas, exigências, defesa mínima e só peças que tenho); placar com delta contra o outro critério e resumo de 1 linha das sinergias; grade de 4 cards compactos com Trocar inline nos slots 2–4, "Ver build" expansível e "Abrir na Build"; "Sinergias ativas" e "Alternativa equilibrada" (recolhida por padrão) com popovers ?; estado vazio com atalhos S1 (Yumia, Keres, Freya, Stylia); selos "Fora do cálculo numérico" (Yumia) e "Bônus não publicado" (Thornwind); "Amigo" unificado para "Parceiro" e "Companheiros" para "Integrantes" na aba. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.81 — Ficha do caçador e Presets no padrão do Solver (29/12/2026):</b> topo compacto (dano Normal/Radiante, selo do cenário, delta vs documentada) + faixa clicável "Parâmetros alterados · Recalcular build" no lugar do badge "Build desatualizada"; Armadura e Visagem e parceiro abertos, resto em 5 abas internas (Habilidades, Próxima melhoria, Intervalo, Jogabilidade, Presets do caçador); "Jogabilidade — GameWith" vira "Jogabilidade" com "Fonte: GameWith" no rodapé; selos "Visagem expirada (Raio)" e "Fora do Solver" (Yumia, com link para o guia S1); Presets com chips de temporada (Todos, Temporada 1, S0 recalculado, Meus salvos), barra de chips ativos com "Limpar filtros", Origens em 1 linha + popover ?, "Salvar preset atual" e selos por card (S1, S0 recalc., Visagem expirada, Sem dano publicado) com no máximo 2 ações por card ("Abrir na Build" + "Travar no Solver"; Yumia: "Ver guia S1"). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.80 — Correção do kit de Fogo do Predestinado + 5 ajustes de copy (29/12/2026):</b> (1) <b>Radiant Gama Cannon VI R15 publicada:</b> o Alan apontou que a nota ("sem arma S1 de Fuzilarco Pesado de Fogo com stats R15 publicados") estava errada — stats R15 lidos ao vivo no MHOBuilds (1156/578/0%; R14 1019/510, R16 1293/646, R17 1430/714; Dodogama Radiante abre 10/01 21:00 UTC — as notas do patch 1.1.7.2 dizem 3 Jan, divergência registrada); em R15 a S1 supera a S0 Apex (Baioneta Cintilante 1040/520) e o kit de Fogo vira S1 a partir de R15 — 16 caçadores com arma R15 S1, ótimos/fronteira/realista recalculados, Oráculo: 4 compares exaustivos do Predestinado re-rodados (geral/Radiante × teórico/realista, 4/4 idênticos) + subconjuntos dos 32 re-rodados (teórico 32/32, realista 32/32, fronteira 64/64, matchup 32/32, 0 divergências; os outros 30 caçadores/modos carregam a prova completa da v5.75); no matchup nenhum monstro é fraco contra Fogo, então nenhuma entrada testa a variante de Fogo; as 16 entradas apex/r17 em S0 (Raio 4, Dragão 10, Gelo 2) foram re-resolvidas com a base nova do kit (1156/578 — regra do motor: base da variante = base do kit, conferida pela autoverificação; só a Água foge, pela S1 compartilhada) e os danos subiram; Uragaan apex/r17 trocaram Água (4961) por Dragão (5020), maior dano entre as fraquezas do monstro; as entradas pre-s1 não mudam (arma S0 registrada, 967/484 geral e 1040/520 Radiante). A variante S0 em pre-s1 usa a s0Weapon (resolveBestMatchupConfig e fatedS0WeaponName leem a S0 registrada). (2) <b>Comida dourada:</b> copy restaurada ("Vida acima de 61 com Surto Lv3 — desliga Desesperança."); a flag continua ligada só à trava da Desesperança, sem tocar o bônus de 10 s do Amigo — era só texto. (3) <b>Arma do Ápice:</b> inline encurtado ("Troca só a base; Maestria Apex S0 = 0%."); o detalhe segue no popover ?. (4) <b>Inventário e travas:</b> parágrafo redundante removido; a persistência fica em 1 linha no rodapé da gaveta. (5) <b>Regras da build órfão removido:</b> markup, listeners e CSS mortos do bloco escondido (a frase residual "As regras da build valem aqui." saiu junto); estado, validação, localStorage e aplicação das regras no Solver e em Perfis intactos.</li>
           <li><b>Painel v5.76 — Biblioteca de Escolhas + afinidade/inactive (29/12/2026):</b> organização pela Biblioteca sem tocar em número: o Time abre pelo time (o painel da Temporada 1 desceu para depois do esquadrão), uma ação primária por bloco (as secundárias dos blocos S1 quietaram), grade de caçadores com o contexto do número (“dano esperado por golpe”), rótulos pequenos com piso de 12 px, texto corrido com largura de leitura e “Copiar build” desabilitado sem caçador. No export: afinidade com 2 casas recalculada da build (matchup da Arkaya 12,2 → 12,15) e <i>inactive: true</i> propagado para <i>heavySkillsPresent</i> quando a atribuição marca a skill desligada no contexto. Nenhum dano, build ou preset mudou; Oráculo não re-rodado.</li>
@@ -7232,6 +7171,7 @@ section > .sub { opacity: 1; }
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
     <div class="sv-popover" id="sv-popover" hidden role="dialog" aria-labelledby="sv-popover-title"><h4 id="sv-popover-title"></h4><p id="sv-popover-body"></p></div>
+    <div class="sv-popover" id="team-swap-pop" hidden role="dialog" aria-label="Trocar integrante do time"></div>
     <div id="sv-undo" role="status"><span id="sv-undo-msg"></span><button type="button" id="sv-undo-btn">Desfazer</button></div>
   </main>
 
@@ -8186,8 +8126,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.81",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.81)",
+  version: "v5.82",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.82)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -13864,7 +13804,7 @@ function chooseSquadMemberBuild(h, mode, idx, harmonize, usedInks){
     return { build: base, squadRoleLabel: idx === 0 ? "DPS Principal" : (h.cls === "Assalto" ? "Sub-DPS" : h.cls),
       visageObj: svVisageFor(h, mode), visageLabel: base.visage, squadInkType: "elemental", squadInkBonusPct: 0,
       harmonyNote: idx === 0 && harmonize
-        ? "Melhor build como principal: peças, Amigo e visagem de líder — os companheiros se ajustam a ela."
+        ? "Melhor build como principal: peças, Parceiro e visagem de líder — os integrantes se ajustam a ela."
         : "Build ótima individual" };
   }
   var build = base;
@@ -13881,7 +13821,7 @@ function chooseSquadMemberBuild(h, mode, idx, harmonize, usedInks){
     squadRoleLabel: h.cls === "Assalto" ? "Sub-DPS" : h.cls,
     visageObj: svVisageFor(h, mode), visageLabel: build.visage,
     squadInkType: "elemental", squadInkBonusPct: 0,
-    harmonyNote: "Companheiro recalculado para o esquadrão do principal." };
+    harmonyNote: "Integrante recalculado para o esquadrão do principal." };
 }
 
 function compatibleBuddiesFor(h, mode, allMembers, harmonize, idx){
@@ -14118,8 +14058,8 @@ function svRoleInkFit(h, lv, opts){
   if(vtags.bonus) add("graca", 3, "o kit concede bônus ao esquadrão — é exatamente o gatilho da Tinta da Graça");
   if(vtags.cura) add("graca", 1, "a Suprema que cura/buffa também conta como bônus concedido");
   if(opts && opts.isLead === false){
-    if(h.cls === "Disruptor") add("ressonancia", 3, "como companheiro, a Suprema de controle dele vale +32% fora do papel de Principal");
-    else add("ressonancia", 2, "como companheiro, a Suprema de suporte dele vale +32% fora do papel de Principal");
+    if(h.cls === "Disruptor") add("ressonancia", 3, "como integrante, a Suprema de controle dele vale +32% fora do papel de Principal");
+    else add("ressonancia", 2, "como integrante, a Suprema de suporte dele vale +32% fora do papel de Principal");
     if(lv["Disparo Potente Energizado"]) add("ressonancia", 1, "Disparo Potente Energizado: a build gira em torno da Suprema");
   }
   var pref = h.cls === "Suporte" ? ["protecao", "combate", "graca", "orientacao", "ressonancia"] : ["orientacao", "combate", "ressonancia", "graca", "protecao"];
@@ -14152,7 +14092,7 @@ function svChooseRoleVisage(h, mode, lv, weapon, buddy, usedInks, opts){
   var why = "Visagem pelo papel de " + h.cls + " (" + roleWord + " e utilidade para o esquadrão), não pelo dano pessoal: " +
     meta.name.replace(" 4p", "") + " entrega " + meta.effect + "." +
     (pick.reasons.length ? " Ajuste ao kit: " + pick.reasons.join("; ") + "." : "") +
-    (fits[0].key !== pick.key ? " Na distribuição das tintas deste esquadrão, " + SV_ROLE_INKS[fits[0].key].name.replace(" 4p", "") + " rende mais com outro companheiro, então ele fica com a tinta que melhor completa o time do principal." : "");
+    (fits[0].key !== pick.key ? " Na distribuição das tintas deste esquadrão, " + SV_ROLE_INKS[fits[0].key].name.replace(" 4p", "") + " rende mais com outro integrante, então ele fica com a tinta que melhor completa o time do principal." : "");
   if(personal){
     why += " Dano pessoal com a tinta do papel: " + Math.round(roleDet.dmg) + "; o ótimo só de dano seria " +
       Math.round(personal.dmg) + " (" + personal.label + ") — a diferença é o preço do bônus de esquadrão.";
@@ -14250,11 +14190,11 @@ function finalizeSquadVisages(slotsData, mode, harmonize){
       else if(sd.squadInkType === "orientacao") sd.roleFocus = (sd.hunter.cls === "Suporte" ? "Suporte" : "Controle") + ": Supressão e Supremas geram até +6,6% de dano do esquadrão para o time.";
       else if(sd.squadInkType === "combate") sd.roleFocus = (sd.hunter.cls === "Suporte" ? "Suporte" : "Controle") + ": +5% de afinidade (2p); o 4p está em divergência entre fontes (GameWith × Game8) e não entra na conta.";
       else if(sd.squadInkType === "graca") sd.roleFocus = (sd.hunter.cls === "Suporte" ? "Suporte" : "Controle") + ": cada bônus concedido a um colega ativa +6,5% de dano do esquadrão por 60 s (Tinta da Graça) — buffar o time é o trabalho dele.";
-      else if(sd.squadInkType === "ressonancia") sd.roleFocus = "Companheiro de esquadrão: sem ser o Aventureiro Principal, a Suprema dele vale +32% (Tinta da Ressonância) — o valor está na Suprema de " + (sd.hunter.cls === "Suporte" ? "suporte" : "controle") + ", não no golpe comum.";
+      else if(sd.squadInkType === "ressonancia") sd.roleFocus = "Integrante de esquadrão: sem ser o Aventureiro Principal, a Suprema dele vale +32% (Tinta da Ressonância) — o valor está na Suprema de " + (sd.hunter.cls === "Suporte" ? "suporte" : "controle") + ", não no golpe comum.";
       else sd.roleFocus = sd.hunter.cls === "Suporte"
         ? "Suporte: buffs e utilidade para o esquadrão vêm antes do dano pessoal nesta montagem."
         : "Controle: a disrupção do kit (Suprema, debuff e quebra de partes) sustenta o esquadrão; o dano é de sub-DPS.";
-      if(sd.buddy && sd.buddy.scope === "squad") sd.roleFocus += " O Amigo " + sd.buddy.name + " reforça o time inteiro.";
+      if(sd.buddy && sd.buddy.scope === "squad") sd.roleFocus += " O Parceiro " + sd.buddy.name + " reforça o time inteiro.";
     }
   });
 }
@@ -14414,9 +14354,9 @@ function analyzeFatedTeam(mainH, companionIds){
       others: others.map(function(m){ return { name: m.name, element: m.element, weapon: m.weapon, cls: m.cls }; }),
       classesPresent: classesPresent,
       allowedClasses: FATED_CLASSES.slice(),
-      classReason: 'como principal, a classe é Assalto, a da Melhor build — não a do papel que falta nos companheiros',
+      classReason: 'como principal, a classe é Assalto, a da Melhor build — não a do papel que falta nos integrantes',
       coreElement: null,
-      coreReason: 'como principal, o elemento é o escolhido na Melhor build — os companheiros são recalculados para esse núcleo',
+      coreReason: 'como principal, o elemento é o escolhido na Melhor build — os integrantes são recalculados para esse núcleo',
       allowedElements: FATED_ELEMENTS.slice(),
       buffNotes: buffNotes, isLead: true
     };
@@ -14437,7 +14377,7 @@ function analyzeFatedTeam(mainH, companionIds){
     coreReason = 'sem maioria elemental nos outros 3, vale o elemento do principal: o time é montado em volta de ' + mainH.name + ' (' + mainH.element + ')';
   } else if(buffElements.length){
     coreElement = buffElements[0];
-    coreReason = 'sem maioria elemental nos companheiros, vale o elemento que eles buffam: ' + coreElement;
+    coreReason = 'sem maioria elemental nos integrantes, vale o elemento que eles buffam: ' + coreElement;
   } else {
     coreReason = 'os outros 3 não formam núcleo elemental (elementos mistos e nenhum buff elemental) — elemento livre, pelo melhor encaixe no esquadrão';
   }
@@ -14844,7 +14784,7 @@ function solveFatedVariant(mainH, companionIds, mode, harmonize){
     if(isLead){
       reasons.push('o dano de líder dela é ' + rawBest.leadPersonal + ', abaixo dos ' +
         winner.leadPersonal + ' da melhor build dele como principal — como principal, ' +
-        'ele não se ajusta aos companheiros; são eles que se ajustam a ele');
+        'ele não se ajusta aos integrantes; são eles que se ajustam a ele');
     } else {
       if(analysis.coreElement && rawBest.variant.element !== analysis.coreElement)
         reasons.push('é de ' + rawBest.variant.element + ', fora do núcleo de ' + analysis.coreElement + ' dos outros 3');
@@ -14974,7 +14914,7 @@ function buildSquadHarmony(mainH, companionIds, mode, harmonize, fatedVariant, o
         squadInkType: 'elemental', squadInkBonusPct: 0,
         harmonyNote: idx === 0
           ? 'Melhor build dele como principal (v4.33): ' + fatedVariant.weaponType + ' de ' +
-            fatedVariant.element + ' · ' + fatedVariant.cls + ' — os companheiros se ajustam a ela.'
+            fatedVariant.element + ' · ' + fatedVariant.cls + ' — os integrantes se ajustam a ela.'
           : 'Configuração pelo que falta nos outros 3 do time (v4.32): ' + fatedVariant.weaponType +
             ' de ' + fatedVariant.element + ' · ' + fatedVariant.cls + '.'
       } : chooseSquadMemberBuild(m, mode, idx, harmonize, usedInks);
@@ -15026,12 +14966,12 @@ function buildSquadHarmony(mainH, companionIds, mode, harmonize, fatedVariant, o
     slotsData.forEach(function(sd){
       if(sd.idx === 0){
         sd.recalcNote = "Principal: melhor build de líder (" + sd.weapon.type + " de " + sd.weapon.el +
-          " · " + sd.hunter.cls + (sd.buddy ? ", Amigo " + sd.buddy.name : "") + ", " + sd.visageLabel +
-          "). Os companheiros foram recalculados para este esquadrão.";
+          " · " + sd.hunter.cls + (sd.buddy ? ", Parceiro " + sd.buddy.name : "") + ", " + sd.visageLabel +
+          "). Os integrantes foram recalculados para este esquadrão.";
         return;
       }
       var factors = [];
-      if(sd.buddy) factors.push("Amigo " + sd.buddy.name);
+      if(sd.buddy) factors.push("Parceiro " + sd.buddy.name);
       factors.push("visagem " + sd.visageLabel.replace("Kushala (+2%) + ", "").replace("Kushala + ", "").replace(" + Tormenta 2p", ""));
       var extraAff = squadExtraAffFor(slotsData, sd);
       if(extraAff > 0) factors.push("+" + extraAff + "% de afinidade externa do time");
@@ -15077,7 +15017,7 @@ function buildSquadHarmony(mainH, companionIds, mode, harmonize, fatedVariant, o
       teamSquadDmgPct += 6.5;
       synergies.push({ tag: sd.hunter.name + " · Tinta da Graça 4p", desc: "+6,5% de Dano do Esquadrão por 60 s sempre que ele concede um bônus a um colega" });
     } else if(sd.squadInkType === "ressonancia"){
-      synergies.push({ tag: sd.hunter.name + " · Tinta da Ressonância 4p", desc: "+32% de Dano da Suprema dele como companheiro (não é o Aventureiro Principal) — bônus na Suprema, fora do dano por golpe" });
+      synergies.push({ tag: sd.hunter.name + " · Tinta da Ressonância 4p", desc: "+32% de Dano da Suprema dele como integrante (não é o Aventureiro Principal) — bônus na Suprema, fora do dano por golpe" });
     }
     if(sd.buddy && sd.buddy.id === "elwin"){
       teamAerialPct += 8;
@@ -15104,9 +15044,9 @@ function buildSquadHarmony(mainH, companionIds, mode, harmonize, fatedVariant, o
     var fsd = slotsData.filter(function(sd){ return sd.variant; })[0];
     synergies.push({ tag: "Aventureiro Predestinado · Solver",
       desc: fatedVariant.weaponType + " de " + fatedVariant.element + " · " + fatedVariant.cls +
-        (fsd && fsd.buddy ? " com " + fsd.buddy.name : " sem Amigo compatível") +
+        (fsd && fsd.buddy ? " com " + fsd.buddy.name : " sem Parceiro compatível") +
         (fsd && fsd.idx === 0
-          ? " — arma e elemento mantidos da Melhor build; os companheiros foram recalculados para a harmonia deste esquadrão"
+          ? " — arma e elemento mantidos da Melhor build; os integrantes foram recalculados para a harmonia deste esquadrão"
           : " — classe pelo papel que falta nos outros 3, elemento pelo núcleo deles, arma pela melhor entrega ao esquadrão") });
   }
 
@@ -15202,7 +15142,7 @@ function buildSquadHarmony(mainH, companionIds, mode, harmonize, fatedVariant, o
     harmonyScore: harmonyScore,
     pillars: [
       { title: "Papéis (" + rolePts + "/25)", desc: Object.keys(classes).join(" + ") },
-      { title: "4 Amigos (" + buddyPts + "/25)", desc: buddyCount + " parceiros distintos ativos" },
+      { title: "4 Parceiros (" + buddyPts + "/25)", desc: buddyCount + " parceiros distintos ativos" },
       { title: "Elemento (" + elemPts + "/25)", desc: elemDesc },
       { title: "Visagens (" + inkPts + "/25)", desc: harmonize ? (squadInkCount + " tintas de esquadrão") : "Modo individual" }
     ]
@@ -15217,7 +15157,7 @@ function buildSquadHarmony(mainH, companionIds, mode, harmonize, fatedVariant, o
    4. ESTADO, TEMA, CÓPIA E PERSISTÊNCIA (localStorage)
    ============================================================================ */
 var SV_DEFAULT_HUNTER = null; /* sem caçador padrão: abre sem ninguém selecionado */
-var state = { hunter:null, mode:"geral", tab:"cacadores", teamIds:null, teamHarmonize:true, weapon:null, element:null };
+var state = { hunter:null, mode:"geral", tab:"cacadores", teamIds:null, teamHarmonize:true, weapon:null, element:null, teamHunter:null };
 function saveUiState(){
   try{
     localStorage.setItem(MHO_CONFIG.storageKeys.uiState, JSON.stringify({
@@ -15437,13 +15377,13 @@ function formatBuildSummary(r){
 function formatTeamSummary(mainH, squad, mode, harmonize){
   if(!squad) return "";
   var lines = [
-    "Esquadrão de " + mainH.name + " (" + (mode === "radiant" ? "Monstro Radiante" : "Monstro normal") + " · " + (harmonize ? "Harmonia" : "Individual") + ")",
+    "Esquadrão de " + mainH.name + " (" + (mode === "radiant" ? "Radiante" : "Normal") + " · " + (harmonize ? "Harmonia" : "Individual") + ")",
     "Dano total do esquadrão: " + fmt(squad.harmonizedTotal) + " | Harmonia: " + squad.harmonyScore + "%",
     "Integrantes:"
   ];
   squad.slots.forEach(function(sd, i){
     lines.push((i + 1) + ". " + sd.hunter.name + " (" + sd.role + ") — Dano " + fmt(sd.harmonizedHitDmg) +
-      " | Arma: " + sd.weapon.name + " | Amigo: " + (sd.buddy ? sd.buddy.name : "—") +
+      " | Arma: " + sd.weapon.name + " | Parceiro: " + (sd.buddy ? sd.buddy.name : "—") +
       " | Visagem: " + sd.visageLabel);
   });
   return lines.join("\n");
@@ -15821,9 +15761,6 @@ function switchTab(name, skipScroll, deferRender){
        com os chamadores — skeleton e render adiado na troca de
        aba eram parte da piscada. */
     if(name === "time"){
-      var teamForEl = document.getElementById("team-for");
-      var mainH = hunter();
-      if(teamForEl) teamForEl.textContent = mainH ? mainH.name : "";
       if(teamRenderedSig !== teamSig()) renderTeam();
     } else if(name === "build"){
       renderBuild();
@@ -16175,9 +16112,9 @@ function s1RenderTeam(){
   host.innerHTML =
     '<h3 class="group-title">Temporada 1 no time</h3>' +
     '<div class="evgrid">' +
-    '<div class="panel"><div class="evhead"><h3>Time recomendado com a Yumia</h3><span class="evstatus">GameWith</span></div>' +
+    '<div class="panel"><div class="evhead"><h3>Time recomendado com a Yumia</h3><span class="evstatus">GameWith</span> <span class="pr-badge warn">Fora do cálculo numérico</span> <button type="button" class="help-btn" data-pop="team-yumia" aria-label="Por que fora do cálculo numérico">?</button></div>' +
     '<ul class="noteslist"><li><b>Yumia</b> (principal, Serralâmina · Dragão) + <b>Keres</b> (ressonância elemental) + <b>Freya</b> (debuff/supressão) + <b>Stylia</b> (suporte).</li>' +
-    '<li>Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. <b>Amigo: Thornwind</b> (grátis até 21 jan; +25% dano Dragão por 10 s ao gastar frascos).</li>' +
+    '<li>Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. <b>Parceiro: Thornwind</b> (grátis até 21 jan; +25% dano Dragão por 10 s ao gastar frascos). <span class="pr-badge warn">Bônus não publicado</span> <button type="button" class="help-btn" data-pop="team-thornwind" aria-label="Por que o bônus não foi publicado">?</button></li>' +
     '<li>Sem dano publicado da Yumia, este time não entra no cálculo de esquadrão acima — é a recomendação publicada, não um número do painel.</li>' +
     '<li><b>Synergy:</b> 1 stack quando uma Squadmate Skill dispara, 2 quando uma Co-op Skill acerta, até 12 stacks de +1,6% de dano. A Yumia gasta as stacks no Modo Crítico (+6% por stack).</li>' +
     '<li><b>Cristalização:</b> parte quebrada cristaliza e sofre bem menos dano; ataque efetivo na parte suprime o cristal e amolece a parte.</li>' +
@@ -16618,7 +16555,12 @@ var SV_POPOVERS = {
   beads: { title: 'Encaixe na conta', body: 'Soma os níveis direto na build e libera slots de armadura. Exemplo: fechar Mais Dano Elemental Lv7 (+70% vs Radiante) usando 1 peça a menos.' },
   origins: { title: 'Como funcionam as origens', body: 'Origens aceitas: Painel, Game8, GameWith e MHOBuilds (best-builds, dez/2026). MHODB entra só para checagem de atualização, nunca como origem de preset, dano ou skill. Os presets registrados são da Temporada 0, mas a visagem citada já é a da Temporada 1 e o dano é recalculado pelas regras da Temporada 1 — Maestria Apex, Tempest/Tormenta e núcleo Kushala valem 0%. Exceções: Raio não tem núcleo de dano S1 publicado (visagem expirada, sem substituto); Game8 não traz build da Yumia e nenhum site publicou dano dela. Builds S1 (Yumia, Midori, Pepper, Keres, Freya e Rhodes) ficam ordenadas no topo.' },
   'visage-expired': { title: 'Visagem expirada (Raio)', body: 'Sem núcleo de dano S1 publicado para Raio — a visagem citada é a melhor disponível, sem substituto publicado.' },
-  'preset-nodmg': { title: 'Sem dano publicado', body: 'Nenhum site publicou dano desta build — fora do Solver até sair número publicado ou modelo do kit.' }
+  'preset-nodmg': { title: 'Sem dano publicado', body: 'Nenhum site publicou dano desta build — fora do Solver até sair número publicado ou modelo do kit.' },
+  'team-criterion': { title: 'Critério do time', body: 'Harmonia soma sinergias e buffs de grupo ao dano dos 4 caçadores (com o parceiro compatível de cada classe). Ótimas individuais escolhe o maior dano solo de cada slot sem considerar interação entre eles.' },
+  'team-synergies': { title: 'Sinergias ativas', body: 'Cada bônus tem origem na tabela abaixo: uptime do Fã de Marmita, afinidade externa do time (Haze e Arkaya) e a condição do parceiro de cada classe. Valores sem rota publicada não entram na conta.' },
+  'team-balanced': { title: 'Alternativa equilibrada', body: 'Sugere uma variação com maior cobertura elemental ou consistência quando o melhor time concentra muitos recursos ou depende de um único elemento.' },
+  'team-yumia': { title: 'Fora do cálculo numérico', body: 'Sem rota de Combo DPS publicada. Exibindo referência da Temporada 1 (GameWith: Keres, Freya, Stylia + Thornwind).' },
+  'team-thornwind': { title: 'Bônus não publicado', body: 'Efeito conhecido: +25% de dano Dragão por 10 s ao gastar frascos de Serralâmina. Valores de esquadrão ainda não entraram na conta.' }
 };
 function svTogglePopover(btn){
   var pop = document.getElementById('sv-popover');
@@ -16903,9 +16845,11 @@ function initSolverCopy(){
     var pop = document.getElementById('sv-popover');
     if(b){ ev.preventDefault(); svTogglePopover(b); return; }
     if(pop && !pop.hidden && !(ev.target.closest && ev.target.closest('#sv-popover'))) { pop.hidden = true; pop._key = ''; }
+    var sp = document.getElementById('team-swap-pop');
+    if(sp && !sp.hidden && !(ev.target.closest && (ev.target.closest('#team-swap-pop') || ev.target.closest('[data-swap-slot]')))) { sp.hidden = true; sp._slot = null; }
   });
   document.addEventListener('keydown', function(ev){
-    if(ev.key === 'Escape'){ var pop = document.getElementById('sv-popover'); if(pop){ pop.hidden = true; pop._key = ''; } }
+    if(ev.key === 'Escape'){ var pop = document.getElementById('sv-popover'); if(pop){ pop.hidden = true; pop._key = ''; } var sp = document.getElementById('team-swap-pop'); if(sp){ sp.hidden = true; sp._slot = null; } }
   });
   document.addEventListener('click', function(ev){
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-open-drawer]') : null;
@@ -17833,69 +17777,186 @@ function autoTeamFor(mainH, mode){
 
 function buddyLossText(sd){
   var L = sd.buddyLoss; if(!L) return "";
-  var mine = sd.buddy ? ("ficou com <b>" + esc(sd.buddy.name) + "</b>") : "ficou sem Amigo";
+  var mine = sd.buddy ? ("ficou com <b>" + esc(sd.buddy.name) + "</b>") : "ficou sem Parceiro";
   var txt = "<b>" + esc(L.buddyName) + "</b> ficou com <b>" + esc(L.winnerName) + "</b>: ganho de +" +
     fmt(L.winGain) + " (+" + fmtPct(L.winGainPct.toFixed(1)) + ") e afinidade de " + L.winAff + "%" +
     (L.winUtil > 0 ? ", mais +" + fmt(L.winUtil) + " de valor para o esquadrão" : "") +
     " — contra +" + fmt(L.myGain) + " (+" + fmtPct(L.myGainPct.toFixed(1)) + ") e afinidade de " + L.myAff + "%" +
     (L.myUtil > 0 ? ", mais +" + fmt(L.myUtil) + " de valor para o esquadrão" : "") + " de " +
     esc(sd.hunter.name) + ". " + (L.winnerIsLead
-      ? "O principal reserva o melhor Amigo da build de líder dele e os companheiros se ajustam — "
-      : "No critério de quem mais ganha com o Amigo, ponderado pela afinidade, ") +
+      ? "O principal reserva o melhor Parceiro da build de líder dele e os integrantes se ajustam — "
+      : "No critério de quem mais ganha com o Parceiro, ponderado pela afinidade, ") +
     esc(sd.hunter.name) + " " + mine + ".";
-  if(L.winBestMatch && L.bestText) txt += " " + esc(L.buddyName) + " é o Amigo indicado para " + esc(L.bestText) + ".";
+  if(L.winBestMatch && L.bestText) txt += " " + esc(L.buddyName) + " é o Parceiro indicado para " + esc(L.bestText) + ".";
   return txt;
 }
 
 var teamRenderedSig = null;
 var LAST_SQUAD_SNAP = null;
 function teamSig(){
-  if(!state.hunter) return "sem-cacador";
-  var ids = state.teamIds || autoTeamFor(hunter(), state.mode);
-  return [state.hunter, state.mode, state.teamHarmonize ? "harm" : "indiv", ids.join(","), BuildRules.signature(),
+  var mh = teamHunter();
+  if(!mh) return "sem-cacador";
+  var ids = state.teamIds || autoTeamFor(mh, state.mode);
+  return [mh.id, state.mode, state.teamHarmonize ? "harm" : "indiv", ids.join(","), BuildRules.signature(),
     state.weapon || "", state.element || ""].join("|");
+}
+function teamHunter(){
+  return state.teamHunter ? hunterById(state.teamHunter) : hunter();
+}
+function populateTeamPrincipal(){
+  var sel = document.getElementById("team-principal");
+  if(!sel) return;
+  sel.innerHTML = '<option value="">Escolher caçador…</option>' + HUNTERS.map(function(h){
+    return '<option value="' + esc(h.id) + '">' + esc(h.name) + '</option>';
+  }).join("");
+}
+function teamInheritedChips(){
+  /* Parâmetros do Solver que REALMENTE recalculam o time (verificado no
+     código): Fã de Marmita (bentoU no svEvalDamageCore + caso Ryunosuke),
+     skills excluídas (SkillBan zera a skill na avaliação), exigências e
+     defesa mínima (Rules.snapshot expande o pool do hill-climb) e só
+     peças que tenho (Rules.allowedMap restringe o pool). NÃO afetam o
+     time: Alvo/monstro, Keepsake, Físico × Elemental, Janela, Afinidade
+     externa, Comida dourada, Uptime, Skill Beads, peças travadas,
+     monstros excluídos, travas mínimas e objetivo robusta. */
+  var chips = [];
+  var bento = 0;
+  try{ bento = BentoUptime.pct(); }catch(e){}
+  if(bento > 0) chips.push("Fã de Marmita " + bento + "%");
+  var bans = [];
+  try{ bans = SkillBan.list() || []; }catch(e){}
+  if(bans.length) chips.push(bans.length === 1 ? "1 skill excluída" : bans.length + " skills excluídas");
+  var req = {};
+  try{ req = Rules.required() || {}; }catch(e){}
+  var reqNames = Object.keys(req).sort();
+  reqNames.slice(0, 5).forEach(function(sk){ chips.push("Exige " + sk + " Lv" + req[sk]); });
+  if(reqNames.length > 5) chips.push("+" + (reqNames.length - 5) + " exigências");
+  var md = 0;
+  try{ md = Rules.minDef() || 0; }catch(e){}
+  if(md > 0) chips.push("Defesa mín. " + md);
+  var owned = null;
+  try{ owned = Rules.owned(); }catch(e){}
+  if(owned) chips.push("Só peças que tenho");
+  return chips;
+}
+function renderTeamChips(){
+  var bar = document.getElementById("team-chips");
+  var list = document.getElementById("team-chips-list");
+  if(!bar || !list) return;
+  var chips = teamInheritedChips();
+  bar.hidden = !chips.length;
+  list.innerHTML = chips.map(function(c){ return '<span class="sv-chip">' + esc(c) + '</span>'; }).join("");
+}
+function teamSwapCandidates(slotIdx, mainH){
+  var others = {};
+  (state.teamIds || []).forEach(function(id, i){ if(i !== slotIdx) others[id] = 1; });
+  return HUNTERS.filter(function(x){ return x.id !== mainH.id && !x.noDamage && !others[x.id]; });
+}
+function teamSwapTo(slotIdx, hunterId){
+  var mh = teamHunter();
+  if(!state.teamIds) state.teamIds = autoTeamFor(mh, state.mode);
+  state.teamIds[slotIdx] = hunterId;
+  var pop = document.getElementById("team-swap-pop");
+  if(pop){ pop.hidden = true; pop._slot = null; }
+  renderTeam();
+  var btn = document.querySelector('[data-swap-slot="' + slotIdx + '"]');
+  if(btn) btn.focus();
+}
+function teamToggleSwap(slotIdx, btn){
+  var pop = document.getElementById("team-swap-pop");
+  if(!pop) return;
+  var mainH = teamHunter();
+  if(!mainH) return;
+  if(!pop.hidden && pop._slot === slotIdx){ pop.hidden = true; pop._slot = null; btn.setAttribute("aria-expanded", "false"); return; }
+  var cur = (state.teamIds && state.teamIds[slotIdx]) ? hunterById(state.teamIds[slotIdx]) : null;
+  var cands = teamSwapCandidates(slotIdx, mainH);
+  pop.innerHTML = '<h4>Trocar ' + esc(cur ? cur.name : "integrante") + '</h4>' +
+    '<div class="team-swap-list">' + cands.map(function(x){
+      var label = x.id === "fated" ? "flexível · entra pelo que falta nos outros 3" : (x.element + " · " + x.cls);
+      return '<button type="button" class="btn-soft" data-swap-to="' + esc(x.id) + '">' + esc(x.name) + ' — ' + esc(label) + '</button>';
+    }).join("") + '</div>';
+  pop.hidden = false; pop._slot = slotIdx;
+  var r = btn.getBoundingClientRect();
+  var w = Math.min(window.innerWidth - 16, 340);
+  var left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+  var top = r.bottom + 6;
+  if(top + 180 > window.innerHeight) top = Math.max(8, r.top - 190);
+  pop.style.left = left + "px"; pop.style.top = top + "px"; pop.style.width = w + "px";
+  var btns = pop.querySelectorAll("[data-swap-to]");
+  for(var i = 0; i < btns.length; i++){
+    (function(b){ b.addEventListener("click", function(){ teamSwapTo(slotIdx, b.getAttribute("data-swap-to")); }); })(btns[i]);
+  }
+  btn.setAttribute("aria-expanded", "true");
+  var first = pop.querySelector("[data-swap-to]");
+  if(first) first.focus();
 }
 function renderTeam(){
   if(typeof s1RenderTeam === "function") s1RenderTeam();
-  var mainH = hunter(), mode = state.mode;
+  var sp = document.getElementById("team-swap-pop");
+  if(sp){ sp.hidden = true; sp._slot = null; }
+  var mainH = teamHunter(), mode = state.mode;
   var teamEmpty = document.getElementById("team-empty");
-  var teamParts = ["team-sub", "team-controls", "team-fated", "team-cards", "team-grid", "team-builds-fold"];
+  var teamParts = ["team-fated", "team-score-panel", "team-grid4", "balanced-fold"];
+  var chipsBar = document.getElementById("team-chips");
+  var flagsEl = document.getElementById("team-head-flags");
+  var useBuildBtn = document.getElementById("btn-use-build");
+  var principalSel = document.getElementById("team-principal");
+  if(principalSel){
+    if(!principalSel.options.length) populateTeamPrincipal();
+    principalSel.value = mainH ? mainH.id : "";
+  }
+  if(useBuildBtn) useBuildBtn.hidden = !(state.hunter && mainH && state.teamHunter && state.teamHunter !== state.hunter);
   if(!mainH){
     LAST_SQUAD_SNAP = null;
-    if(teamEmpty) teamEmpty.hidden = false;
+    if(teamEmpty){
+      teamEmpty.hidden = false;
+      var quick = document.getElementById("team-quick");
+      if(quick && !quick.dataset.done){
+        quick.dataset.done = "1";
+        quick.innerHTML = ["yumia", "keres", "freya", "stylia"].map(function(id){
+          var h = hunterById(id);
+          return h ? '<button type="button" class="btn-soft" data-quick-hunter="' + esc(h.id) + '">' + esc(h.name) + '</button>' : "";
+        }).join("");
+        var qb = quick.querySelectorAll("[data-quick-hunter]");
+        for(var qi = 0; qi < qb.length; qi++){
+          (function(b){ b.addEventListener("click", function(){
+            state.teamHunter = b.getAttribute("data-quick-hunter");
+            renderTeam();
+          }); })(qb[qi]);
+        }
+      }
+    }
     teamParts.forEach(function(id){ var el = document.getElementById(id); if(el) el.hidden = true; });
+    if(chipsBar) chipsBar.hidden = true;
+    if(flagsEl) flagsEl.innerHTML = "";
     if(typeof BalancedTeam !== "undefined") BalancedTeam.render();
     teamRenderedSig = teamSig();
     return;
   }
   if(mainH.noDamage){
     /* Sem dano publicado: sem cálculo de esquadrão; vale o time S1
-       publicado (abaixo) e o Time Equilibrado dos 16 com dano. */
+       publicado (abaixo) e a Alternativa equilibrada dos 16 com dano. */
     LAST_SQUAD_SNAP = null;
     if(teamEmpty) teamEmpty.hidden = true;
-    teamParts.forEach(function(id){ var el = document.getElementById(id); if(el) el.hidden = true; });
+    ["team-fated", "team-score-panel", "team-grid4"].forEach(function(id){ var el = document.getElementById(id); if(el) el.hidden = true; });
+    var bf = document.getElementById("balanced-fold");
+    if(bf) bf.hidden = false;
+    if(chipsBar) chipsBar.hidden = true;
+    if(flagsEl) flagsEl.innerHTML = '<span class="pr-badge warn">Fora do cálculo numérico</span> <button type="button" class="help-btn" data-pop="team-yumia" aria-label="Por que fora do cálculo numérico">?</button>';
     if(typeof BalancedTeam !== "undefined") BalancedTeam.render();
     teamRenderedSig = teamSig();
     return;
   }
   if(teamEmpty) teamEmpty.hidden = true;
   teamParts.forEach(function(id){ var el = document.getElementById(id); if(el && id !== "team-fated") el.hidden = false; });
-  var teamFocus = state.teamFocus || (mode === "geral" ? "t-geral" : "t-radiant");
-  ["t-geral","t-radiant","t-harm-on","t-harm-off"].forEach(function(id){
-    document.getElementById(id).className = id === teamFocus ? "on" : "";
-  });
+  document.getElementById("t-geral").className = mode === "geral" ? "on" : "";
+  document.getElementById("t-radiant").className = mode === "radiant" ? "on" : "";
+  document.getElementById("t-harm-on").className = state.teamHarmonize ? "on" : "";
+  document.getElementById("t-harm-off").className = !state.teamHarmonize ? "on" : "";
   document.getElementById("t-geral").setAttribute("aria-pressed", mode === "geral" ? "true" : "false");
   document.getElementById("t-radiant").setAttribute("aria-pressed", mode === "radiant" ? "true" : "false");
   document.getElementById("t-harm-on").setAttribute("aria-pressed", state.teamHarmonize ? "true" : "false");
   document.getElementById("t-harm-off").setAttribute("aria-pressed", !state.teamHarmonize ? "true" : "false");
-  document.getElementById("team-for").textContent = mainH.name;
-  document.getElementById("team-why").innerHTML = "<b>Sinergia base:</b> " +
-    esc(mainH.id === "fated"
-      ? "Aventureiro Predestinado como principal, mantendo a arma e o elemento escolhidos na Melhor build — os companheiros são recalculados para a harmonia desse esquadrão."
-      : mainH.team);
-  document.getElementById("team-how").textContent = state.teamHarmonize
-    ? "Principal primeiro: ele entra com a melhor build dele como principal (peças, Amigo e visagem de líder) e cada companheiro é recalculado conforme esse principal — peças reotimizadas no contexto do esquadrão, Amigo sem repetição depois do principal e visagem pelo papel para Suporte/Disruptor companheiro. Arma, elemento e classe dos demais são fixos do kit deles; o Aventureiro Predestinado mantém a arma e o elemento da Melhor build quando é o principal e só troca os três automaticamente quando é companheiro."
-    : "Modo individual: cada um com a própria ótima, sem ajuste ao principal.";
 
   if(!state.teamIds) state.teamIds = autoTeamFor(mainH, mode);
   var used = {}, cleaned = [];
@@ -17904,6 +17965,15 @@ function renderTeam(){
   });
   autoTeamFor(mainH, mode).forEach(function(id){ if(cleaned.length < 3 && !used[id]){ cleaned.push(id); used[id] = 1; } });
   state.teamIds = cleaned.slice(0, 3);
+
+  /* Composição personalizada: os 3 integrantes diferem do automático. */
+  var autoIds = autoTeamFor(mainH, mode).slice().sort().join(",");
+  var isCustom = state.teamIds.slice().sort().join(",") !== autoIds;
+  var bestBtn = document.getElementById("btn-best-team");
+  if(bestBtn) bestBtn.disabled = !isCustom;
+  if(flagsEl) flagsEl.innerHTML = isCustom ? '<span class="pr-badge">Composição personalizada</span>' : "";
+
+  renderTeamChips();
 
   var fatedSolve = solveFatedVariant(mainH, state.teamIds, mode, state.teamHarmonize);
   var squad = fatedSolve ? fatedSolve.squad : buildSquadHarmony(mainH, state.teamIds, mode, state.teamHarmonize);
@@ -17920,7 +17990,7 @@ function renderTeam(){
       return '<div class="lockrow"><span class="lt">' + esc(r.weaponType) + ' de ' + esc(r.element) + ' · ' + esc(r.cls) + '</span>' +
         (fatedSolve.isLead ? 'líder ' + fmt(r.leadPersonal) + ' (' + signedPts(r.leadPersonal - fatedSolve.leadPersonal) + ') · ' : '') +
         'esquadrão ' + fmt(r.score) + ' (' + signedPts(r.score - fatedSolve.score) + ') · harmonia ' + r.harmony + '%' +
-        (r.buddyName ? ' · Amigo ' + esc(r.buddyName) : ' · sem Amigo') + '</div>';
+        (r.buddyName ? ' · Parceiro ' + esc(r.buddyName) : ' · sem Parceiro') + '</div>';
     }).join("");
     var disc = fatedSolve.discarded;
     var discHtml = disc
@@ -17932,28 +18002,28 @@ function renderTeam(){
     fatedBox.hidden = false;
     var companionsTxt = squad.slots.slice(1).map(function(sd){
       return '<b>' + esc(sd.hunter.name) + '</b> (' + esc(sd.hunter.element) + ' · ' + esc(sd.hunter.weapon) +
-        ' · ' + esc(sd.hunter.cls) + (sd.buddy ? ', Amigo ' + esc(sd.buddy.name) : '') +
+        ' · ' + esc(sd.hunter.cls) + (sd.buddy ? ', Parceiro ' + esc(sd.buddy.name) : '') +
         ', ' + esc(sd.visageLabel.replace("Kushala (+2%) + ", "").replace("Kushala + ", "").replace(" + Tormenta 2p", "")) +
         (sd.changedPieces ? ', ' + sd.changedPieces + ' peças mudam' : '') + ')';
     }).join(', ');
     fatedBox.innerHTML = !state.teamHarmonize
       ? '<span class="solver-badge">Escolha do Solver</span><h3>Aventureiro Predestinado — ' + (fatedSolve.isLead ? 'arma e elemento da Build' : 'pelo time do principal') + '</h3>' +
         '<p class="fs-main"><b>' + esc(fv.weaponType) + ' de ' + esc(fv.element) + ' · ' + esc(fv.cls) + '</b>' +
-        (fatedSolve.buddyName ? ' · Amigo <b>' + esc(fatedSolve.buddyName) + '</b>' : '') +
+        (fatedSolve.buddyName ? ' · Parceiro <b>' + esc(fatedSolve.buddyName) + '</b>' : '') +
         ' — <b>' + fmt(fatedSolve.leadPersonal) + '</b> de dano.</p>' +
-        '<details class="mini-fold"><summary>Modo individual</summary><div class="fold-body"><p class="fs-main">Companheiros com as ótimas individuais, sem recálculo. Ative \'Harmonia\' para recalcular peças, Amigo e visagem deles.</p></div></details>'
+        '<details class="mini-fold"><summary>Modo individual</summary><div class="fold-body"><p class="fs-main">Integrantes com as ótimas individuais, sem recálculo. Ative Harmonia para recalcular peças, Parceiro e visagem deles.</p></div></details>'
       : fatedSolve.isLead
       ? '<span class="solver-badge">Escolha do Solver</span><h3>Aventureiro Predestinado — arma e elemento da Build</h3>' +
         '<p class="fs-main"><b>' + esc(fv.weaponType) + ' de ' + esc(fv.element) + ' · ' + esc(fv.cls) + '</b>' +
-          (fatedSolve.buddyName ? ' · Amigo <b>' + esc(fatedSolve.buddyName) + '</b>' : ' · sem Amigo compatível') +
+          (fatedSolve.buddyName ? ' · Parceiro <b>' + esc(fatedSolve.buddyName) + '</b>' : ' · sem Parceiro compatível') +
           (fatedSolve.inkLabel ? ' · <b>' + esc(fatedSolve.inkLabel) + '</b>' : '') +
           ' — <b>' + fmt(fatedSolve.personal) + '</b> de dano (base ' + fmt(fatedSolve.leadPersonal) +
           ') · esquadrão <b>' + fmt(fatedSolve.score) + '</b> · harmonia ' + fatedSolve.harmony + '%</p>' +
-        '<details class="mini-fold"><summary>Companheiros e alternativas</summary><div class="fold-body">' +
-        '<p class="fs-main">Como principal, mantém a arma e o elemento da aba Build; a seleção automática só acontece quando é companheiro. Peças, Amigo e visagem reotimizados para essa variante.</p>' +
-        '<p class="fs-main">Companheiros recalculados para a harmonia desse esquadrão: ' + companionsTxt +
-          '. Peças reotimizadas no contexto do time, Amigo sem repetição depois do principal e visagem pelo papel para Suporte/Disruptor — arma, elemento e classe deles são fixos do kit.</p>' +
-        '<p class="fs-sub">A arma da variante usa a mesma base ATK/ELE da arma atual dele neste modo; só tipo, elemento e classe mudam, e os gatilhos seguem a arma/classe escolhidas (Combo só Duplas-lâminas/Lâmina de Carga, Contra de Lança/Arco só Assalto, Amigo pela classe).</p>' +
+        '<details class="mini-fold"><summary>Integrantes e alternativas</summary><div class="fold-body">' +
+        '<p class="fs-main">Como principal, mantém a arma e o elemento da aba Build; a seleção automática só acontece quando é integrante. Peças, Parceiro e visagem reotimizados para essa variante.</p>' +
+        '<p class="fs-main">Integrantes recalculados para a harmonia desse esquadrão: ' + companionsTxt +
+          '. Peças reotimizadas no contexto do time, Parceiro sem repetição depois do principal e visagem pelo papel para Suporte/Disruptor integrante — arma, elemento e classe deles são fixos do kit.</p>' +
+        '<p class="fs-sub">A arma da variante usa a mesma base ATK/ELE da arma atual dele neste modo; só tipo, elemento e classe mudam, e os gatilhos seguem a arma/classe escolhidas (Combo só Duplas-lâminas/Lâmina de Carga, Contra de Lança/Arco só Assalto, Parceiro pela classe).</p>' +
         (discHtml || altHtml
           ? '<div class="fs-alt">' + discHtml +
             (altHtml ? '<div class="lockrow"><span class="lt">Próximas builds de líder</span>alternativas pelo dano dele como principal</div>' + altHtml : '') +
@@ -17962,7 +18032,7 @@ function renderTeam(){
         '</div></details>'
       : '<span class="solver-badge">Escolha do Solver</span><h3>Aventureiro Predestinado — pelo que falta</h3>' +
         '<p class="fs-main"><b>' + esc(fv.weaponType) + ' de ' + esc(fv.element) + ' · ' + esc(fv.cls) + '</b>' +
-          (fatedSolve.buddyName ? ' · Amigo <b>' + esc(fatedSolve.buddyName) + '</b>' : ' · sem Amigo livre') +
+          (fatedSolve.buddyName ? ' · Parceiro <b>' + esc(fatedSolve.buddyName) + '</b>' : ' · sem Parceiro livre') +
           (fatedSolve.inkLabel ? ' · <b>' + esc(fatedSolve.inkLabel) + '</b>' : '') +
           ' — <b>' + fmt(fatedSolve.personal) + '</b> de dano · esquadrão <b>' + fmt(fatedSolve.score) +
           '</b> · harmonia ' + fatedSolve.harmony + '%</p>' +
@@ -17972,12 +18042,12 @@ function renderTeam(){
         '<p class="fs-main">Os outros 3: ' + othersTxt + '. ' +
           'Classe: ' + esc(an.classReason) + '. Elemento: ' + esc(an.coreReason) + '.' +
           (an.buffNotes.length ? ' Buffs deles: ' + esc(an.buffNotes.join('; ')) + '.' : '') + '</p>' +
-        '<p class="fs-main">Os demais companheiros também foram recalculados para o principal: ' +
+        '<p class="fs-main">Os demais integrantes também foram recalculados para o principal: ' +
           companionsTxt + '.</p>' +
-        '<p class="fs-sub">Ele fixo como antes (Fuzilarco Pesado de Fogo Assalto, com os companheiros recalculados do mesmo jeito) daria ' +
+        '<p class="fs-sub">Ele fixo como antes (Fuzilarco Pesado de Fogo Assalto, com os integrantes recalculados do mesmo jeito) daria ' +
           fmt(fatedSolve.baselineTotal) + ' de esquadrão, harmonia ' + fatedSolve.baselineHarmony +
           '% — diferença de <b style="color:var(--ink);">' + signedPts(delta) + '</b> para a escolha pelo time. ' +
-          'A arma da variante usa a mesma base ATK/ELE da arma atual dele neste modo; só tipo, elemento e classe mudam, e os gatilhos seguem a arma/classe escolhidas (Combo só Duplas-lâminas/Lâmina de Carga, Contra de Lança/Arco só Assalto, Amigo pela classe). ' +
+          'A arma da variante usa a mesma base ATK/ELE da arma atual dele neste modo; só tipo, elemento e classe mudam, e os gatilhos seguem a arma/classe escolhidas (Combo só Duplas-lâminas/Lâmina de Carga, Contra de Lança/Arco só Assalto, Parceiro pela classe). ' +
           'As peças são buscadas para a configuração vencedora no contexto do esquadrão.</p>' +
         (discHtml || altHtml
           ? '<div class="fs-alt">' + discHtml +
@@ -17993,51 +18063,57 @@ function renderTeam(){
       '<div class="harm-hero"><span class="hh-num">' + fmt(squad.harmonizedTotal) + '</span>' +
         '<span class="hh-lab">dano do esquadrão</span></div>' +
       '<div class="harm-stats">' +
-        '<span class="hs">Dano do líder <b>' + fmt(leadSd.harmonizedHitDmg) + '</b> (base ' + fmt(leadSd.baseHitDmg) + ')</span>' +
+        '<span class="hs">Dano do principal <b>' + fmt(leadSd.harmonizedHitDmg) + '</b> (base ' + fmt(leadSd.baseHitDmg) + ')</span>' +
         '<span class="hs">Harmonia <b>' + squad.harmonyScore + '%</b></span>' +
       '</div>' +
       '<p class="fs-main"><b>' + esc(leadSd.weapon.type) + ' de ' + esc(leadSd.weapon.el) + ' · ' + esc(mainH.cls) + '</b>' +
-        (leadSd.buddy ? ' · Amigo <b>' + esc(leadSd.buddy.name) + '</b>' : '') +
+        (leadSd.buddy ? ' · Parceiro <b>' + esc(leadSd.buddy.name) + '</b>' : '') +
         ' · ' + esc(leadSd.visageLabel) + '</p>' +
-      '<details class="mini-fold"><summary>Companheiros</summary><div class="fold-body">' +
-      '<p class="fs-main">Companheiros ajustados conforme esse principal: ' +
+      '<details class="mini-fold"><summary>Integrantes</summary><div class="fold-body">' +
+      '<p class="fs-main">Integrantes ajustados conforme esse principal: ' +
         squad.slots.slice(1).map(function(sd){
           return '<b>' + esc(sd.hunter.name) + '</b> (' + esc(sd.hunter.element) + ' · ' + esc(sd.hunter.weapon) +
-            ' · ' + esc(sd.hunter.cls) + (sd.buddy ? ', Amigo ' + esc(sd.buddy.name) : '') +
+            ' · ' + esc(sd.hunter.cls) + (sd.buddy ? ', Parceiro ' + esc(sd.buddy.name) : '') +
             ', ' + esc(sd.visageLabel.replace("Kushala (+2%) + ", "").replace("Kushala + ", "").replace(" + Tormenta 2p", "")) +
             (sd.changedPieces ? ', ' + sd.changedPieces + ' peças mudam da ótima individual' : '') + ')';
         }).join(', ') +
-        '. Peças reotimizadas no contexto do esquadrão, Amigo sem repetição depois do principal e visagem pelo papel para Suporte/Disruptor companheiro — arma, elemento e classe deles são fixos do kit; só o Aventureiro Predestinado troca os três.</p>' +
+        '. Peças reotimizadas no contexto do esquadrão, Parceiro sem repetição depois do principal e visagem pelo papel para Suporte/Disruptor integrante — arma, elemento e classe deles são fixos do kit; só o Aventureiro Predestinado troca os três.</p>' +
       '</div></details>';
   } else {
     fatedBox.hidden = true;
     fatedBox.innerHTML = "";
   }
 
-  var cards = document.getElementById("team-cards");
-  cards.innerHTML = squad.slots.map(function(sd, i){
-    var m = sd.hunter;
-    var bHtml = sd.buddy
-      ? '<div class="tbuddy-pill">' + buddyImgTag(sd.buddy.cls, true, sd.buddy.name) + '<span>Amigo: <b>' + esc(sd.buddy.name) + '</b></span></div>'
-      : '<div class="tbuddy-pill"><span>Sem Amigo compatível</span></div>';
-    return '<div class="tcard' + (i === 0 ? " main" : "") + '">' +
-      '<span class="tportrait">' + hunterImgTag(m, "hcard-img") +
-      (i === 0 ? '<span class="lead-badge">Líder</span>' : '') + '</span>' +
-      '<div class="tnm">' + esc(m.name) + '</div>' +
-      '<div class="trole">' + esc(sd.role) + '</div>' +
-      '<div class="tdmg">' + fmt(sd.harmonizedHitDmg) + ' <small>dano por golpe</small></div>' +
-      '<div class="tmeta">' + esc(m.element) + " · " + esc(m.weapon) + " · " + esc(m.cls) + '</div>' +
-      bHtml + '</div>';
-  }).join("");
-
   animateNum(document.getElementById("team-score"), squad.harmonizedTotal);
   var gainPct = squad.baseTotal > 0 ? +(((squad.harmonizedTotal - squad.baseTotal) / squad.baseTotal) * 100).toFixed(1) : 0;
   document.getElementById("team-verdict").textContent = state.teamHarmonize
     ? ("Harmonia " + squad.harmonyScore + "% · +" + fmtPct(gainPct) + " sobre a soma isolada (" + fmt(squad.baseTotal) + "; ponderado 45/25/15/15: " + fmt(squad.weightedHarmonizedTotal) + ")." + ((squad.controlCouplingOff || []).length ? " Passiva sem Disruptor: " + squad.controlCouplingOff.join(", ") + "." : ""))
     : ("Soma individual · média " + fmt(Math.round(squad.baseTotal / 4)) + " por caçador; ponderado 45/25/15/15: " + fmt(squad.weightedBaseTotal) + "." + ((squad.controlCouplingOff || []).length ? " Passiva sem Disruptor: " + squad.controlCouplingOff.join(", ") + "." : ""));
+  var deltaEl = document.getElementById("team-delta");
+  if(deltaEl){
+    if(state.teamHarmonize){
+      var dHarm = squad.harmonizedTotal - squad.baseTotal;
+      deltaEl.textContent = "Delta vs soma individual: " + signedPts(dHarm) + " (+" + fmtPct(gainPct) + ").";
+    } else {
+      var altSquad = null;
+      if(fatedSolve){ var altSolve = solveFatedVariant(mainH, state.teamIds, mode, true); altSquad = altSolve ? altSolve.squad : null; }
+      else altSquad = buildSquadHarmony(mainH, state.teamIds, mode, true);
+      if(altSquad){
+        var dInd = altSquad.harmonizedTotal - squad.baseTotal;
+        var pInd = squad.baseTotal > 0 ? +((dInd / squad.baseTotal) * 100).toFixed(1) : 0;
+        deltaEl.textContent = "Com Harmonia, o mesmo time chegaria a " + fmt(altSquad.harmonizedTotal) + " (" + signedPts(dInd) + ", +" + fmtPct(pInd) + ").";
+      } else deltaEl.textContent = "";
+    }
+  }
+  var synSumEl = document.getElementById("team-syn-summary");
+  if(synSumEl){
+    var synTags = (squad.synergies || []).map(function(sy){ return sy.tag; }).slice(0, 4);
+    var synExtra = (squad.synergies || []).length - synTags.length;
+    synSumEl.textContent = synTags.length ? ("Sinergias ativas: " + synTags.join(" · ") + (synExtra > 0 ? " · +" + synExtra : "") + ".") : "";
+  }
   document.getElementById("team-base-note").textContent = state.teamHarmonize
     ? ""
-    : "Ative 'Harmonia' para coordenar o esquadrão.";
+    : "Ative Harmonia para coordenar o esquadrão.";
 
   document.getElementById("team-pillars").innerHTML = squad.pillars.map(function(pl){
     return '<div class="hpillar"><b>' + esc(pl.title) + '</b><span>' + esc(pl.desc) + '</span></div>';
@@ -18060,24 +18136,7 @@ function renderTeam(){
       }).join("") + '</div>')
     : '<p class="xsub">Nenhuma sinergia de grupo adicional detectada nesta composição.</p>');
 
-  var wrap = document.getElementById("team-selects");
-  wrap.innerHTML = "";
-  state.teamIds.forEach(function(cid, idx){
-    var div = document.createElement("div");
-    div.className = "tmember";
-    var opts = HUNTERS.filter(function(x){ return x.id !== mainH.id && !x.noDamage; }).map(function(x){
-      var xLabel = x.id === "fated" ? "flexível · entra pelo que falta nos outros 3" : (x.element + " · " + x.cls);
-      return '<option value="' + x.id + '"' + (x.id === cid ? " selected" : "") + ">" + esc(x.name) + " — " + esc(xLabel) + "</option>";
-    }).join("");
-    div.innerHTML = '<label for="t-sel-' + idx + '">Companheiro ' + (idx + 1) + '</label><select id="t-sel-' + idx + '">' + opts + "</select>";
-    wrap.appendChild(div);
-    document.getElementById("t-sel-" + idx).addEventListener("change", function(e){
-      state.teamIds[idx] = e.target.value;
-      renderTeam();
-    });
-  });
-
-  var buildsWrap = document.getElementById("team-builds");
+  var buildsWrap = document.getElementById("team-grid4");
   var teamDupMap = {};
   squad.slots.forEach(function(sd){
     var key = sd.build.pieces.map(function(pc){ return pc.name; }).join("|") + "#" +
@@ -18096,10 +18155,13 @@ function renderTeam(){
     }).join("");
     var buddyRow = sd.buddy
       ? '<div class="tbbuddy">' + buddyImgTag(sd.buddy.cls, true, sd.buddy.name) +
-        '<div><b>Parceiro: ' + esc(sd.buddy.name) + '</b> (' + esc(sd.buddy.cls) + ')</div></div>'
+        '<div><b>Parceiro: ' + esc(sd.buddy.name) + '</b> (' + esc(sd.buddy.cls) + ') <span class="b-rar ' + (sd.buddy.rarity === "SSR" ? "ssr" : "") + '">' + esc(sd.buddy.rarity || "SSR") + '</span></div></div>'
       : '<div class="tbbuddy"><div><b>Parceiro:</b> Nenhum compatível</div></div>';
+    var thornSeal = (sd.buddy && sd.buddy.name === "Thornwind")
+      ? '<div class="tbuddy-seal"><span class="pr-badge warn">Bônus não publicado</span> <button type="button" class="help-btn" data-pop="team-thornwind" aria-label="Por que o bônus não foi publicado">?</button></div>'
+      : "";
     var whyHtml =
-      (sd.buddy ? '<p class="trolefocus"><b>Amigo ' + esc(sd.buddy.name) + ':</b> ' + esc(sd.buddy.effect) + '</p>' : '') +
+      (sd.buddy ? '<p class="trolefocus"><b>Parceiro ' + esc(sd.buddy.name) + ':</b> ' + esc(sd.buddy.effect) + '</p>' : '') +
       (sd.buddyLoss ? '<div class="tloss" style="margin:0 0 10px;">' + buddyLossText(sd) + '</div>' : '') +
       (sd.roleFocus ? '<p class="trolefocus"><b>Foco do papel:</b> ' + esc(sd.roleFocus) + '</p>' : '') +
       (state.teamHarmonize && sd.recalcNote ? '<p class="trolefocus">' + esc(sd.recalcNote) + '</p>' : '') +
@@ -18115,9 +18177,9 @@ function renderTeam(){
           ' neste time — convergência do otimizador, não cópia.</b> Os dois são ' + esc(sd.hunter.weapon) + ' ' + esc(sd.hunter.cls) +
           ' e a skill principal com as genéricas valem igual nos dois kits, então a reotimização no esquadrão chega às mesmas 5 peças (Def. ' + sd.build.def +
           ' igual porque as peças são as mesmas). A build não é a mesma: aqui elemento ' + esc(sd.hunter.element) + ', arma ' + esc(sd.weapon.name) +
-          ', Amigo ' + esc(sd.buddy ? sd.buddy.name : "—") + ', visagem ' + esc(sd.visageLabel) + ' e dano harmonizado ' + fmt(sd.harmonizedHitDmg) +
+          ', Parceiro ' + esc(sd.buddy ? sd.buddy.name : "—") + ', visagem ' + esc(sd.visageLabel) + ' e dano harmonizado ' + fmt(sd.harmonizedHitDmg) +
           ' — contra ' + others.map(function(o){
-            return esc(o.hunter.name) + ' (' + esc(o.hunter.element) + ', ' + esc(o.weapon.name) + ', Amigo ' +
+            return esc(o.hunter.name) + ' (' + esc(o.hunter.element) + ', ' + esc(o.weapon.name) + ', Parceiro ' +
               esc(o.buddy ? o.buddy.name : "—") + ', ' + esc(o.visageLabel) + ', ' + fmt(o.harmonizedHitDmg) + ')';
           }).join("; ") + '.</p>';
       })() +
@@ -18131,20 +18193,21 @@ function renderTeam(){
     var dmgSub = (state.teamHarmonize && sd.harmonizedHitDmg !== sd.baseHitDmg)
       ? ('base ' + fmt(sd.baseHitDmg) + ' → harmonizado')
       : 'dano por golpe';
-    var leadTag = (i === 0) ? '<div class="lead-badge">Líder</div><br>' : '';
+    var leadTag = (i === 0) ? '<div class="lead-badge">Principal</div><br>' : '';
+    var swapBtn = (i > 0) ? '<button type="button" class="btn-soft tb-swap-btn" data-swap-slot="' + (i - 1) + '" aria-haspopup="dialog" aria-expanded="false">Trocar</button>' : '';
     return '<div class="tbcard' + (i === 0 ? ' main' : '') + '">' +
       '<div class="tbhead">' +
         '<div>' + leadTag + '<span class="el el-' + m.element + '">' + esc(sd.role) + ' · ' + esc(m.element) + '</span>' +
         '<h4 class="tbtitle">' + esc(m.name) + '</h4>' +
         '<div class="tb-weapon-line">Arma: <b>' + esc(r.weapon.name) + '</b> · ' + esc(m.cls) + ' · Def. ' + r.def + '</div></div>' +
-        '<div class="tbscore">' + fmt(sd.harmonizedHitDmg) + '<small>' + dmgSub + '</small></div>' +
+        '<div class="tbscore-wrap"><div class="tbscore">' + fmt(sd.harmonizedHitDmg) + '<small>' + dmgSub + '</small></div>' + swapBtn + '</div>' +
       '</div>' +
-      buddyRow +
+      buddyRow + thornSeal +
       '<div class="tbvisage" style="font-size:.86rem;margin-bottom:12px;"><b>Visagem:</b> ' + esc(sd.visageLabel) + '</div>' +
-      '<details class="mini-fold"><summary>Peças e porquê</summary><div class="fold-body">' +
+      '<details class="mini-fold"><summary aria-expanded="false">Ver build</summary><div class="fold-body">' +
       '<div class="tbpieces">' + piecesRows + '</div>' +
       '<div class="tbskills">' + topSkills + '</div>' + whyHtml + '</div></details>' +
-      '<button type="button" class="btn-soft tb-open-btn" data-hid="' + m.id + '" style="width:100%;" aria-label="Abrir ficha de ' + esc(m.name) + '">Ver ficha</button>' +
+      '<button type="button" class="btn-soft tb-open-btn" data-hid="' + m.id + '" style="width:100%;" aria-label="Abrir ficha de ' + esc(m.name) + '">Abrir na Build</button>' +
     '</div>';
   }).join("");
 
@@ -18156,6 +18219,19 @@ function renderTeam(){
       renderGrid();
       switchTab("build", false, true);
     });
+  }
+  var swapBtns = buildsWrap.querySelectorAll("[data-swap-slot]");
+  for(var si = 0; si < swapBtns.length; si++){
+    (function(b){ b.addEventListener("click", function(){ teamToggleSwap(Number(b.getAttribute("data-swap-slot")), b); }); })(swapBtns[si]);
+  }
+  var folds = buildsWrap.querySelectorAll("details.mini-fold");
+  for(var fi = 0; fi < folds.length; fi++){
+    (function(d){
+      d.addEventListener("toggle", function(){
+        var s = d.querySelector("summary");
+        if(s) s.setAttribute("aria-expanded", d.open ? "true" : "false");
+      });
+    })(folds[fi]);
   }
   if(typeof BalancedTeam !== "undefined") BalancedTeam.render();
   teamRenderedSig = teamSig();
@@ -18269,39 +18345,39 @@ var BalancedTeam = (function(){
      Keres +10 se o principal é de Dragão, +3 se não é). Buff que
      amplia o principal: 12 (buff de Fogo do Ryunosuke conta 4 se o
      principal não é de Fogo). Escudo/proteção/cura: 8 (+4 se cura).
-     Amigo com efeito no esquadrão/principal: +3,5% de esquadrão
+     Parceiro com efeito no esquadrão/principal: +3,5% de esquadrão
      vale 7, bônus de esquadrão vale o dobro do %, Devu (monstro
      recebe +15%) vale 12, quebra de partes/cura de esquadrão 4,
      buff aéreo de esquadrão 3, carga de Suprema 2. Elemento que o
      principal não tem: 10 por elemento distinto entre os suportes
      (duplicado entre suportes 2; mesmo elemento do principal 3, e
      1 nos seguintes). Retorno decrescente (Teoria): enfraquecimento
-     100/85/60%, proteção 100/70/50%, Amigo depois do primeiro 85%.
-     Amigo repetido no time: −18 por repetição. Dano e defesa do
+     100/85/60%, proteção 100/70/50%, Parceiro depois do primeiro 85%.
+     Parceiro repetido no time: −18 por repetição. Dano e defesa do
      suporte: 0 — não entram na ordem. */
   function buddyHelp(r){
     var b = r.buddy, pts = 0, labels = [];
     if(!b) return { pts: 0, labels: labels };
     if(b.squadDebuffPct){
       pts += Math.min(12, b.squadDebuffPct * 0.8);
-      labels.push("Amigo " + b.name + ": a Suprema faz o monstro receber +" +
+      labels.push("Parceiro " + b.name + ": a Suprema faz o monstro receber +" +
         String(b.squadDebuffPct).replace(".", ",") + "% de dano");
     }
     if(b.squadPct){
       pts += b.squadPct * 2;
-      labels.push("Amigo " + b.name + ": +" + String(b.squadPct).replace(".", ",") + "% de dano do esquadrão");
+      labels.push("Parceiro " + b.name + ": +" + String(b.squadPct).replace(".", ",") + "% de dano do esquadrão");
     } else if(b.scope === "squad" && b.bonus > 0){
       pts += b.bonus * 2;
-      labels.push("Amigo " + b.name + ": " + noDot(buddySummary(r)));
+      labels.push("Parceiro " + b.name + ": " + noDot(buddySummary(r)));
     } else if(b.scope === "squad"){
       if(/quebra de partes/.test(b.effect)) pts += 4;
       else if(/dano recebido|cura/.test(b.effect)) pts += 4;
       else if(/carga da Suprema/.test(b.effect)) pts += 2;
-      labels.push("Amigo " + b.name + ": " + noDot(buddySummary(r)));
+      labels.push("Parceiro " + b.name + ": " + noDot(buddySummary(r)));
     }
     if(b.squadAerialPct){
       pts += 3;
-      labels.push("Amigo " + b.name + ": Suprema +" + b.squadAerialPct +
+      labels.push("Parceiro " + b.name + ": Suprema +" + b.squadAerialPct +
         "% de dano de habilidades aéreas do esquadrão (condicional)");
     }
     return { pts: pts, labels: labels };
@@ -18535,16 +18611,16 @@ var BalancedTeam = (function(){
         cons.push("<b>Perde a proteção de " + esc(cur.hunter.name) + "</b> para o principal" + (curKit.teamDef ? " (" + esc(noDot(curKit.teamDef)) + ")" : "") + ".");
       var candBuddy = buddyHelp(cand), curBuddy = buddyHelp(cur);
       if(candBuddy.pts > curBuddy.pts && candBuddy.labels.length)
-        pros.push("<b>Amigo ajuda mais o principal:</b> " + esc(candBuddy.labels.join("; ")) + ".");
+        pros.push("<b>Parceiro ajuda mais o principal:</b> " + esc(candBuddy.labels.join("; ")) + ".");
       else if(candBuddy.pts < curBuddy.pts && curBuddy.labels.length)
-        cons.push("<b>Amigo ajuda menos o principal</b> que o de " + esc(cur.hunter.name) + " (" + esc(curBuddy.labels.join("; ")) + ").");
+        cons.push("<b>Parceiro ajuda menos o principal</b> que o de " + esc(cur.hunter.name) + " (" + esc(curBuddy.labels.join("; ")) + ").");
       if(!manual && cand.entry.d > principal.entry.d){
         cons.push("<b>Ao entrar, " + esc(cand.hunter.name) + " vira o principal</b> (maior dano do time, " + fmt(cand.entry.d) + " contra " + fmt(principal.entry.d) + " de " + esc(principal.hunter.name) + ") e os suportes passam a ser avaliados por ele. Para manter " + esc(principal.hunter.name) + " como principal, marque ele antes de trocar." +
           (cand.ehp < 1000 ? " E o EHP dele é " + fmt(cand.ehp) + ", abaixo do corte de 1.000 do principal." : ""));
       }
     }
     if(m.dupBuddy)
-      cons.push("<b>Amigo " + esc(cand.entry.b) + " repete</b> o de outro membro — quebra o critério de Amigo sem repetição.");
+      cons.push("<b>Parceiro " + esc(cand.entry.b) + " repete</b> o de outro membro — quebra o critério de Parceiro sem repetição.");
     return { row: cand, team2: team2, m: m, curM: curM, help: help2, helpNow: helpNow,
       dHelp: dHelp, principal2: principal2, isPrincipalSlot: isPrincipalSlot, pros: pros, cons: cons };
   }
@@ -18599,7 +18675,7 @@ var BalancedTeam = (function(){
           r.ehp >= 1000 ? "Passa no corte de EHP do principal" : "Abaixo do corte de EHP do principal",
           "Ajuda dos suportes a ele: " + num1(ev.help.total),
           ev.m.els.length + " elementos: " + ev.m.els.join(", "),
-          ev.m.dupBuddy ? "Amigo repetido" : "Amigo sem repetição"
+          ev.m.dupBuddy ? "Parceiro repetido" : "Parceiro sem repetição"
         ];
         stats = '<div class="bal-stats swap-stats">' +
           '<div class="bal-stat"><b>' + fmt(r.entry.d) + "</b><span>Dano</span>" + deltaHtml(r.entry.d - cur.entry.d) + "</div>" +
@@ -18615,7 +18691,7 @@ var BalancedTeam = (function(){
         pills = [weak, elNote,
           r.buff ? "Buff para o principal" : "Sem buff direto",
           r.teamDef ? (r.healer ? "Cura/protege o principal" : "Escudo/proteção p/ o principal") : "Sem escudo/cura",
-          ev.m.dupBuddy ? "Amigo repetido" : "Amigo sem repetição"];
+          ev.m.dupBuddy ? "Parceiro repetido" : "Parceiro sem repetição"];
         stats = '<div class="bal-stats bal-stats-support swap-stats">' +
           '<div class="bal-stat"><b>' + fmt(r.entry.d) + "</b><span>Dano dele</span></div>" +
           '<div class="bal-stat"><b>' + num1(ev.help.total) + "</b><span>Ajuda ao principal (" + signed1(ev.dHelp) + ")</span></div>" +
@@ -18685,7 +18761,7 @@ var BalancedTeam = (function(){
         : "") +
       restHtml +
       '<details class="mini-fold"><summary>Como a troca foi calculada</summary><div class="fold-body">' +
-      '<p class="bal-line">Índice de ajuda ao principal (Teoria: os pesos são juízo, os números que entram são os do painel): enfraquecimento do monstro (Disruptor 16, +6 com enfraquecimento específico do kit, controle sem Supressão 8, Cravo Ósseo da Keres +10 se o principal é de Dragão e +3 se não é, com retorno decrescente de 100/85/60% entre os suportes), buff que amplia o principal 12 (buff de Fogo do Ryunosuke 4 se o principal não é de Fogo), escudo/proteção/cura 8 (+4 se cura, retorno 100/70/50%), Amigo de esquadrão (efeito de +3,5% vale 7, bônus de esquadrão vale o dobro do %, Devu com monstro recebendo +15% vale 12, quebra de partes/cura de esquadrão 4, buff aéreo 3, carga de Suprema 2; depois do primeiro Amigo, 85%), elemento que o principal não tem 10 por elemento distinto entre os suportes (duplicado 2, mesmo elemento do principal 3 e 1 nos seguintes) e Amigo repetido −18. Dano, defesa, HP e EHP do suporte valem 0 na ordem. Na vaga do principal, a ordem é passar no corte de EHP de 1.000 e depois o maior dano. O Aventureiro Predestinado fica fora pelo mesmo motivo do time: arma, elemento e classe dele são escolha do jogador (Teoria). Regras e banimentos ativos não entram — é a base limpa das builds ótimas, como no time.</p>' +
+      '<p class="bal-line">Índice de ajuda ao principal (Teoria: os pesos são juízo, os números que entram são os do painel): enfraquecimento do monstro (Disruptor 16, +6 com enfraquecimento específico do kit, controle sem Supressão 8, Cravo Ósseo da Keres +10 se o principal é de Dragão e +3 se não é, com retorno decrescente de 100/85/60% entre os suportes), buff que amplia o principal 12 (buff de Fogo do Ryunosuke 4 se o principal não é de Fogo), escudo/proteção/cura 8 (+4 se cura, retorno 100/70/50%), Parceiro de esquadrão (efeito de +3,5% vale 7, bônus de esquadrão vale o dobro do %, Devu com monstro recebendo +15% vale 12, quebra de partes/cura de esquadrão 4, buff aéreo 3, carga de Suprema 2; depois do primeiro Parceiro, 85%), elemento que o principal não tem 10 por elemento distinto entre os suportes (duplicado 2, mesmo elemento do principal 3 e 1 nos seguintes) e Parceiro repetido −18. Dano, defesa, HP e EHP do suporte valem 0 na ordem. Na vaga do principal, a ordem é passar no corte de EHP de 1.000 e depois o maior dano. O Aventureiro Predestinado fica fora pelo mesmo motivo do time: arma, elemento e classe dele são escolha do jogador (Teoria). Regras e banimentos ativos não entram — é a base limpa das builds ótimas, como no time.</p>' +
       "</div></details></div>";
   }
 
@@ -18699,7 +18775,7 @@ var BalancedTeam = (function(){
       st0.openSwapId || "", st0.notice || "", st0.history.length].join("|");
     if(!focusSel && sig === lastRenderSig && box.children.length) return;
     lastRenderSig = sig;
-    var modeLabel = mode === "radiant" ? "Monstro Radiante" : "Monstro normal";
+    var modeLabel = mode === "radiant" ? "Radiante" : "Normal";
     var s = balState[mode];
     var res = compute(mode);
     if(!res.best){ box.innerHTML = ""; return; }
@@ -18772,7 +18848,7 @@ var BalancedTeam = (function(){
           "</div>";
         textHtml = '<div class="tbskills">' + defChips + "</div>" +
           '<p class="bal-line">' + whyPrincipal + "</p>" + cutLine + ownWeak +
-          (r.buddy ? '<p class="bal-line"><b>Amigo ' + esc(r.buddy.name) + "</b> (" + esc(r.buddy.cls) + "): " + esc(r.buddy.effect) + "</p>" : "") +
+          (r.buddy ? '<p class="bal-line"><b>Parceiro ' + esc(r.buddy.name) + "</b> (" + esc(r.buddy.cls) + "): " + esc(r.buddy.effect) + "</p>" : "") +
           '<p class="bal-line"><b>Os suportes dele:</b> ' + esc(namesOf(supports)) +
             " — índice de ajuda ao principal " + num1(help.total) + " (Teoria: pesos do índice).</p>";
       } else {
@@ -18818,7 +18894,7 @@ var BalancedTeam = (function(){
         (r === principal ? " · principal atual" : (teamIds.indexOf(r.hunter.id) >= 0 ? " · suporte no time" : "")) + "</span>" +
         esc(r.hunter.element) + " · " + esc(r.hunter.cls) + " · dano " + fmt(r.entry.d) +
         " · Def. " + fmt(r.def) + " · HP " + fmt(r.hp) + " · EHP " + fmt(r.ehp) +
-        (r.debuff ? " · debilita" : "") + " · Amigo " + esc(r.entry.b) + "</div>";
+        (r.debuff ? " · debilita" : "") + " · Parceiro " + esc(r.entry.b) + "</div>";
     }).join("");
     var strongerOutside = res.rows.filter(function(r){
         return r.ehp < 1000 && r.entry.d > principal.entry.d;
@@ -18839,10 +18915,10 @@ var BalancedTeam = (function(){
       " Supremas de Supressão — o ganho está em alternar as janelas para o principal bater, não em empilhar todas no mesmo instante (Teoria)");
     if(dupEls.length) overlapBits.push("elemento repetido (" + dupEls.join(", ") +
       ") cobre menos fraquezas para o principal que um elemento novo (Teoria: qual elemento rende mais depende do monstro)");
-    if(m.dupBuddy) overlapBits.push("Amigo repetido no time quebra o critério de Amigo sem repetição e derruba o índice de ajuda");
+    if(m.dupBuddy) overlapBits.push("Parceiro repetido no time quebra o critério de Parceiro sem repetição e derruba o índice de ajuda");
     var squadPctBuddies = team.filter(function(r){ return r.buddy && r.buddy.squadPct; });
     if(squadPctBuddies.length > 1) overlapBits.push(squadPctBuddies.map(function(r){ return esc(r.buddy.name); }).join(" e ") +
-      " repetem o +3,5% de dano de esquadrão dos Amigos; esse bônus não está somado no dano do principal acima, que é só a build individual dele");
+      " repetem o +3,5% de dano de esquadrão dos Parceiros; esse bônus não está somado no dano do principal acima, que é só a build individual dele");
     var controls = '<div class="panel bal-controls">' +
       '<div class="bal-controls-main"><b>' + (edited ? "Time alterado por você" : "Quarteto calculado") + "</b>" +
       '<span>Principal: <b>' + esc(principal.hunter.name) + "</b>" + (manual ? " (marcado por você)" : " (maior dano do time)") +
@@ -18871,8 +18947,8 @@ var BalancedTeam = (function(){
           (principal.ehp >= 1000 ? " · passa no corte" : " · abaixo do corte") + "</span></div>" +
         '<div class="hpillar"><b>Ajuda dos suportes: ' + num1(help.total) + '</b><span>índice (Teoria) — enfraquecimento ' +
           num1(help.deb) + ", buff " + num1(help.buff) + ", elemento " + num1(help.element) +
-          ", proteção " + num1(help.prot) + ", Amigo " + num1(help.buddy) +
-          (help.penalty ? ", Amigo repetido −" + num1(help.penalty) : "") + "</span></div>" +
+          ", proteção " + num1(help.prot) + ", Parceiro " + num1(help.buddy) +
+          (help.penalty ? ", Parceiro repetido −" + num1(help.penalty) : "") + "</span></div>" +
         '<div class="hpillar"><b>' + m.deb + " debilitam o monstro</b><span>" +
           (team.filter(function(r){ return r.debuff; }).map(function(r){ return esc(r.hunter.name); }).join(", ") || "nenhum com Supressão") +
           "</span></div>" +
@@ -18904,7 +18980,7 @@ var BalancedTeam = (function(){
         : "") +
       strongerNote +
       '<details class="mini-fold"><summary>Como o time foi calculado</summary><div class="fold-body">' +
-      '<p class="bal-line">Só dados do painel: as 32 builds ótimas (16 caçadores x 2 modos), a defesa das 5 peças, o HP e o EHP do painel (EHP = HP máx. x (1 + Defesa efetiva/100), com +50 de Defesa da Desesperança ativa) só para o principal, o kit de cada caçador e os Amigos. Critério do quarteto calculado: o principal é o maior dano entre quem passa no corte de EHP de 1.000 na build do modo; os 3 suportes são os que mais ajudam esse principal no índice de ajuda (Teoria: enfraquecimento do monstro, elemento que o principal não tem, buff que amplia o dano dele, escudo/proteção/cura e Amigo de esquadrão, com os pesos escritos na troca), com Amigo sem repetição, pelo menos 1 suporte que debilita ou controla e pelo menos 1 com buff ou proteção. Defesa, HP e EHP dos suportes não entram em nada. Depois disso, o principal do time é sempre o maior dano do time, a não ser que você marque outro — a marcação manual fica até você mudar ou redefinir. O Aventureiro Predestinado fica fora porque arma, elemento e classe dele são escolha do jogador (Teoria: o time recomendado é dos caçadores de kit fixo; ele entra pelo Melhor time, que já resolve a variante dele). Regras e banimentos ativos não entram nesta conta — é a base limpa das builds ótimas, como no comparativo.</p>' +
+      '<p class="bal-line">Só dados do painel: as 32 builds ótimas (16 caçadores x 2 modos), a defesa das 5 peças, o HP e o EHP do painel (EHP = HP máx. x (1 + Defesa efetiva/100), com +50 de Defesa da Desesperança ativa) só para o principal, o kit de cada caçador e os Parceiros. Critério do quarteto calculado: o principal é o maior dano entre quem passa no corte de EHP de 1.000 na build do modo; os 3 suportes são os que mais ajudam esse principal no índice de ajuda (Teoria: enfraquecimento do monstro, elemento que o principal não tem, buff que amplia o dano dele, escudo/proteção/cura e Parceiro de esquadrão, com os pesos escritos na troca), com Parceiro sem repetição, pelo menos 1 suporte que debilita ou controla e pelo menos 1 com buff ou proteção. Defesa, HP e EHP dos suportes não entram em nada. Depois disso, o principal do time é sempre o maior dano do time, a não ser que você marque outro — a marcação manual fica até você mudar ou redefinir. O Aventureiro Predestinado fica fora porque arma, elemento e classe dele são escolha do jogador (Teoria: o time recomendado é dos caçadores de kit fixo; ele entra pelo Melhor time, que já resolve a variante dele). Regras e banimentos ativos não entram nesta conta — é a base limpa das builds ótimas, como no comparativo.</p>' +
       '<p class="bal-line"><b>Quem pode ser principal neste modo (EHP de pelo menos 1.000):</b></p>' + principalList +
       "</div></details></div></details>";
 
@@ -20676,10 +20752,32 @@ document.getElementById("t-harm-off").addEventListener("click", function(){
 document.getElementById("btn-best-team").addEventListener("click", function(){
   state.teamIds = null;
   renderTeam();
-  var mh = hunter(); if(mh) showToast("Melhor time em harmonia restaurado para " + mh.name);
+  var mh = teamHunter(); if(mh) showToast("Melhor time em harmonia restaurado para " + mh.name);
 });
 document.getElementById("btn-copy-team").addEventListener("click", function(){
   if(LAST_SQUAD_SNAP) copyText(formatTeamSummary(LAST_SQUAD_SNAP.mainH, LAST_SQUAD_SNAP.squad, LAST_SQUAD_SNAP.mode, LAST_SQUAD_SNAP.harmonize), "Resumo do time copiado!");
+});
+populateTeamPrincipal();
+document.getElementById("team-principal").addEventListener("change", function(e){
+  state.teamHunter = e.target.value || null;
+  renderTeam();
+});
+document.getElementById("btn-use-build").addEventListener("click", function(){
+  state.teamHunter = state.hunter;
+  state.teamIds = null;
+  renderTeam();
+});
+document.getElementById("team-chips-edit").addEventListener("click", function(){
+  switchTab("build", false, true);
+  var sv = document.getElementById("sv-essential");
+  if(sv) sv.scrollIntoView({ block: "start" });
+});
+["team-syn-fold", "balanced-fold"].forEach(function(id){
+  var d = document.getElementById(id);
+  if(d) d.addEventListener("toggle", function(){
+    var s = d.querySelector("summary");
+    if(s) s.setAttribute("aria-expanded", d.open ? "true" : "false");
+  });
 });
 document.addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest(".btn-primary") : null;
@@ -23185,7 +23283,12 @@ var UxSearch = (function(){
     document.addEventListener("keydown", function(ev){
       var t = ev.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
       if(((ev.key === "/" && !typing) || ((ev.ctrlKey || ev.metaKey) && uxNorm(ev.key) === "k"))){
-        ev.preventDefault(); input.focus(); input.select();
+        ev.preventDefault();
+        if(ev.key === "/" && !ev.ctrlKey && !ev.metaKey && typeof state !== "undefined" && state.tab === "time"){
+          var tp = document.getElementById("team-principal");
+          if(tp){ tp.focus(); if(tp.showPicker){ try{ tp.showPicker(); }catch(e){} } return; }
+        }
+        input.focus(); input.select();
       }
     });
   }
@@ -25391,6 +25494,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.82: aba Time no padrão do Solver — cabeçalho com Principal/Alvo/Critério, faixa de ajustes herdados do Solver (só Fã de Marmita, skills excluídas, exigências, defesa mín. e só peças que tenho), 4 cards compactos com Trocar inline, popovers ?, estado vazio com atalhos S1, selos Yumia/Thornwind; Amigo → Parceiro e Companheiros → Integrantes na aba. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.81: Ficha do caçador e Presets no padrão do Solver — topo compacto com selo do cenário e delta, faixa dirty clicável, 5 abas internas, selos S1, chips de temporada e barra de chips ativos em Presets, Origens em 1 linha + popover, 'Salvar preset atual', selos por card com no máximo 2 ações. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.78: correção dos 3 defeitos da conferência ao vivo da v5.77 — badges das 3 gavetas sempre visíveis com a contagem (0 quando vazia); status do Solver e linha de alvo com o secundário escuro legível no pergaminho nos dois temas; título da gaveta em uma linha e resumo da gaveta 1 encurtado (★3 Raio). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "Auditoria #12 (v5.75): modelo de EHP refeito — Reforço de Vida soma +10/+20/+30 de Vida máxima antes do corte percentual do Surto, o +50 de defesa da Desesperança protege só o trecho da barra até 61 de Vida e Bênção entra pelo valor esperado da redução (Lv1 3,75%, Lv2 7,5%, Lv3 12,5%, Lv4 15%, Lv5 24%; meta.solverConfig.ehpModel). Critério de comfort novo (meta.solverConfig.comfortCriterion, condition.comfortBasis): sem Desesperança e sem Surto; ou removeu a Desesperança do máximo ou caiu o nível de Surto vs máximo com EHP maior que o do máximo; ou EHP pelo menos 5% maior que o do máximo (máximo com Desesperança ou Surto) — os quatro casos \"+2 de defesa\" da v5.74 (haze|geral, luxheart|radiant, fated|geral, fated|radiant) perderam o status e trocaram de build. Comfort mudou em 7/32 (fated geral/radiante, haze geral, raya geral/radiante, ryunosuke radiante, luxheart radiante; vias: 30 remoção/queda, 1 sem Desesperança/Surto, 1 EHP +5%); noHeavy não trocou de build em nenhum dos 32, só o EHP recalculado; nenhum dano máximo mudou e o teto de perda de 3% passou a cobrir 23/32 (antes 26/32). maxEhp conferido: é o EHP genuíno do glass cannon (Surto Lv3 corta a Vida para 40–44), agora com Reforço de Vida somado (keres|geral 448 → 493, luka|geral 446 → 464, midori|radiant 449 → 494). skills[] do matchup ordenadas por nível desc, nome asc; auditExport ganhou FRONTIER_COMFORT_CRITERION e MATCHUP_SKILLS_ORDER; types.ts sincronizado (acumuloRule, canonicalPool, comfortCriterion, ehpModel, comfortBasis; buddy órfão removido). Oráculo re-rodado de uma vez (teórico 32/32, realista 32/32, fronteira 64/64, matchup 32/32, 0 divergências) com os quatro carimbos alinhados.",
