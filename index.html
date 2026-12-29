@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.77)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.78)</title>
     <script>
       (function(){
         try{
@@ -887,6 +887,9 @@ details.sb-fold .sb-block { background: transparent; border: 0; padding: 6px 0 2
 .drawer-body h4 { margin: 0 0 8px; }
 .drawer-body > .sb-fold { margin-top: 0; }
 .drawer-sum { flex: 1 1 auto; min-width: 0; font-size: .82rem; font-weight: 400; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer-title { flex: 0 0 auto; white-space: nowrap; }
+/* v5.78 — status do Solver e linha de alvo: secundário escuro legível no pergaminho nos dois temas */
+#sv-status, #sv-target-note { color: #65502e; }
 #tab-build details.fold > summary .sum-count { flex: 0 0 auto; }
 #build-nav details.sb-fold { flex: 1 1 100%; margin: 2px 0 0; }
 #build-nav details.sb-fold > summary { cursor: pointer; font-weight: 600; }
@@ -6388,7 +6391,7 @@ section > .sub { opacity: 1; }
         </div>
 
         <details class="fold" id="drawer-restrictions">
-          <summary>Restrições e matchup <span class="sum-count" id="d1-count"></span><span class="drawer-sum" id="d1-sum"></span></summary>
+          <summary><span class="drawer-title">Restrições e matchup</span> <span class="sum-count" id="d1-count"></span><span class="drawer-sum" id="d1-sum"></span></summary>
           <div class="drawer-body">
         <div class="sb-chips" id="sb-chips"><span id="sb-chip-list"></span><p class="sb-status" id="sb-status" role="status" aria-live="polite"></p></div>
             <div>
@@ -6468,7 +6471,7 @@ section > .sub { opacity: 1; }
         </details>
 
         <details class="fold" id="drawer-numbers">
-          <summary>Meus números e cálculo <span class="sum-count" id="d2-count"></span><span class="drawer-sum" id="d2-sum"></span></summary>
+          <summary><span class="drawer-title">Meus números e cálculo</span> <span class="sum-count" id="d2-count"></span><span class="drawer-sum" id="d2-sum"></span></summary>
           <div class="drawer-body">
             <div>
               <h3 style="margin-top:18px;">Meus números</h3>
@@ -6545,7 +6548,7 @@ section > .sub { opacity: 1; }
         </details>
 
         <details class="fold" id="drawer-inventory">
-          <summary>Inventário e travas <span class="sum-count" id="d3-count"></span><span class="drawer-sum" id="d3-sum"></span></summary>
+          <summary><span class="drawer-title">Inventário e travas</span> <span class="sum-count" id="d3-count"></span><span class="drawer-sum" id="d3-sum"></span></summary>
           <div class="drawer-body">
         <div class="sb-block">
           <h4>Peças</h4>
@@ -7126,6 +7129,7 @@ section > .sub { opacity: 1; }
         </div>
         <ul class="noteslist">
           <li><b>Painel v5.76 — Biblioteca de Escolhas + afinidade/inactive (29/12/2026):</b> organização pela Biblioteca sem tocar em número: o Time abre pelo time (o painel da Temporada 1 desceu para depois do esquadrão), uma ação primária por bloco (as secundárias dos blocos S1 quietaram), grade de caçadores com o contexto do número (“dano esperado por golpe”), rótulos pequenos com piso de 12 px, texto corrido com largura de leitura e “Copiar build” desabilitado sem caçador. No export: afinidade com 2 casas recalculada da build (matchup da Arkaya 12,2 → 12,15) e <i>inactive: true</i> propagado para <i>heavySkillsPresent</i> quando a atribuição marca a skill desligada no contexto. Nenhum dano, build ou preset mudou; Oráculo não re-rodado.</li>
+          <li><b>Painel v5.78 — Correção dos 3 defeitos da conferência ao vivo da v5.77 (29/12/2026):</b> (1) badges das 3 gavetas sempre visíveis — contam (0) quando não há item ativo, igual em todas; (2) status do Solver (“Ótimo pré-provado…”) e linha de alvo (“Alvo: fraqueza ★3…”) com o secundário escuro legível no pergaminho nos dois temas; (3) título da gaveta em uma linha e resumo da gaveta 1 encurtado (“★3 Raio”), sem corte em 390px. Nenhum número, dano, build, preset ou lógica do Solver mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.77 — Build + Solver em 2 níveis (29/12/2026):</b> camada essencial sempre visível (caçador, Modo, janela, presets rápidos de cenário e Resolver build) e 3 gavetas recolhidas — Restrições e matchup, Meus números e cálculo (Fã de Marmita só aqui, fonte única) e Inventário e travas — cada uma com badge de contagem ativa; seletor de caçador deduplicado (só no cabeçalho da aba, o Solver herda o ativo) e faixa da Temporada 1 fina e dispensável. Nenhum número, dano, build, preset ou lógica do Solver mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.75 — Auditoria #12: EHP e critério de Conforto (29/12/2026):</b> o EHP agora soma o Reforço de Vida (+10/+20/+30 de Vida máxima, antes do corte do Surto), conta o +50 de defesa da Desesperança só no trecho até 61 de Vida e entra a Bênção pelo valor esperado da redução — Surto Lv1 deixou de parecer mais tanque que Surto Lv0. Conforto exige sem Desesperança/Surto, ou remoção/queda vs máximo com EHP maior, ou EHP pelo menos 5% maior: os quatro casos "+2 de defesa" perderam o status. Comfort trocou de build em 7 dos 32; nenhum dano máximo mudou; Oráculo re-rodado com os quatro carimbos alinhados.</li>
           <li><b>Painel v5.74 — Motor do auditor portado para dentro do painel (29/12/2026):</b> os módulos puros do <i>mho-muse-engine.mjs</i> viraram a fonte única do pool canônico (273 peças), da ordem de slots, do matchup do Predestinado (todas as fraquezas, visagem do elemento ativo, arma S1 compartilhada) e da re-otimização exata do Main no squad; o <i>auditExport</i> entrou como segunda camada do gatekeeper pré-download (erro barra com regra, caminho e correção). Constantes conferidas contra o catálogo antes de adotar — onde o script divergia do painel (pool de 267 fundindo os aliases vazios, nome genérico da arma S0), o painel venceu e a divergência ficou registrada no código. As 14 entradas do Predestinado ainda em arma S0 fora do pre-s1 (Raio, Dragão e Gelo) não têm Fuzilarco Pesado S1 publicado para o par: S0 marcada e justificada na nota. Nenhum dano, build ou preset mudou; Oráculo re-rodado 32/32 + 32/32 e gatekeeper completo com 0 erros.</li>
@@ -8211,8 +8215,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.77",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.77)",
+  version: "v5.78",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.78)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -16411,9 +16415,9 @@ function syncDrawerBadges(){
         if(v > 0){ n1 += 1; parts1.push('resistência ' + t + ' Lv' + v + '+'); }
       });
       if(svState.monster){ n1 += 1; parts1.push('monstro: ' + svState.monster); }
-      if(svState.weakness){ n1 += 1; parts1.push('fraqueza ★3 ' + svState.weakness); }
+      if(svState.weakness){ n1 += 1; parts1.push('★3 ' + svState.weakness); }
     }
-    d1.textContent = n1 ? '(' + n1 + ')' : '';
+    d1.textContent = '(' + n1 + ')';
     if(s1) s1.textContent = parts1.length ? parts1.join(' · ') : '';
   }
   var d2 = document.getElementById('d2-count'), s2 = document.getElementById('d2-sum');
@@ -16435,7 +16439,7 @@ function syncDrawerBadges(){
     if(beads){ n2 += beads; parts2.push(beads + (beads === 1 ? ' bead' : ' beads')); }
     var ea = document.getElementById('sv-extaff');
     if(ea && Number(ea.value)){ n2 += 1; parts2.push('afinidade externa +' + ea.value + '%'); }
-    d2.textContent = n2 ? '(' + n2 + ')' : '';
+    d2.textContent = '(' + n2 + ')';
     if(s2) s2.textContent = parts2.length ? parts2.join(' · ') : '';
   }
   var d3 = document.getElementById('d3-count'), s3 = document.getElementById('d3-sum');
@@ -16451,7 +16455,7 @@ function syncDrawerBadges(){
     }
     var ow = document.getElementById('ow-on');
     if(ow && ow.checked){ n3 += 1; parts3.push('só peças que tenho'); }
-    d3.textContent = n3 ? '(' + n3 + ')' : '';
+    d3.textContent = '(' + n3 + ')';
     if(s3) s3.textContent = parts3.length ? parts3.join(' · ') : '';
   }
 }
@@ -24806,6 +24810,7 @@ function buildMhoExportPayload(){
         "Peças equivalentes PT-BR/EN trazem aliasOf; namePt/nameEn só com nome publicado no mesmo grau — sem fonte ou grau diferente, o outro idioma é null.",
         "v5.76: afinidade serializada com 2 casas em matchup/optimals/optimalRealistic (recalculada da build com roundMetric(aff, 2) — o precomputado guardava 1 casa e perdia a fração da arma: arkaya Deviljho apex 12,2 → 12,15 com arma 3,15; frontier já preservava 2 casas). condition.heavySkillsPresent propaga inactive: true das skills que attribution.skills marca inactive (gatilho de arma/modo desligado no contexto — ex.: Defesa Ofensiva em haze|geral|comfort e madelyn|radiant|comfort, armas Duplas-lâminas/Arco), com o gatekeeper conferindo a coerência. Nenhum dano, build ou preset mudou; Oráculo não re-rodado (ajuste de serialização). Biblioteca de Escolhas UX aplicada na organização da tela (hierarquia, 1 ação primária, número com contexto, fonte mínima de rótulo) sem tocar em números. Premissa da ordem Reforço de Vida vs Surto Lv3 mantida — checagem em jogo, não correção.",
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
+        "v5.78: correção dos 3 defeitos da conferência ao vivo da v5.77 — badges das 3 gavetas sempre visíveis com a contagem (0 quando vazia); status do Solver e linha de alvo com o secundário escuro legível no pergaminho nos dois temas; título da gaveta em uma linha e resumo da gaveta 1 encurtado (★3 Raio). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "Auditoria #12 (v5.75): modelo de EHP refeito — Reforço de Vida soma +10/+20/+30 de Vida máxima antes do corte percentual do Surto, o +50 de defesa da Desesperança protege só o trecho da barra até 61 de Vida e Bênção entra pelo valor esperado da redução (Lv1 3,75%, Lv2 7,5%, Lv3 12,5%, Lv4 15%, Lv5 24%; meta.solverConfig.ehpModel). Critério de comfort novo (meta.solverConfig.comfortCriterion, condition.comfortBasis): sem Desesperança e sem Surto; ou removeu a Desesperança do máximo ou caiu o nível de Surto vs máximo com EHP maior que o do máximo; ou EHP pelo menos 5% maior que o do máximo (máximo com Desesperança ou Surto) — os quatro casos \"+2 de defesa\" da v5.74 (haze|geral, luxheart|radiant, fated|geral, fated|radiant) perderam o status e trocaram de build. Comfort mudou em 7/32 (fated geral/radiante, haze geral, raya geral/radiante, ryunosuke radiante, luxheart radiante; vias: 30 remoção/queda, 1 sem Desesperança/Surto, 1 EHP +5%); noHeavy não trocou de build em nenhum dos 32, só o EHP recalculado; nenhum dano máximo mudou e o teto de perda de 3% passou a cobrir 23/32 (antes 26/32). maxEhp conferido: é o EHP genuíno do glass cannon (Surto Lv3 corta a Vida para 40–44), agora com Reforço de Vida somado (keres|geral 448 → 493, luka|geral 446 → 464, midori|radiant 449 → 494). skills[] do matchup ordenadas por nível desc, nome asc; auditExport ganhou FRONTIER_COMFORT_CRITERION e MATCHUP_SKILLS_ORDER; types.ts sincronizado (acumuloRule, canonicalPool, comfortCriterion, ehpModel, comfortBasis; buddy órfão removido). Oráculo re-rodado de uma vez (teórico 32/32, realista 32/32, fronteira 64/64, matchup 32/32, 0 divergências) com os quatro carimbos alinhados.",
         "Motor do auditor portado (v5.74): buildCanonicalPool/getCanonicalBuildKey (pool canônico de 273 peças e identidade física da fronteira), canonicalizeSlotOrder/roundMetric (pieceIds na ordem de slots, sem ruído de ponto flutuante), resolveBestMatchupConfig/buildSharedS1WeaponIndex (Predestinado testa todas as fraquezas, visagem do elemento ativo, arma S1 compartilhada por tipo/elemento fora do pre-s1), reoptimizeSquadMainExact/pruneSlotPareto (fallback exato do Main no squadCross, sem busca local de 1 peça) e auditExport como segunda camada do validateMhoExport (erro barra o download com ruleId/path/fixHint). Constantes reconciliadas contra o catálogo: visagens por elemento conferidas, sinônimos EN→PT conferidos, Acúmulo calibrado nos 16 caçadores. As 14 entradas do Predestinado em arma S0 fora do pre-s1 (Raio 4, Dragão 8, Gelo 2) não têm Fuzilarco Pesado S1 R15 publicado para o par — S0 marcada e justificada. Nenhum dano, build ou preset mudou em relação à v5.73; Oráculo re-rodado sobre o pool canônico (teórico 32/32, realista 32/32, 0 divergências) e auditExport no export completo com 0 erros.",
         "Auditorias #10/#11 (v5.73): pool de busca canônico de 273 peças (294 equipáveis de 296 do catálogo; 21 clones S1 com habilidades idênticas à base R14 fora da busca, 6 aliases de habilidades vazias mantidos como peças distintas sem herdar stats — coverage.canonicalPoolPieces); comfort da fronteira sem Desesperança/Surto ou com EHP maior que o do máximo (condition.surtoLevel/ehp, maxEhp por entrada), distinção física por canonicalId e noHeavy referenciando o comfort quando ele já é livre de condicionais pesados; Predestinado no matchup com visagem do elemento ativo, arma S1 compartilhada por (tipo, elemento) fora do pre-s1 onde há stats publicados (Água: Radiant Dual Threat R15) e todas as fraquezas publicadas testadas; pieceIds na ordem canônica de slots; squadCross com busca exata pré-calculada do Main sob os buffs do esquadrão (mainReoptimized só quando o candidato exato muda a build — 31/32 já eram ótimos sob os buffs); attribution.skills com inactive/inactiveNote no contexto; affinity/passiveMult arredondados; piecesBySlot em squadCross.members[]; s1WeaponSource com ataque/elemento/afinidade reais conferidos em 29/12/2026 (nomes VI+R15 como publicados); matchup.weaponNote referenciando weapons.s1WeaponHunters (15 caçadores); Carve Master normalizada para Mestre da Extração; Acúmulo de Energização calibrado para luka/stylia/madelyn/rhodes; campo órfão luka.geral.buddy removido; Oráculo re-rodado sobre o pool canônico: teórico 32/32 e realista 32/32 (1.056.941.279 combinações cada), fronteira 64/64 e matchup 32/32 nos subconjuntos — 0 divergências. A validação pré-export cobre cada regra nova.",
