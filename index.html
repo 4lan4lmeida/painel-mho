@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.84)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.85)</title>
     <script>
       (function(){
         try{
@@ -7036,6 +7036,7 @@ section > .sub { opacity: 1; }
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.85 — Solo ao vivo corrigido (29/12/2026):</b> a busca ao vivo do Solo passa a usar as calibrações de uptime por caçador (svSolverOpts passa o hunter id a svUptimeU), as mesmas do Oráculo e do kit B&B — antes valia só o bySkill global. O realista muda em 4/32: Luka geral 5.634 → 6.021 e Madelyn geral 4.041 → 4.249 (mesmas peças, Golpe Perfurante 0,95 e Disparo Potente Energizado 0,9 em vez de 0,7); Midori geral 4.920 → 4.905 e Ryunosuke geral 3.705 → 3.693 (a ótima troca de peças — o Acúmulo 0,5 global superestimava a build anterior). O teto teórico não muda. O envelope do B&B estende ao Solo (paridade 32/32 livre + travado vs o Solo corrigido); matchup e fronteira seguem no motor atual, e o Coop 4p fica fora do B&B — no motor atual ele ganha a mesma calibração por caçador no mesmo caminho. Oráculo não re-rodado.</li>
           <li><b>Painel v5.84 — Solver B&B dentro do painel (29/12/2026):</b> o kit portado (branch-and-bound exato) vira o caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa — paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, número por número vs o Oráculo; B&B == força bruta no subconjunto). A busca roda num module worker com indicador de progresso e cancelamento; o resultado volta avaliado pelo motor do painel e qualquer divergência cai de volta para o motor atual, sem erro visível. Matchup (monstro/janela/travas), variante do Predestinado, regras, marmita > 0, o perfil Solo e a fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.83 — Solver inteligente (29/12/2026):</b> detector de overcap/desperdício na ficha (afinidade acima de 100% e skills que não pagam dano no cenário, medidas por ablação com o motor, com a peça a trocar); Diff automático no comparativo (o que cada fonte ganha/perde contra o Painel — dano, afinidade, EHP e níveis de skill, ganho em verde e perda em vermelho); ranking de próximos upgrades na aba Próxima melhoria (testa trocar 1 peça por vez pelo pool canônico em lotes, sem travar a tela, e mostra as 3 melhores). "Amigo" residual unificado para "Parceiro" na Build e em Presets. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.82 — Aba Time no padrão do Solver (29/12/2026):</b> cabeçalho fixo com Principal (busca com /), Alvo (Normal/Radiante) e Critério (Harmonia/Ótimas individuais) + Restaurar melhor time e Copiar resumo; "Usar caçador da Build" quando o Principal diverge da Build e badge "Composição personalizada" quando há troca manual; faixa read-only "Calculando com ajustes do Solver:" só com os parâmetros que de fato recalculam o time (Fã de Marmita, skills excluídas, exigências, defesa mínima e só peças que tenho); placar com delta contra o outro critério e resumo de 1 linha das sinergias; grade de 4 cards compactos com Trocar inline nos slots 2–4, "Ver build" expansível e "Abrir na Build"; "Sinergias ativas" e "Alternativa equilibrada" (recolhida por padrão) com popovers ?; estado vazio com atalhos S1 (Yumia, Keres, Freya, Stylia); selos "Fora do cálculo numérico" (Yumia) e "Bônus não publicado" (Thornwind); "Amigo" unificado para "Parceiro" e "Companheiros" para "Integrantes" na aba. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
@@ -8138,8 +8139,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.84",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.84)",
+  version: "v5.85",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.85)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -19545,14 +19546,18 @@ function svCurrentMatchup(){
   if(!h) return null;
   return svMatchupFor(svState.monster, svWeaponFor(h, svState.mode).el);
 }
-function svSolverOpts(){
+/* hid (opcional): com ele, o U do uptime carrega a calibração por caçador
+   (bySkillByHunter) — o mesmo U que o Oráculo e o kit B&B usam. Sem ele,
+   vale só o bySkill global (comportamento anterior, mantido para os
+   caminhos sem caçador). v5.85: o Solo ao vivo passa o hunter id. */
+function svSolverOpts(hid){
   var o = {};
   if(svState.extAff) o.extraAff = svState.extAff;
   if(svState.keepsake === 50) o.keepsake = 50;
   if(svState.peProfile && svState.peProfile !== '1:1') o.peProfile = svState.peProfile;
   var matchup = svCurrentMatchup();
   if(matchup) o.peProfile = matchup.peProfile;
-  if(svState.uptimeMode && svState.uptimeMode !== 'pico') o.U = svUptimeU(svState.uptimeMode);
+  if(svState.uptimeMode && svState.uptimeMode !== 'pico') o.U = svUptimeU(svState.uptimeMode, hid);
   if(svState.goldenFood) o.goldenFood = true;
   var b = svSolverBeadLv();
   if(b) o.beadLv = b;
@@ -20018,7 +20023,7 @@ function svScrollResult(){
     window.scrollTo({ top: Math.max(0, top + window.scrollY - 12),
       behavior: REDUCED.matches ? "auto" : "smooth" });
 }
-/* ===== Solver B&B (v5.84) =====
+/* ===== Solver B&B (v5.84; envelope estendido ao Solo na v5.85) =====
    O Solver B&B (kit portado, paridade 32/32 provada) substitui o caminho de
    busca do Solver quando o estado está dentro do envelope provado; fora
    dele — matchup (monstro/janela/travas), variante do Predestinado, regras
@@ -20027,11 +20032,10 @@ function svScrollResult(){
    Skill Beads, Coop) — o motor atual (SearchRunner) continua sendo o
    caminho, intacto. A fronteira (Conforto/Sem condicionais) também fica no
    motor atual: os perfis comfort/noHeavy do kit ainda não têm paridade
-   provada contra o painel. O perfil Solo também fica no motor atual: o
-   U da busca ao vivo (svSolverOpts) não carrega a calibração por caçador
-   (svUptimeU sem hid) — o solo do kit confere com o Oráculo realista,
-   não com a busca ao vivo (Luka geral: 6021 com hid vs 5634 sem hid).
-   Qualquer falha do worker ou divergência entre
+   provada contra o painel. O perfil Solo entrou no envelope na v5.85:
+   o U da busca ao vivo (svSolverOpts) passou a carregar a calibração por
+   caçador (svUptimeU com hid) — o solo do kit confere com o Oráculo
+   realista e com a busca ao vivo. Qualquer falha do worker ou divergência entre
    o dano do kit e o do painel cai de volta para o motor atual, sem erro
    visível. Flag interna (const) — sem interruptor na tela nesta versão. */
 function svBbEligible(){
@@ -20043,7 +20047,7 @@ function svBbEligible(){
   if(svState.extAff || svState.keepsake === 50 ||
      (svState.peProfile && svState.peProfile !== '1:1') ||
      svState.goldenFood || svSolverBeadLv()) return false;
-  if(svState.uptimeMode && svState.uptimeMode !== 'pico') return false;
+  if(svState.uptimeMode && svState.uptimeMode !== 'pico' && svState.uptimeMode !== 'solo') return false;
   return !!svBbFamilyProbes();
 }
 function svBbFamilyProbes(){
@@ -20260,7 +20264,7 @@ function svRun(fromUser){
     matchup: svCurrentMatchup(),
     trapCost: null
   } : null;
-  var solverOpts = svSolverOpts();
+  var solverOpts = svSolverOpts(h.id);
   solverOpts.window = svState.window || 'completo';
   var searchSpec = { hid: h.id, mode: mode, lockedBySlot: svState.locks, excludedMonsters: svState.excludedMonsters, constraints: trapConstraints, window: svState.window, variant: variant, opts: solverOpts, priority: 'user' };
   var onSearchProgress = function(pr){
@@ -20323,7 +20327,7 @@ function svRun(fromUser){
         var trapRunKey = svState.lastRunKey;
         SearchRunner.run({ hid: h.id, mode: mode, lockedBySlot: svState.locks,
           excludedMonsters: svState.excludedMonsters, constraints: null,
-          window: svState.window, variant: variant, opts: svSolverOpts(),
+          window: svState.window, variant: variant, opts: svSolverOpts(h.id),
           priority: 'user', maxMs: 180000 }, null, function(baseOut){
           if(svState.lastRunKey !== trapRunKey || !svState.result ||
              svState.result.meta.matchup !== matchupCtx) return;
@@ -20351,7 +20355,7 @@ function svRun(fromUser){
   };
   var bbHandle = null;
   if(svBbEligible()){
-    bbHandle = BbRunner.run({ hid: h.id, mode: mode, scenario: 'theoretical',
+    bbHandle = BbRunner.run({ hid: h.id, mode: mode, scenario: (svState.uptimeMode === 'solo' ? 'solo' : 'theoretical'),
       lockedBySlot: svState.locks, familyProbes: svBbFamilyProbes(), opts: solverOpts },
       onSearchProgress, onSearchDone, function(){
         svState.activeSearch = SearchRunner.run(searchSpec, onSearchProgress, onSearchDone);
@@ -20489,7 +20493,7 @@ function svEnsureFrontier(r, meta){
       return svFrontierHtml(state);
     }
   }
-  var opts = svSolverOpts();
+  var opts = svSolverOpts(h.id);
   var variant = svActiveVariant(mode);
   var maxProfile = svFrontierProfileFromPieces(h, mode, 'max', r.pieces, opts, {
     damage: r.dmg, buddyName: r.buddyName, skills: r.skills,
@@ -20612,7 +20616,7 @@ function svMarginalHtml(r, meta){
   var head = '<div class="panel sv-marginal" style="margin-top:14px;"><h3>Caminho de upgrade — ganho marginal por peça</h3>';
   if(r.infeasible || !r.pieces || r.pieces.length !== 5)
     return head + '<p class="empty" style="margin:0;">Sem build viável neste contexto.</p></div>';
-  var opts = svSolverOpts();
+  var opts = svSolverOpts(h.id);
   if(svFrontierIsDefaultContext(meta)){
     var real = BEST_REALISTIC[h.id + '|' + mode], best = BEST[h.id + '|' + mode];
     if(real && best){
@@ -20682,7 +20686,7 @@ function svMarginalHtml(r, meta){
 function svAttributionHtml(r){
   var h = r.hunter, mode = r.mode;
   if(r.infeasible || !r.pieces || r.pieces.length !== 5) return '';
-  var attrOpts = svSolverOpts();
+  var attrOpts = svSolverOpts(h.id);
   attrOpts.scenario = svState.uptimeMode === 'coop' ? 'coop'
     : (svState.uptimeMode === 'solo' ? 'solo' : 'theoretical');
   var attr = svAttribution(h, mode, r.pieces, r.buddyName, attrOpts);
@@ -20717,7 +20721,7 @@ function svOrder52ResultHtml(r, meta){
   var h = r.hunter, mode = r.mode;
   var lv = {};
   (r.skills || []).forEach(function(s){ lv[s[0]] = s[1]; });
-  var oFull = svSolverOpts();
+  var oFull = svSolverOpts(h.id);
   var o52 = {};
   for(var k in oFull) if(k !== 'beadLv') o52[k] = oFull[k];
   var ehp = svEHP(lv, r.def, { goldenFood: svState.goldenFood });
@@ -20807,7 +20811,7 @@ function svS1ProofHtml(r){
   var key = h.id + '|' + mode + '|' + r.dmg + '|' + svSolverSig() + '|' +
     r.pieces.map(function(p){ return p.name; }).join(',');
   if(svS1ProofCache[key]) return svS1ProofCache[key];
-  var opts = svSolverOpts();
+  var opts = svSolverOpts(h.id);
   var visage = svVisageFor(h, mode);
   var el = svWeaponFor(h, mode).el;
   var coreTxt = visage.coreName
@@ -25923,6 +25927,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.85: Solo ao vivo corrigido — svSolverOpts passa o hunter id a svUptimeU, e a busca ao vivo do Solo usa as calibrações bySkill por caçador (as mesmas do Oráculo e do kit B&B); antes valia só o bySkill global. Realista muda em 4/32: Luka geral 5634 → 6021 e Madelyn geral 4041 → 4249 (mesmas peças); Midori geral 4920 → 4905 e Ryunosuke geral 3705 → 3693 (ótima troca de peças). Teto teórico intacto. Envelope do B&B estende ao Solo (paridade 32/32 livre + travado); matchup e fronteira seguem no motor atual; Coop 4p fora do B&B. Oráculo não re-rodado.",
     "v5.84: Solver B&B dentro do painel — kit portado (branch-and-bound exato) como caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa; paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, vs o Oráculo; B&B == força bruta no subconjunto); busca em module worker com progresso e cancelamento, resultado reavaliado pelo motor do painel com fallback silencioso em divergência; matchup, variante do Predestinado, regras, marmita > 0, perfil Solo e fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.83: Solver inteligente — detector de overcap/desperdício na ficha, Diff automático no comparativo e ranking de próximos upgrades (1 peça por vez, pool canônico, em lotes); Amigo → Parceiro na Build e em Presets. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.82: aba Time no padrão do Solver — cabeçalho com Principal/Alvo/Critério, faixa de ajustes herdados do Solver (só Fã de Marmita, skills excluídas, exigências, defesa mín. e só peças que tenho), 4 cards compactos com Trocar inline, popovers ?, estado vazio com atalhos S1, selos Yumia/Thornwind; Amigo → Parceiro e Companheiros → Integrantes na aba. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
