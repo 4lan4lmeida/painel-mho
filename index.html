@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.86)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.87)</title>
     <script>
       (function(){
         try{
@@ -5870,7 +5870,7 @@ select, .sel-search { font-size: 16px; }
       opacity .5s ease var(--fx-d, 0s),
       translate .5s var(--mho-spring-soft) var(--fx-d, 0s);
   }
-  .fx-blur.fx-pre { opacity: .3; filter: blur(7px); translate: 0 8px; }
+  .fx-blur.fx-pre { opacity: .9; filter: none; translate: 0 6px; }
 
   /* Nº 119 · Tilt in + Stacking — cards de caçador/time entram
      inclinados e em cascata (atraso --fx-d por posição no lote),
@@ -6057,10 +6057,145 @@ section > .sub { opacity: 1; }
 .upg-lock-btn:active { transform: translateY(1px); }
 .upg-lock-btn:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }
 @media (max-width: 720px) {
-  .season-head .seg { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .season-head .seg { width: 100%; flex-wrap: wrap; overflow-x: visible; }
+  .season-head .seg button { flex: 1 1 auto; padding: 9px 10px; font-size: .88rem; }
   .season-head .team-head-right { width: 100%; }
   .season-head .team-head-right .btn-soft { flex: 1 1 0; justify-content: center; }
   .upg-row-actions { width: 100%; justify-content: space-between; margin-top: 4px; }
+}
+
+/* ---- v5.87: Refinamentos de UI/UX (desktop + mobile) ---- */
+/* Mantém o "?" como círculo perfeito mesmo com min-height de botão no mobile */
+.help-btn {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 !important;
+  flex: 0 0 22px !important;
+  border-radius: 50% !important;
+  line-height: 1 !important;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  vertical-align: middle;
+}
+.team-label, .sv-presets-label { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Evita clipping de "Ótimas individuais" no pill do cabeçalho do Time */
+.team-head .seg {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  width: auto;
+  max-width: 100%;
+}
+.team-head .seg button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 10px 14px;
+}
+
+/* Contraste reforçado de textos secundários sobre o fundo marrom escuro */
+section > .sub,
+#tab-presets > .xsub,
+#tab-presets > p.xsub,
+#tab-season > details > summary {
+  color: #efe5cf !important;
+  opacity: 1 !important;
+}
+
+/* Botões disabled mais legíveis */
+.btn-primary:disabled,
+.btn-soft:disabled {
+  opacity: .68 !important;
+}
+
+/* Aviso da Temporada 1: botão "×" compacto e discreto */
+.s1-banner .s1-dismiss {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .14) !important;
+  border: 1px solid rgba(255, 255, 255, .25) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Affordance visual nos acordes clicáveis da Temporada */
+details.season-note > summary {
+  list-style: none;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: rgba(88, 66, 36, .08);
+  border: 1px solid rgba(88, 66, 36, .18);
+  transition: background .15s ease, border-color .15s ease;
+}
+details.season-note > summary::-webkit-details-marker { display: none; }
+details.season-note > summary::after {
+  content: "▸";
+  font-size: .95em;
+  opacity: .75;
+  transition: transform .16s ease;
+  flex: 0 0 auto;
+}
+details.season-note[open] > summary::after { transform: rotate(90deg); }
+details.season-note > summary:hover {
+  background: rgba(88, 66, 36, .14);
+  border-color: rgba(88, 66, 36, .3);
+}
+details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }
+
+/* Evita que chips ativos do Solver sobreponham o select de Janela no celular */
+@media (max-width: 720px) {
+  .sv-chips-bar {
+    position: relative;
+    z-index: 1;
+    margin: 8px 0 16px !important;
+    padding-bottom: 6px;
+  }
+  .team-head .seg { flex-wrap: wrap; width: 100%; }
+  .team-head .seg button { flex: 1 1 auto; }
+}
+
+/* Botão flutuante "Voltar ao topo" */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 180, 41, .55);
+  background: rgba(42, 31, 18, .92);
+  color: #f7eed6;
+  font-family: var(--font-body);
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity .18s ease, transform .18s ease, background .15s ease;
+}
+.back-to-top[hidden] { display: none; }
+.back-to-top:hover { background: rgba(62, 46, 26, .96); transform: translateY(-1px); }
+.back-to-top:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top, details.season-note > summary::after { transition: none !important; }
 }
 </style>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin />
@@ -6084,11 +6219,11 @@ section > .sub { opacity: 1; }
 
 
     <nav class="tabs" role="tablist" aria-label="Seções do painel">
-      <button type="button" class="tabbtn on" id="tabbtn-cacadores" data-tab="cacadores" role="tab" aria-selected="true" aria-controls="tab-cacadores" aria-label="Hunters" aria-keyshortcuts="1" tabindex="0"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.8 2.5 2.3 2.5 4.6"/></svg><span class="tab-full">Hunters</span><span class="tab-short" aria-hidden="true">Hunters</span></button>
+      <button type="button" class="tabbtn on" id="tabbtn-cacadores" data-tab="cacadores" role="tab" aria-selected="true" aria-controls="tab-cacadores" aria-label="Caçadores" aria-keyshortcuts="1" tabindex="0"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.8 2.5 2.3 2.5 4.6"/></svg><span class="tab-full">Caçadores</span><span class="tab-short" aria-hidden="true">Caç.</span></button>
       <button type="button" class="tabbtn" id="tabbtn-build" data-tab="build" role="tab" aria-selected="false" aria-controls="tab-build" aria-label="Melhor build + Solver" aria-keyshortcuts="2" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.6-3 7.7-7 9.4C8 18.7 5 15.6 5 11V5.6z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span class="tab-full">Build</span><span class="tab-short" aria-hidden="true">Build</span></button>
       <button type="button" class="tabbtn" id="tabbtn-presets" data-tab="presets" role="tab" aria-selected="false" aria-controls="tab-presets" aria-label="Presets" aria-keyshortcuts="3" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.5L6 21V4.5a1 1 0 0 1 1-1z"/></svg><span class="tab-full">Presets</span><span class="tab-short" aria-hidden="true">Presets</span></button>
-      <button type="button" class="tabbtn" id="tabbtn-time" data-tab="time" role="tab" aria-selected="false" aria-controls="tab-time" aria-label="Team" aria-keyshortcuts="4" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg><span class="tab-full">Team</span><span class="tab-short" aria-hidden="true">Team</span></button>
-      <button type="button" class="tabbtn" id="tabbtn-season" data-tab="season" role="tab" aria-selected="false" aria-controls="tab-season" aria-label="Season" aria-keyshortcuts="5" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="tab-full">Season</span><span class="tab-short" aria-hidden="true">Season</span></button>
+      <button type="button" class="tabbtn" id="tabbtn-time" data-tab="time" role="tab" aria-selected="false" aria-controls="tab-time" aria-label="Melhor time" aria-keyshortcuts="4" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg><span class="tab-full">Time</span><span class="tab-short" aria-hidden="true">Time</span></button>
+      <button type="button" class="tabbtn" id="tabbtn-season" data-tab="season" role="tab" aria-selected="false" aria-controls="tab-season" aria-label="Temporada" aria-keyshortcuts="5" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="tab-full">Temporada</span><span class="tab-short" aria-hidden="true">Temp.</span></button>
     </nav>
 
     <div class="top-tools">
@@ -7091,6 +7226,7 @@ section > .sub { opacity: 1; }
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.87 — Refinamentos de UI e UX (29/12/2026):</b> abas superiores em português (Caçadores, Build, Presets, Time, Temporada) com persistência via hash na URL; botão flutuante <b>↑ Topo</b> em páginas longas; correção do corte de <i>Ótimas individuais</i> (Time) e <i>Patch &amp; S0</i> (Temporada no celular); círculos perfeitos nos botões <code>?</code>; chips do Solver sem sobrepor <i>Janela</i> no celular; remoção do blur durante o scroll; botão discreto para fechar o aviso da Temporada 1; contraste reforçado no texto secundário sobre fundo escuro; chevron visual nos acordes <code>season-note</code>.</li>
           <li><b>Painel v5.86 — Aba Season, Solver e 44/44 verificações verdes (29/12/2026):</b> barra de controle <code>#season-head</code> na aba Temporada (filtros Tudo / Novidades / Catálogo / Patch &amp; S0, contador dinâmico e Abrir/Recolher notas); conclusão dos 12 renomes visíveis Amigo → Parceiro (Season, metodologia e fórmula); <code>svOvercapCheck</code> agora detecta nível de skill acima do teto útil; botão <b>Travar</b> em 1 clique nas trocas de 1 peça de Próximos upgrades; <code>decoding="async"</code> na imagem de close e comentário <code>assets/types.ts</code> ajustado. Verificação automática zerada (44 passaram / 0 falharam, Oráculo 2.705.927 combinações OK): comparação de afinidade arredondada a 1 casa em BEST/optimalRealistic, asserções de Keres/Luka (6241/7760/6803) e fronteira (23/32 e 0/32), 42 notas de presets em <code>SEEDS</code> sincronizadas com o motor, 4 registros obsoletos de convergência removidos e exceção da arma catalogada <code>Radiant Dual Threat R15</code> (Fuzilarco Pesado de Água).</li>
           <li><b>Painel v5.85 — Solo ao vivo corrigido (29/12/2026):</b> a busca ao vivo do Solo passa a usar as calibrações de uptime por caçador (svSolverOpts passa o hunter id a svUptimeU), as mesmas do Oráculo e do kit B&B — antes valia só o bySkill global. O realista muda em 4/32: Luka geral 5.634 → 6.021 e Madelyn geral 4.041 → 4.249 (mesmas peças, Golpe Perfurante 0,95 e Disparo Potente Energizado 0,9 em vez de 0,7); Midori geral 4.920 → 4.905 e Ryunosuke geral 3.705 → 3.693 (a ótima troca de peças — o Acúmulo 0,5 global superestimava a build anterior). O teto teórico não muda. O envelope do B&B estende ao Solo (paridade 32/32 livre + travado vs o Solo corrigido); matchup e fronteira seguem no motor atual, e o Coop 4p fica fora do B&B — no motor atual ele ganha a mesma calibração por caçador no mesmo caminho. Oráculo não re-rodado.</li>
           <li><b>Painel v5.84 — Solver B&B dentro do painel (29/12/2026):</b> o kit portado (branch-and-bound exato) vira o caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa — paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, número por número vs o Oráculo; B&B == força bruta no subconjunto). A busca roda num module worker com indicador de progresso e cancelamento; o resultado volta avaliado pelo motor do painel e qualquer divergência cai de volta para o motor atual, sem erro visível. Matchup (monstro/janela/travas), variante do Predestinado, regras, marmita > 0, o perfil Solo e a fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
@@ -8195,8 +8331,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.86",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.86)",
+  version: "v5.87",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.87)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -26007,6 +26143,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.87: Refinamentos de UI/UX — navegação superior em português (Caçadores/Build/Presets/Time/Temporada) com persistência na URL (#hash), botão flutuante Voltar ao topo, correção do corte em Ótimas individuais (Time) e Patch & S0 (Season mobile), círculos perfeitos nos botões ?, chips do Solver sem sobrepor Janela no celular, remoção do blur de scroll, contraste reforçado e chevron visual nos acordes season-note.",
     "v5.86: Aba Season no padrão do Solver/Team (#season-head com filtros Tudo/Novidades/Catálogo/Patch & S0 e Abrir/Recolher notas), 12 renomes visíveis Amigo→Parceiro, overcap de nível de skill em svOvercapCheck, botão Travar em 1 clique em Próximos upgrades, decoding=async e suíte de verificação zerada (44/44 verdes: arredondamento de afinidade, Keres/Luka, fronteira 23/32 e 0/32, 42 notas de presets SEEDS, 4 convergências obsoletas e Radiant Dual Threat R15).",
     "v5.85: Solo ao vivo corrigido — svSolverOpts passa o hunter id a svUptimeU, e a busca ao vivo do Solo usa as calibrações bySkill por caçador (as mesmas do Oráculo e do kit B&B); antes valia só o bySkill global. Realista muda em 4/32: Luka geral 5634 → 6021 e Madelyn geral 4041 → 4249 (mesmas peças); Midori geral 4920 → 4905 e Ryunosuke geral 3705 → 3693 (ótima troca de peças). Teto teórico intacto. Envelope do B&B estende ao Solo (paridade 32/32 livre + travado); matchup e fronteira seguem no motor atual; Coop 4p fora do B&B. Oráculo não re-rodado.",
     "v5.84: Solver B&B dentro do painel — kit portado (branch-and-bound exato) como caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa; paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, vs o Oráculo; B&B == força bruta no subconjunto); busca em module worker com progresso e cancelamento, resultado reavaliado pelo motor do painel com fallback silencioso em divergência; matchup, variante do Predestinado, regras, marmita > 0, perfil Solo e fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
@@ -29808,6 +29945,45 @@ mhoSafeInit(function(){
   if(expBtn) expBtn.addEventListener("click", function(){ setAllNotes(true); });
   if(colBtn) colBtn.addEventListener("click", function(){ setAllNotes(false); });
   applyFilter("all");
+})();
+</script>
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo da página" hidden>↑ Topo</button>
+<script>
+(function(){
+  /* Voltar ao topo (aparece só após rolar 520px) */
+  var topBtn = document.getElementById("back-to-top");
+  if(topBtn){
+    function syncTopBtn(){ topBtn.hidden = (window.scrollY || document.documentElement.scrollTop || 0) < 520; }
+    window.addEventListener("scroll", syncTopBtn, { passive: true });
+    topBtn.addEventListener("click", function(){
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    syncTopBtn();
+  }
+
+  /* Persistência da aba ativa via hash na URL (#cacadores, #build, #presets, #time, #season) */
+  var VALID = { cacadores: 1, build: 1, presets: 1, time: 1, season: 1 };
+  if(typeof switchTab === "function"){
+    var origSwitch = switchTab;
+    window.switchTab = function(name, skipScroll, deferRender){
+      origSwitch(name, skipScroll, deferRender);
+      if(VALID[name] && window.history && window.history.replaceState){
+        var targetHash = "#" + name;
+        if(window.location.hash !== targetHash){
+          try{ window.history.replaceState(null, "", targetHash); }catch(e){}
+        }
+      }
+    };
+    var initHash = (window.location.hash || "").replace(/^#/, "");
+    if(VALID[initHash] && initHash !== "cacadores"){
+      window.setTimeout(function(){ window.switchTab(initHash, true); }, 0);
+    }
+    window.addEventListener("hashchange", function(){
+      var h = (window.location.hash || "").replace(/^#/, "");
+      if(VALID[h] && document.body.dataset.tab !== h) window.switchTab(h, true);
+    });
+  }
 })();
 </script>
   </body>
