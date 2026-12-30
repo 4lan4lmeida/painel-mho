@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.90)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.91)</title>
     <script>
       (function(){
         try{
@@ -6333,6 +6333,204 @@ details.season-note[open] > summary {
 .cross-link-btn:hover { color: #fff4d2; }
 .cross-link-btn:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; border-radius: 3px; }
 .cross-link-btn[hidden] { display: none; }
+
+/* ---- v5.91: Mais intuitivo, menos caixas e menos texto ---- */
+:root {
+  --fs-sm: .8125rem;      /* 13px piso legível */
+  --fs-body: .9375rem;    /* 15px corpo e listas */
+  --fs-heading: 1.125rem; /* 18px títulos de seção */
+}
+
+/* 1. Barra de aviso S1 plana (sem caixa pesada acima da grade) */
+#s1-banner.panel {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(233, 194, 92, .22) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 2px 10px !important;
+  margin-bottom: 12px !important;
+}
+#s1-banner.panel::before, #s1-banner.panel::after { display: none !important; content: none !important; }
+#s1-banner p {
+  font-size: var(--fs-sm);
+  color: var(--surround-ink);
+}
+#s1-banner a {
+  color: var(--gold-1);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#s1-banner a:hover { color: #fff4d2; }
+#s1-banner .s1-dismiss {
+  color: var(--surround-ink);
+  border-color: rgba(233, 194, 92, .35);
+}
+
+/* 2. Sub-abas da Build sem caixa duplicada (mantendo pergaminho para contraste) e sem <h3> repetido */
+.bsub-panel {
+  background: var(--surface-card);
+  border: 1px solid rgba(88, 66, 36, .16);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.bsub-panel > .panel {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+}
+.bsub-panel > .panel::before, .bsub-panel > .panel::after { display: none !important; content: none !important; }
+.bsub-panel > .panel + .panel {
+  border-top: 1px solid rgba(88, 66, 36, .16) !important;
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+}
+#bsub-panel-skills > .panel > h3,
+#bsub-panel-improve > .panel > h3,
+#bsub-panel-gameplay > .panel > h3,
+#bsub-panel-presets > .panel > h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 3. Painéis internos mais calmos (menos bordas e sombras em camadas) */
+#tab-build .buildgrid .panel,
+#b-tech-fold .panel {
+  box-shadow: none !important;
+  border-color: rgba(88, 66, 36, .18) !important;
+}
+#tab-season .panel {
+  box-shadow: none !important;
+  border-color: rgba(88, 66, 36, .16) !important;
+}
+#drawer-restrictions .drawer-body,
+#drawer-numbers .drawer-body,
+#drawer-inventory .drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#drawer-restrictions .drawer-body > [style*="margin-top"],
+#drawer-numbers .drawer-body > [style*="margin-top"],
+#drawer-inventory .drawer-body > [style*="margin-top"] {
+  margin-top: 0 !important;
+}
+
+/* 4. Acordes sem borda tracejada */
+details.season-note[open] > summary {
+  border-bottom: 1px solid rgba(88, 66, 36, .14) !important;
+}
+
+/* 5. Dobras compactas S1 em Caçadores e Time */
+details.s1-home-fold,
+details.s1-team-fold {
+  margin-top: 16px;
+}
+details.s1-home-fold > summary,
+details.s1-team-fold > summary {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  padding: 10px 2px;
+  cursor: pointer;
+  transition: color .18s cubic-bezier(0.22, 1, 0.36, 1), background-color .18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+details.s1-home-fold > .evgrid,
+details.s1-team-fold > .evgrid {
+  margin-top: 12px;
+}
+
+/* 6. Status de card (.evstatus) como texto muted discreto, sem pílula decorativa */
+.evhead .evstatus {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-size: var(--fs-sm) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--text-secondary) !important;
+}
+.evhead .evstatus::before {
+  content: "· ";
+}
+.evhead .evstatus.archived {
+  color: var(--text-secondary) !important;
+  opacity: .85;
+}
+
+/* 7. Sentence-case em micro-labels de UI (evitar ALL CAPS gritando) */
+.el,
+.el-pill,
+.bh-facts dt,
+.wl-label,
+.piecerow .sl,
+.vbblock .vl,
+.team-field > label,
+.team-label,
+.tmember label,
+.sv-lockrow > label,
+.sv-presets-label,
+.sv-field > label,
+.gsearch-group,
+.bsum-sec > h3,
+.s1cat-row p span,
+.cmp-slot {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* 8. Escala tipográfica mais consistente (corpo 15px, meta 13px, títulos 18px) */
+.hgrid-caption,
+.xsub,
+.field-help,
+#sv-inv-badge {
+  font-size: var(--fs-sm) !important;
+  line-height: 1.45;
+}
+.noteslist,
+.noteslist li {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.evhead h3,
+#sv-essential > h3,
+#team-score-panel > h3,
+#tab-build .buildgrid .panel > h3 {
+  font-size: var(--fs-heading);
+}
+#sv-inv-badge {
+  display: block;
+  margin-top: 6px;
+}
+
+/* 9. Metadados em linha nos cards de presets S1 (sem excesso de badges) */
+.s1-pr-item .pr-head {
+  gap: 6px 10px;
+}
+.s1-pr-item .pr-submeta {
+  font-size: var(--fs-sm);
+  opacity: .8;
+}
+
+/* 10. Higiene de movimento */
+@media (prefers-reduced-motion: reduce) {
+  details.s1-home-fold > summary,
+  details.s1-team-fold > summary {
+    transition: none !important;
+  }
+}
 </style>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-700-800.woff2" crossorigin />
@@ -6350,13 +6548,13 @@ details.season-note[open] > summary {
   <body data-tab="cacadores">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <main id="conteudo" tabindex="-1">
-    <h1 class="sr-only">Builds — MHO</h1>
+    <h1 class="sr-only">Builds do MHO</h1>
 
 
 
     <nav class="tabs" role="tablist" aria-label="Seções do painel">
       <button type="button" class="tabbtn on" id="tabbtn-cacadores" data-tab="cacadores" role="tab" aria-selected="true" aria-controls="tab-cacadores" aria-label="Caçadores" aria-keyshortcuts="1" tabindex="0"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.8 2.5 2.3 2.5 4.6"/></svg><span class="tab-full">Caçadores</span><span class="tab-short" aria-hidden="true">Caç.</span></button>
-      <button type="button" class="tabbtn" id="tabbtn-build" data-tab="build" role="tab" aria-selected="false" aria-controls="tab-build" aria-label="Melhor build + Solver" aria-keyshortcuts="2" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.6-3 7.7-7 9.4C8 18.7 5 15.6 5 11V5.6z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span class="tab-full">Build</span><span class="tab-short" aria-hidden="true">Build</span></button>
+      <button type="button" class="tabbtn" id="tabbtn-build" data-tab="build" role="tab" aria-selected="false" aria-controls="tab-build" aria-label="Build e Solver" aria-keyshortcuts="2" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.6-3 7.7-7 9.4C8 18.7 5 15.6 5 11V5.6z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span class="tab-full">Build</span><span class="tab-short" aria-hidden="true">Build</span></button>
       <button type="button" class="tabbtn" id="tabbtn-presets" data-tab="presets" role="tab" aria-selected="false" aria-controls="tab-presets" aria-label="Presets" aria-keyshortcuts="3" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.5L6 21V4.5a1 1 0 0 1 1-1z"/></svg><span class="tab-full">Presets</span><span class="tab-short" aria-hidden="true">Presets</span></button>
       <button type="button" class="tabbtn" id="tabbtn-time" data-tab="time" role="tab" aria-selected="false" aria-controls="tab-time" aria-label="Melhor time" aria-keyshortcuts="4" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg><span class="tab-full">Time</span><span class="tab-short" aria-hidden="true">Time</span></button>
       <button type="button" class="tabbtn" id="tabbtn-season" data-tab="season" role="tab" aria-selected="false" aria-controls="tab-season" aria-label="Temporada" aria-keyshortcuts="5" tabindex="-1"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="tab-full">Temporada</span><span class="tab-short" aria-hidden="true">Temp.</span></button>
@@ -6368,7 +6566,7 @@ details.season-note[open] > summary {
       <div class="gsearch-box">
         <button type="button" class="gsearch-lupa" id="g-lupa" aria-label="Buscar" aria-expanded="false" aria-controls="g-search"><svg class="gsearch-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
         <input type="search" id="g-search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-          placeholder="ex.: Luka, arco, Fogo ou Game8"
+          placeholder="Buscar caçador, arma ou elemento"
           role="combobox" aria-expanded="false" aria-controls="g-results" aria-autocomplete="list" />
         <button type="button" class="gsearch-clear" id="g-clear" aria-label="Limpar busca" hidden>×</button>
         <kbd class="gsearch-kbd" aria-hidden="true">/</kbd>
@@ -6412,13 +6610,12 @@ details.season-note[open] > summary {
     <!-- TELA 1: CAÇADORES -->
     <section id="tab-cacadores" role="tabpanel" aria-labelledby="tabbtn-cacadores">
       <div class="panel s1-banner s1-slim" id="s1-banner">
-        <p>Temporada 1 ativa: regras S0 expiradas e Yumia adicionada. <a href="#" data-s1-go="season">Ver S1</a></p>
+        <p>Temporada 1 ativa: Yumia chegou e regras S0 encerraram. <a href="#" data-s1-go="season">Ver novidades</a></p>
         <button type="button" class="btn-soft s1-dismiss" id="s1-banner-dismiss" aria-label="Dispensar aviso da Temporada 1">×</button>
       </div>
-      </div>
-      <p class="hgrid-caption">Número do card: <b>dano esperado por golpe</b> da melhor build — monstro normal / Radiante.</p>
+      <p class="hgrid-caption">Dano por golpe: normal / Radiante.</p>
       <div class="hgrid" id="hgrid"><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div><div class="skel-card" aria-hidden="true"><div class="skel skel-img"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div></div>
-      <p class="empty" id="hgrid-empty" hidden>Nenhum caçador encontrado com esse filtro. <button type="button" class="btn-soft" id="h-clear">Limpar filtro</button></p>
+      <p class="empty" id="hgrid-empty" hidden>Nenhum caçador neste filtro. <button type="button" class="btn-soft" id="h-clear">Limpar filtro</button></p>
       <div id="s1-home"></div>
     </section>
 
@@ -6444,13 +6641,13 @@ details.season-note[open] > summary {
           <div class="sb-row">
             <select id="pf-select" aria-label="Perfil de filtro"></select>
             <button type="button" class="btn-soft" id="pf-apply">Aplicar perfil</button>
-            <button type="button" class="btn-soft" id="pf-save">Salvar regras atuais…</button>
+            <button type="button" class="btn-soft" id="pf-save">Salvar perfil</button>
             <button type="button" class="btn-soft" id="pf-del">Excluir perfil</button>
           </div>
           <div class="sb-row" id="pf-name-row" hidden>
             <div class="field"><label class="field-label" for="pf-name">Nome do perfil</label>
             <input type="text" id="pf-name" autocomplete="off" enterkeyhint="done" maxlength="40" placeholder="ex.: Sem Fã de Marmita" aria-describedby="pf-name-help" />
-            <p class="field-help" id="pf-name-help">Guarda as habilidades excluídas, as exigências e o objetivo atuais.</p></div>
+            <p class="field-help" id="pf-name-help">Salva seus filtros e objetivo atuais.</p></div>
             <button type="button" class="btn-soft" id="pf-ok">Salvar</button>
           </div>
         </div>
@@ -6467,12 +6664,12 @@ details.season-note[open] > summary {
       <div class="empty-state" id="build-empty" hidden>
         <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.8 2.5 2.3 2.5 4.6"/></svg></div>
         <h3>Nenhum caçador selecionado</h3>
-        <p>Escolha um caçador para montar a build</p>
+        <p>Selecione um caçador.</p>
         <button type="button" class="btn-primary" id="build-empty-go">Escolher caçador</button>
       </div>
       <div id="build-more">
       <div id="b-weapon"></div>
-      <button type="button" class="dirty-strip" id="build-dirty" hidden>Parâmetros alterados · Recalcular build</button>
+      <button type="button" class="dirty-strip" id="build-dirty" hidden>Ajustes mudaram · Recalcular</button>
       <div class="optstatus empty" id="build-status" role="status" aria-live="polite"></div>
       <div id="build-content" hidden>
         <div class="buildgrid ord-grid" id="build-body">
@@ -6498,10 +6695,10 @@ details.season-note[open] > summary {
         <div class="bsub-tabs" id="bsub-tabs">
           <div class="bsub-tablist" role="tablist" aria-label="Seções da ficha">
             <button type="button" role="tab" id="bsub-tab-skills" aria-controls="bsub-panel-skills" aria-selected="true">Habilidades</button>
-            <button type="button" role="tab" id="bsub-tab-improve" aria-controls="bsub-panel-improve" aria-selected="false" tabindex="-1">Próxima melhoria</button>
+            <button type="button" role="tab" id="bsub-tab-improve" aria-controls="bsub-panel-improve" aria-selected="false" tabindex="-1">Melhorias</button>
             <button type="button" role="tab" id="bsub-tab-interval" aria-controls="bsub-panel-interval" aria-selected="false" tabindex="-1">Intervalo</button>
             <button type="button" role="tab" id="bsub-tab-gameplay" aria-controls="bsub-panel-gameplay" aria-selected="false" tabindex="-1">Jogabilidade</button>
-            <button type="button" role="tab" id="bsub-tab-presets" aria-controls="bsub-panel-presets" aria-selected="false" tabindex="-1">Presets do caçador <span class="sum-count" id="b-presets-count"></span></button>
+            <button type="button" role="tab" id="bsub-tab-presets" aria-controls="bsub-panel-presets" aria-selected="false" tabindex="-1">Presets <span class="sum-count" id="b-presets-count"></span></button>
           </div>
           <div class="bsub-panel" role="tabpanel" id="bsub-panel-skills" aria-labelledby="bsub-tab-skills" tabindex="0">
             <div class="panel">
@@ -6513,7 +6710,7 @@ details.season-note[open] > summary {
           </div>
           <div class="bsub-panel" role="tabpanel" id="bsub-panel-improve" aria-labelledby="bsub-tab-improve" tabindex="0" hidden>
             <div class="panel">
-              <h3>Próxima melhoria</h3>
+              <h3>Melhorias</h3>
               <div id="b-improve"></div>
             </div>
           </div>
@@ -6523,7 +6720,7 @@ details.season-note[open] > summary {
               <div id="b-damage"></div>
             </div>
             <div class="panel" style="margin-top:12px;">
-              <h3>Intervalo e robustez</h3>
+              <h3>Variação de dano</h3>
               <div id="b-interval"></div>
             </div>
           </div>
@@ -6539,7 +6736,7 @@ details.season-note[open] > summary {
           </div>
           <div class="bsub-panel" role="tabpanel" id="bsub-panel-presets" aria-labelledby="bsub-tab-presets" tabindex="0" hidden>
             <div class="panel">
-              <h3>Presets do caçador</h3>
+              <h3>Presets</h3>
               <div id="b-presets-body"></div>
             </div>
           </div>
@@ -6574,8 +6771,8 @@ details.season-note[open] > summary {
               <option value="r16">R16</option>
               <option value="r17">R17 (final)</option>
             </select>
-            <p class="xsub" id="sv-window-note" style="margin:6px 0 0;">A janela restringe o pool às peças que existem nela, pelas ondas do catálogo.</p>
-            <p class="xsub" id="sv-window-warn" style="margin:6px 0 0;" hidden>Datas de R16/R17 divergem entre fontes. <a href="#" data-s1-go="season">Ver cronograma</a></p>
+            <p class="xsub" id="sv-window-note" style="margin:6px 0 0;">Mostra só peças disponíveis nessa etapa.</p>
+            <p class="xsub" id="sv-window-warn" style="margin:6px 0 0;" hidden>Datas de R16 e R17 variam por fonte. <a href="#" data-s1-go="season">Ver cronograma</a></p>
           </div>
           </div>
           <div class="sv-chips-bar" id="sv-chips" aria-live="polite"></div>
@@ -6584,7 +6781,7 @@ details.season-note[open] > summary {
             <button class="btn-soft" id="sv-cancel" type="button" hidden>Cancelar</button>
           </div>
           <div class="sv-prog" id="sv-prog" hidden><i id="sv-prog-bar"></i></div>
-          <p class="empty" id="sv-status" style="margin:12px 0 0;" role="status" aria-live="polite">Escolha um caçador para montar a build</p>
+          <p class="empty" id="sv-status" style="margin:12px 0 0;" role="status" aria-live="polite">Selecione um caçador.</p>
         </div>
 
         <details class="fold" id="drawer-restrictions">
@@ -6596,11 +6793,11 @@ details.season-note[open] > summary {
           <div class="sv-weapon-row" style="margin-top:12px;">
             <div class="sv-field">
               <label for="sv-weapon">Arma</label>
-              <select id="sv-weapon" disabled><option value="" selected>— escolha um caçador —</option></select>
+              <select id="sv-weapon" disabled><option value="" selected>Escolha um caçador</option></select>
             </div>
             <div class="sv-field">
               <label for="sv-element">Elemento</label>
-              <select id="sv-element" disabled><option value="" selected>— escolha um caçador —</option></select>
+              <select id="sv-element" disabled><option value="" selected>Escolha um caçador</option></select>
             </div>
           </div>
           <p class="xsub" id="sv-weapon-note" style="margin:6px 0 0;"></p>
@@ -6613,17 +6810,17 @@ details.season-note[open] > summary {
               <option value="Gelo">Gelo</option>
               <option value="Dragão">Dragão</option>
             </select>
-            <p class="xsub" id="sv-weak-note" style="margin:6px 0 0;">Escolha manual se o monstro não tem fraqueza ★3.</p>
+            <p class="xsub" id="sv-weak-note" style="margin:6px 0 0;">Defina manualmente se não houver fraqueza ★3.</p>
           </div>
           <div class="sv-field" style="margin-top:12px;">
             <label for="sv-monster">Monstro-alvo <button type="button" class="help-btn" data-pop="monster" aria-label="Como funciona Monstro-alvo">?</button></label>
-            <select id="sv-monster"><option value="" selected>Sem monstro — geral/Radiante</option></select>
-            <p class="xsub" id="sv-monster-note" style="margin:6px 0 0;">Preenche fraqueza ★3, modo e razão físico/elemental.</p>
+            <select id="sv-monster"><option value="" selected>Qualquer monstro</option></select>
+            <p class="xsub" id="sv-monster-note" style="margin:6px 0 0;">Ajusta fraqueza e perfil de dano.</p>
           </div>
             </div>
           <div style="margin-top:12px;">
             <label style="font-weight:700;">Travas mínimas do matchup</label>
-            <p class="xsub" style="margin:4px 0 0;">Exigir nível mínimo na build — o Solver só retorna builds com a trava e mostra o custo em dano.</p>
+            <p class="xsub" style="margin:4px 0 0;">Exige o nível mínimo e mostra o custo em dano.</p>
             <div class="sv-trap-grid">
               <div class="sv-field"><label for="sv-trap-stun">Resistência a Atordoamento</label>
                 <select id="sv-trap-stun"><option value="0" selected>Sem trava</option><option value="1">Lv1+</option><option value="2">Lv2+</option><option value="3">Lv3+</option></select></div>
@@ -6636,7 +6833,7 @@ details.season-note[open] > summary {
         <details class="sb-fold">
           <summary>Exigências</summary>
         <div class="sb-block">
-          <h4>Exigir habilidade <small>(a build precisa ter pelo menos este nível)</small></h4>
+          <h4>Exigir habilidade</h4>
           <div class="sb-row">
             <select id="rq-skill" aria-label="Habilidade exigida"></select>
             <select id="rq-lv" aria-label="Nível mínimo"></select>
@@ -6647,7 +6844,7 @@ details.season-note[open] > summary {
           <div class="sb-row">
             <div class="field"><label class="field-label" for="rq-def">Defesa mínima</label>
             <input type="number" enterkeyhint="done" autocomplete="off" id="rq-def" min="0" step="10" inputmode="numeric" placeholder="Ex.: 620" />
-            <p class="xsub" style="margin:4px 0 0;">Corta as builds abaixo do valor mínimo.</p></div>
+            <p class="xsub" style="margin:4px 0 0;">Ignora builds abaixo desse valor.</p></div>
             <small id="rq-def-hint"></small>
           </div>
         </div>
@@ -6655,8 +6852,8 @@ details.season-note[open] > summary {
         <details class="sb-fold">
           <summary>Habilidades excluídas <span class="sum-count" id="sb-ban-count"></span></summary>
         <div class="sb-block">
-          <p class="xsub" style="margin:0;">Não contam no dano nem na escolha das peças.</p>
-          <div class="field"><label class="field-label" for="sb-search">Habilidade para excluir</label><input type="search" enterkeyhint="search" id="sb-search" placeholder="Parte do nome da habilidade" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="sb-search-help" /><p class="field-help" id="sb-search-help">A lista abaixo filtra enquanto você digita; marque para excluir da build.</p></div>
+          <p class="xsub" style="margin:0;">Ignoradas no cálculo.</p>
+          <div class="field"><label class="field-label" for="sb-search">Habilidade para excluir</label><input type="search" enterkeyhint="search" id="sb-search" placeholder="Parte do nome da habilidade" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="sb-search-help" /><p class="field-help" id="sb-search-help">Marque para ignorar na build.</p></div>
           <div class="sb-list" id="sb-list"></div>
         </div>
         </details>
@@ -6672,8 +6869,8 @@ details.season-note[open] > summary {
           <summary><span class="drawer-title">Meus números e cálculo</span> <span class="sum-count" id="d2-count"></span><span class="drawer-sum" id="d2-sum"><span class="sum-name" id="d2-sum-name"></span><span class="sum-rest" id="d2-sum-rest"></span></span></summary>
           <div class="drawer-body">
             <div>
-              <h3 style="margin-top:18px;">Meus números</h3>
-              <p class="xsub" style="margin:0 0 10px;">Seus valores, antes/depois. A base não muda.</p>
+              <h3>Meus números</h3>
+              <p class="xsub" style="margin:0 0 10px;">Compare com a base (não altera o catálogo).</p>
               <div class="sv-field">
                 <label for="my-gear">Rank de gear</label>
                 <select id="my-gear">
@@ -6687,7 +6884,7 @@ details.season-note[open] > summary {
                   <option value="sim">Sim, tenho</option>
                   <option value="nao">Não tenho</option>
                 </select>
-                <p class="xsub" style="margin:4px 0 0;">Troca só a base; Maestria Apex S0 = 0%.</p>
+                <p class="xsub" style="margin:4px 0 0;">Altera só a base (Maestria S0 expirou).</p>
               </div>
               <div class="simgrid" style="margin-top:12px;">
                 <div class="sv-field"><label for="my-atk">ATK base</label><input type="number" enterkeyhint="done" autocomplete="off" id="my-atk" min="0" step="1" inputmode="numeric" /></div>
@@ -6702,10 +6899,10 @@ details.season-note[open] > summary {
           <label class="sb-item"><input type="radio" name="obj" value="peak" /><span>Dano máximo</span></label>
           <label class="sb-item"><input type="radio" name="obj" value="robust" /><span>Build robusta</span></label>
         </div>
-          <div class="simctrl" style="margin-top:16px;">
+          <div class="simctrl">
             <label for="sv-bento"><span>Fã de Marmita <button type="button" class="help-btn" data-pop="bento" aria-label="Como funciona Fã de Marmita">?</button></span><span id="sv-bento-val">0% (desligado)</span></label>
             <input type="range" id="sv-bento" min="0" max="100" step="5" value="0" aria-describedby="sv-bento-note" />
-            <p class="xsub" id="sv-bento-note" style="margin:4px 0 0;">Desligado por padrão (buff de 30 s). Recalcula o painel.</p>
+            <p class="xsub" id="sv-bento-note" style="margin:4px 0 0;">Buff de 30 s. Começa em 0%.</p>
           </div>
           <details class="mini-fold sv-advanced">
             <summary>Ajustes avançados</summary>
@@ -6713,34 +6910,34 @@ details.season-note[open] > summary {
             <div class="sv-field">
               <label for="sv-extaff">Afinidade externa <button type="button" class="help-btn" data-pop="extaff" aria-label="Como funciona Afinidade externa">?</button></label>
               <input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-extaff" min="0" max="40" step="1" value="0" />
-              <p class="xsub" style="margin:4px 0 0;">Buff fora da build.</p>
+              <p class="xsub" style="margin:4px 0 0;">Bônus vindo do time.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
               <label for="sv-keepsake">Keepsake <button type="button" class="help-btn" data-pop="keepsake" aria-label="Como funciona Keepsake">?</button></label>
               <select id="sv-keepsake"><option value="80" selected>Keepsake 80</option><option value="50">Keepsake 50</option></select>
-              <p class="xsub" style="margin:4px 0 0;">Multiplica o teto das passivas.</p>
+              <p class="xsub" style="margin:4px 0 0;">Ajusta o limite das passivas.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
               <label for="sv-peprofile">Físico × Elemental <button type="button" class="help-btn" data-pop="peprofile" aria-label="Como funciona Físico × Elemental">?</button></label>
-              <select id="sv-peprofile"><option value="1:1" selected>1:1 — equilibrado</option><option value="fisico">2:1 — físico</option><option value="elemental">1:2 — elemental</option></select>
-              <p class="xsub" style="margin:4px 0 0;">Hipótese da razão físico/elemental.</p>
+              <select id="sv-peprofile"><option value="1:1" selected>1:1 equilibrado</option><option value="fisico">2:1 físico</option><option value="elemental">1:2 elemental</option></select>
+              <p class="xsub" style="margin:4px 0 0;">Proporção entre físico e elemental.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
               <label for="sv-uptime">Uptime <button type="button" class="help-btn" data-pop="uptime" aria-label="Como funciona Uptime">?</button></label>
               <select id="sv-uptime"><option value="pico" selected>Pico</option><option value="solo">Solo</option><option value="coop">Coop 4p</option></select>
-              <p class="xsub" style="margin:4px 0 0;">Tempo ativo estimado de cada skill de gatilho.</p>
+              <p class="xsub" style="margin:4px 0 0;">Quanto tempo cada skill fica ativa.</p>
             </div>
             <div class="sv-field" style="margin-top:10px;">
               <label for="sv-goldenfood"><input type="checkbox" id="sv-goldenfood" /> Comida dourada</label>
-              <p class="xsub" style="margin:4px 0 0;">Vida acima de 61 com Surto Lv3 — desliga Desesperança.</p>
+              <p class="xsub" style="margin:4px 0 0;">Desliga Desesperança com Surto Lv3.</p>
             </div>
             <div style="margin-top:10px;">
               <label style="font-weight:700;">Skill Beads <button type="button" class="help-btn" data-pop="beads" aria-label="Como funciona Skill Beads">?</button></label>
-              <div class="sv-field" style="margin-top:6px;"><label for="sv-bead1-skill">Bead 1 — habilidade</label><select id="sv-bead1-skill"><option value="">— nenhuma —</option></select></div>
-              <div class="sv-field"><label for="sv-bead1-lv">Bead 1 — níveis</label><input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-bead1-lv" min="0" max="7" step="1" value="0" /></div>
-              <div class="sv-field" style="margin-top:6px;"><label for="sv-bead2-skill">Bead 2 — habilidade</label><select id="sv-bead2-skill"><option value="">— nenhuma —</option></select></div>
-              <div class="sv-field"><label for="sv-bead2-lv">Bead 2 — níveis</label><input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-bead2-lv" min="0" max="7" step="1" value="0" /></div>
-              <p class="xsub" style="margin:4px 0 0;">Ex.: fechar Lv7 de Mais Dano Elemental (+70% vs Radiante) com 1 peça a menos.</p>
+              <div class="sv-field" style="margin-top:6px;"><label for="sv-bead1-skill">Bead 1: skill</label><select id="sv-bead1-skill"><option value="">Nenhuma</option></select></div>
+              <div class="sv-field"><label for="sv-bead1-lv">Bead 1: nível</label><input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-bead1-lv" min="0" max="7" step="1" value="0" /></div>
+              <div class="sv-field" style="margin-top:6px;"><label for="sv-bead2-skill">Bead 2: skill</label><select id="sv-bead2-skill"><option value="">Nenhuma</option></select></div>
+              <div class="sv-field"><label for="sv-bead2-lv">Bead 2: nível</label><input type="number" enterkeyhint="done" autocomplete="off" inputmode="numeric" id="sv-bead2-lv" min="0" max="7" step="1" value="0" /></div>
+              <p class="xsub" style="margin:4px 0 0;">Soma o nível direto na build.</p>
             </div>
             </div>
           </details>
@@ -6753,10 +6950,10 @@ details.season-note[open] > summary {
         <div class="sb-block">
           <h4>Peças</h4>
           <label class="sb-item"><input type="checkbox" id="ow-on" /><span>Só peças que tenho</span></label>
-          <p class="xsub" style="margin:4px 0 0;">Seu inventário: o Solver usa só o que você já tem.</p>
+          <p class="xsub" style="margin:4px 0 0;">Usa só peças marcadas abaixo.</p>
           <details id="ow-wrap">
             <summary>Escolher peças (<span id="ow-count">0</span>)</summary>
-            <div class="field"><label class="field-label" for="ow-search">Peça</label><input type="search" enterkeyhint="search" id="ow-search" placeholder="Parte do nome da peça" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="ow-search-help" /><p class="field-help" id="ow-search-help">A lista abaixo filtra enquanto você digita; marque as peças que você tem.</p></div>
+            <div class="field"><label class="field-label" for="ow-search">Peça</label><input type="search" enterkeyhint="search" id="ow-search" placeholder="Parte do nome da peça" autocomplete="off" inputmode="search" autocapitalize="off" spellcheck="false" aria-describedby="ow-search-help" /><p class="field-help" id="ow-search-help">Marque as peças que você tem.</p></div>
             <div class="sb-list" id="ow-list"></div>
             <div class="sb-actions">
               <button type="button" class="btn-soft" id="ow-all">Marcar todas</button>
@@ -6764,29 +6961,32 @@ details.season-note[open] > summary {
             </div>
           </details>
         </div>
-          <h4 style="margin:12px 0 0;font-size:1rem;">Peças travadas</h4>
-          <p class="xsub" style="margin:4px 0 0;">Travar um slot impede o Solver de trocar a peça dele. Uma peça travada pode ficar fora de alcance na janela atual.</p>
+          <div>
+          <h4 style="margin:0;font-size:1rem;">Peças travadas</h4>
+          <p class="xsub" style="margin:4px 0 0;">Mantém a peça fixa nesse slot.</p>
           <div class="sv-locks" id="sv-locks-wrap"></div>
+          </div>
           <div class="sv-inv-head">
             <div>
               <h4>Monstros/conjuntos fora de alcance</h4>
-              <p class="xsub" style="margin:4px 0 0;">Excluir um monstro tira do pool as peças do conjunto dele. Travar e excluir o mesmo monstro libera a trava.</p>
+              <p class="xsub" style="margin:4px 0 0;">Remove as peças desse monstro do cálculo.</p>
             </div>
             <div class="sv-field sv-monster-search">
               <label for="sv-monster-search">Buscar monstro/conjunto</label>
-              <input type="search" id="sv-monster-search" inputmode="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Filtrar por nome…" />
+              <input type="search" id="sv-monster-search" inputmode="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Filtrar por nome" />
             </div>
           </div>
           <div class="sv-monster-grid" id="sv-excluded-monsters" role="group" aria-label="Excluir monstros ou conjuntos do pool do Solver"></div>
-          <p class="empty" id="sv-inventory-note" style="margin:10px 0 0;" role="status" aria-live="polite"></p>
-          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
-            <span style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-soft" id="sv-clear-locks" type="button">Soltar travas</button>
-              <button class="btn-soft" id="sv-clear-inventory" type="button">Limpar inventário</button>
-            </span>
-            <span class="empty" id="sv-inv-badge">Catálogo calculado · 245 peças R14 + 51 peças S1 R15–17 no Solver (49 equipáveis; 2 sem slot publicado) · defesa R15–17 sem dado — vale a de R14 onde publicada</span>
+          <p class="empty" id="sv-inventory-note" style="margin:0;" role="status" aria-live="polite"></p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn-soft" id="sv-clear-locks" type="button">Soltar travas</button>
+            <button class="btn-soft" id="sv-clear-inventory" type="button">Limpar inventário</button>
           </div>
-          <p class="xsub" style="margin:10px 0 0;">Salvo neste navegador e validado contra o catálogo ao abrir.</p>
+          <details class="mini-fold">
+            <summary>Detalhes do catálogo</summary>
+            <span class="empty" id="sv-inv-badge">245 peças R14 e 49 S1 equipáveis.</span>
+          </details>
+          <p class="xsub" style="margin:0;">Salvo automaticamente neste navegador.</p>
           </div>
         </details>
       <div id="sv-result" style="margin-top:18px;"></div>
@@ -6798,7 +6998,7 @@ details.season-note[open] > summary {
     <!-- TELA 3: PRESETS (ordem 79) — visão central: busca, filtros, carregar em 1 toque -->
     <section id="tab-presets" role="tabpanel" aria-labelledby="tabbtn-presets" hidden>
       <div class="filterbar">
-        <div class="field field-search"><label class="field-label" for="prc-search">Buscar preset</label><input type="search" enterkeyhint="search" id="prc-search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: Predestinado, Game8 ou arco" /></div>
+        <div class="field field-search"><label class="field-label" for="prc-search">Buscar preset</label><input type="search" enterkeyhint="search" id="prc-search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nome, arma ou origem" /></div>
         <select id="prc-hunter" aria-label="Filtrar por caçador">
           <option value="">Todos os caçadores</option>
         </select>
@@ -6809,21 +7009,21 @@ details.season-note[open] > summary {
           <option value="GameWith">GameWith</option>
           <option value="MHOBuilds">MHOBuilds</option>
         </select>
-        <button type="button" class="btn-soft" id="prc-save-current">Salvar preset atual</button>
+        <button type="button" class="btn-soft" id="prc-save-current">Salvar atual</button>
         <span class="hcount" id="prc-count" role="status" aria-live="polite"></span>
       </div>
       <div class="seg prc-season" role="group" aria-label="Filtrar por temporada" id="prc-season">
         <button type="button" data-prc-season="all" class="on" aria-pressed="true">Todos</button>
         <button type="button" data-prc-season="s1" aria-pressed="false">Temporada 1</button>
-        <button type="button" data-prc-season="s0" aria-pressed="false">S0 recalculado</button>
+        <button type="button" data-prc-season="s0" aria-pressed="false">S0</button>
         <button type="button" data-prc-season="mine" aria-pressed="false">Meus salvos</button>
       </div>
       <div class="sv-chips-bar" id="prc-chips" aria-live="polite"></div>
       <div id="prc-smart-row" style="margin:-4px 0 10px;" hidden><button type="button" class="cross-link-btn" id="prc-smart-hunter"></button></div>
       <div id="s1-presets"></div>
       <div class="pr-list" id="prc-list"></div>
-      <p class="empty" id="prc-empty" hidden>Nenhum preset encontrado com esse filtro. <button type="button" class="btn-soft" id="prc-clear">Limpar filtros</button></p>
-      <p class="xsub" style="margin:12px 0 0;">Fontes: Painel, Game8, GameWith e MHOBuilds (dez/2026). Valores recalculados com as regras da Temporada 1. <button type="button" class="help-btn" data-pop="origins" aria-label="Como funcionam as origens">?</button></p>
+      <p class="empty" id="prc-empty" hidden>Nenhum preset neste filtro. <button type="button" class="btn-soft" id="prc-clear">Limpar filtros</button></p>
+      <p class="xsub" style="margin:12px 0 0;">Recalculado com as regras da S1. <button type="button" class="help-btn" data-pop="origins" aria-label="Como funcionam as origens">?</button></p>
     </section>
 
     <!-- TELA 4: MELHOR TIME -->
@@ -6846,27 +7046,27 @@ details.season-note[open] > summary {
             <span class="team-label">Critério <button type="button" class="help-btn" data-pop="team-criterion" aria-label="Como funciona o critério">?</button></span>
             <div class="seg" role="group" aria-label="Critério do time">
               <button type="button" id="t-harm-on" class="on" aria-pressed="true">Harmonia</button>
-              <button type="button" id="t-harm-off" aria-pressed="false">Ótimas individuais</button>
+              <button type="button" id="t-harm-off" aria-pressed="false">Dano solo</button>
             </div>
           </div>
         </div>
         <div class="team-head-right">
           <button type="button" class="btn-soft" id="btn-use-build" hidden>Usar caçador da Build</button>
-          <button type="button" class="btn-primary" id="btn-best-team">Restaurar melhor time</button>
+          <button type="button" class="btn-primary" id="btn-best-team">Melhor time</button>
           <button type="button" class="btn-soft" id="btn-copy-team">Copiar resumo</button>
           <button type="button" class="cross-link-btn" id="btn-team-to-build" hidden>Ver Build →</button>
         </div>
         <div class="team-head-flags" id="team-head-flags" aria-live="polite"></div>
       </div>
       <div class="sv-chips-bar" id="team-chips" hidden>
-        <span class="sv-chips-line">Calculando com ajustes do Solver:</span>
+        <span class="sv-chips-line">Usando ajustes do Solver:</span>
         <span id="team-chips-list"></span>
         <button type="button" class="sv-linkbtn" id="team-chips-edit">Editar no Solver</button>
       </div>
       <div class="empty-state" id="team-empty" hidden>
         <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg></div>
-        <h3>Escolha o caçador principal para montar o time</h3>
-        <p>Selecione acima ou pressione / para buscar.</p>
+        <h3>Escolha o principal</h3>
+        <p>Selecione acima ou aperte /.</p>
         <div class="team-quick" id="team-quick"></div>
       </div>
       <div id="s1-team"></div>
@@ -6899,7 +7099,7 @@ details.season-note[open] > summary {
     <!-- TELA 5: TEMPORADA -->
     <section id="tab-season" role="tabpanel" aria-labelledby="tabbtn-season" hidden>
       <h2 id="season-title">Temporada 1</h2>
-      <p class="sub">“Molten Sun &amp; Spark of Blue” · prazos de São Paulo · conferido em 28/12/2026 · progresso salvo aqui</p>
+      <p class="sub">Horários de São Paulo · conferido em 28/12/2026</p>
       <div class="panel team-head season-head" id="season-head">
         <div class="team-head-left">
           <div class="team-field">
@@ -6913,15 +7113,15 @@ details.season-note[open] > summary {
           </div>
         </div>
         <div class="team-head-right">
-          <button type="button" class="btn-soft" id="season-expand-all">Abrir notas</button>
-          <button type="button" class="btn-soft" id="season-collapse-all">Recolher notas</button>
+          <button type="button" class="btn-soft" id="season-expand-all">Abrir tudo</button>
+          <button type="button" class="btn-soft" id="season-collapse-all">Fechar tudo</button>
         </div>
         <div class="team-head-flags" id="season-head-flags" aria-live="polite">12 painéis</div>
       </div>
       <div class="evgrid" id="season-evgrid" style="margin-bottom:18px;">
         <div class="panel" data-sgroup="novo">
-          <div class="evhead"><h3>Temporada 1 — aberta</h3><span class="evstatus">Ativa</span></div>
-          <p class="xsub" style="margin:0 0 8px;"><b>24 dez 2026, 17h</b> até <b>18 fev 2027, 17h</b> (São Paulo) · 1ª metade até 22 jan · 2ª metade 22 jan–18 fev · <span id="season1-count"></span></p>
+          <div class="evhead"><h3>Temporada 1</h3><span class="evstatus">Ativa</span></div>
+          <p class="xsub" style="margin:0 0 8px;">24 dez 2026 a 18 fev 2027 (São Paulo) · <span id="season1-count"></span></p>
           <details class="season-note"><summary>Detalhes da Temporada 1</summary>
           <ul class="noteslist">
             <li><b>Nova caçadora:</b> Yumia (17ª) · <b>a seguir:</b> Vitrana, 22 jan</li>
@@ -6932,13 +7132,15 @@ details.season-note[open] > summary {
             <li><b>Zinogre:</b> fraco contra Gelo primeiro, depois Água — e não existe arma do Zinogre (monstro, núcleo sem dano, evento e fonte de Wyvern Gem)</li>
             <li><b>Novas mecânicas:</b> Cristalização, Season Tempering, Season Shop, talento Synergy</li>
             <li><b>Temporada 0 encerrou:</b> todos os efeitos S0 expiraram — motor e danos já recalculados (antes/depois abaixo)</li>
-          </ul></details>
+          </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — notas da Temporada 1</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário S1</a> · <a href="https://maxcrit.com/news/monster-hunter-outlanders-season-1-molten-sun-spark-of-blue-magma-lake-yumia" target="_blank" rel="noopener">maxcrit — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/" target="_blank" rel="noopener">MHOBuilds — Temporada 1</a> · <a href="https://mhobuilds.com/library/" target="_blank" rel="noopener">MHOBuilds Library</a> (índice de fontes dos registros: Armor, Visages, Skills) · <a href="https://huntercard.app/outlanders/en/library/" target="_blank" rel="noopener">HunterCard Library</a> (Combo DPS: rota pendente de verificação ao vivo para o dano da Yumia)</p>
+          </details>
         </div>
         <div class="panel" data-sgroup="novo">
-          <div class="evhead"><h3>Yumia — Serralâmina · Dragão · Assalto · SSR</h3><span class="evstatus">Nova</span></div>
-          <p class="xsub" style="margin:0 0 8px;">Banner <b>Blight of Thorns</b> de 24/12/2026 a 22/01/2027; não entra no recrutamento padrão depois. Teste <b>Flor das Ruínas</b> até 07 jan, com todos os Insights liberados (recompensas: Rutacoin ×750, Resonance Crystal, gesto Help!, Dragoncursed Engraved Gem). Build confirmada no GameWith (lido em 28/12), sem número de dano publicado — fora do Solver.</p>
+          <div class="evhead"><h3>Yumia (Dragão · Assalto)</h3><span class="evstatus">Nova</span></div>
+          <p class="xsub" style="margin:0 0 8px;">Banner até 22 jan. Teste até 07 jan. Sem dano publicado.</p>
           <details class="season-note"><summary>Kit e Insights</summary>
+          <p class="xsub" style="margin:0 0 8px;">Banner <b>Blight of Thorns</b> de 24/12/2026 a 22/01/2027; não entra no recrutamento padrão depois. Teste <b>Flor das Ruínas</b> até 07 jan, com todos os Insights liberados (recompensas: Rutacoin ×750, Resonance Crystal, gesto Help!, Dragoncursed Engraved Gem). Build confirmada no GameWith (lido em 28/12), sem número de dano publicado — fora do Solver.</p>
           <ul class="noteslist">
             <li>Modo Espada acumula Energia da Espada (ataques e Perfect Guards) → Skill 2 carrega frascos (Frenzy Phials) → Skill 3 entra no Modo Espada &amp; Escudo (ataques não ricocheteiam).</li>
             <li>Ultimate <b>Crushing Burial</b> → Modo Crítico / Modo Machado por 30 s com 6 Ruin Phials; Skill 3 <b>Critical Burst</b> é o golpe principal; parry com Skill 1 (<b>Blackthorn Repulsion</b>) dá 3 Ruin Phials; Skill 2 <b>Frenzied Discharge / Cross Burst</b>; Skill 3 <b>Overlimit Burst</b>; Ultimate de novo antes do fim = <b>Eviscerating Whirl</b>.</li>
@@ -6958,11 +7160,12 @@ details.season-note[open] > summary {
             <li>A partir de 31/12 (Apex, MHOBuilds): arma <b>Haunted Roncevaux - Accursed (Dragão) R15</b>; Cruel Helm VI, Diablos Mail, Hornetaur Vambraces, Mad King's Blasphemy VI, Mad King's Conquest VI; núcleo Umbral Ruger Aidal. R16 em 10/01, R17 em 21/01 (final: Radiant Rathalos Soul Coil VI + Radiant Rathalos Soul Greaves VI).</li>
             <li>Alternativa (eso-ui / annedehaas): Dragon Damage Up 7 (+50 Ataque Dragão, +28% dano Dragão, 70% contra Radiantes) com Hornetaur Vambraces, Diablos Nero Coil, Bone Greaves; arma intermediária Resplendent Montauban (Dragão) R11 (656/328), antes Blacksteel Charger IV (Dragão).</li>
             <li><b>Arma:</b> 944/472 é o valor confirmado no GameWith lido em 28/12. O MHOBuilds traz a versão R15 (1.224/612) como previsão pré-lançamento — outro tier, registrado sem substituir o dado confirmado.</li>
-          </ul></details>
+          </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a> · <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhohub.com/adventurers/yumia/" target="_blank" rel="noopener">MHO Hub — Yumia</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="novo">
-          <div class="evhead"><h3>Thornwind — parceiro grátis · Vitrana a seguir</h3><span class="evstatus">Novo</span></div>
+          <div class="evhead"><h3>Thornwind e Vitrana</h3><span class="evstatus">Novo</span></div>
           <details class="season-note"><summary>Detalhes de Thornwind e Vitrana</summary>
           <ul class="noteslist">
             <li><b>Thornwind</b> (SSR, Assalto; parceiros não têm elemento — o efeito dele é de Dragão): <b>grátis</b> no evento Rutaco's Rumbling Furnace até <b>21 jan, 23h59</b>, com missões diárias (1 cópia; +2 comprando Pot of Harvests ou Pot of Festivities). Também é recompensa do Battle Pass da 1ª metade, com visual de Nergigante.</li>
@@ -6974,12 +7177,13 @@ details.season-note[open] > summary {
             <li>Gale Gauge (0–100): em 100 entra em Gale Shroud (skills aéreas mais fortes, libera Storm Overlord). Thrust (3 golpes; após o 3º, Skill 2 lança ao ar); Aerial Thrust; Aero Spiral.</li>
             <li>Skill 1 Gale Charge (guarda; Perfect Guard lança para trás no ar); Skill 2 Soaring Steps / Skyward Surge / Frostwind Spiral; Skill 3 Steel Cross Slash / Diving Onslaught / Storm Overlord; Ultimate Hurricane (enche o medidor, vento aprimorado, cooldown 30 s); Co-op Twin Dragon Assault.</li>
             <li>Passiva Nv50: Afinidade dá bônus de dano; Nv80: Dano Crítico Elemental dá bônus de dano; especialização Gelo: cada 1% de Afinidade dá +0,25% de dano; Traço Nv4: Dano Crítico Elemental acima de 1000, +2,5% a cada 100.</li>
-          </ul></details>
+          </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/vitrana/" target="_blank" rel="noopener">MHOBuilds — Vitrana</a> · <a href="https://mhohub.com/adventurers/vitrana/" target="_blank" rel="noopener">MHO Hub — Vitrana</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Lago de Magma e monstros novos</h3><span class="evstatus">Novo mapa</span></div>
-          <p class="xsub" style="margin:0 0 8px;">5ª região explorável, vulcânica (lagos de magma, enxofre); história Capítulos 7 e 8 com desbloqueio em etapas; exploração livre; investigação de rastros de um Dragão Ancião; Area Study própria. <b>Requisito de desbloqueio: não publicado.</b></p>
+          <p class="xsub" style="margin:0 0 8px;">5ª região vulcânica. Desbloqueio ainda não publicado.</p>
           <div class="s1-monsters">
             <div class="s1-mon"><b>Dodogama</b><span>24 dez · fraco contra Raio</span></div>
             <div class="s1-mon"><b>Lavasioth</b><span>24 dez · fraco contra Água</span></div>
@@ -6993,15 +7197,22 @@ details.season-note[open] > summary {
             <div class="s1-mon"><b>Radiant Azure Rathalos</b><span>21 jan · fraco contra Dragão</span></div>
             <div class="s1-mon"><b>Teostra</b><span>28 jan · fraco contra Água</span></div>
           </div>
-          <p class="xsub">Radiant Hunt novos: Radiant Tzitzi-Ya-Ku, Radiant Barroth, Radiant Great Girros, Radiant Rathian + 1 não revelado; refresh toda segunda; Quick Hunt na Dificuldade 10. Deviljho: aquecimento “The Shadow of Gluttony” 01–08 jan e evento “Apex Deviljho” 08–21 jan, com Great Jagras na caçada. Fonte: <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário S1</a></p>
+          <details class="season-note"><summary>Ver detalhes</summary>
+          <p class="xsub" style="margin:0 0 8px;">5ª região explorável, vulcânica (lagos de magma, enxofre); história Capítulos 7 e 8 com desbloqueio em etapas; exploração livre; investigação de rastros de um Dragão Ancião; Area Study própria. <b>Requisito de desbloqueio: não publicado.</b></p>
+          <p class="xsub" style="margin:0;">Radiant Hunt novos: Radiant Tzitzi-Ya-Ku, Radiant Barroth, Radiant Great Girros, Radiant Rathian + 1 não revelado; refresh toda segunda; Quick Hunt na Dificuldade 10. Deviljho: aquecimento “The Shadow of Gluttony” 01–08 jan e evento “Apex Deviljho” 08–21 jan, com Great Jagras na caçada. Fonte: <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário S1</a></p>
+          </details>
         </div>
         <div class="panel s1cat-panel" id="s1-catalogo" data-sgroup="cat">
-          <div class="evhead"><h3>Catálogo de referência — armaduras R15–17 da Temporada 1</h3><span class="evstatus">51 peças</span></div>
-          <p class="xsub" style="margin:0 0 8px;">Peça por peça das builds S1 de Yumia, Midori, Pepper, Keres, Freya e Rhodes (mais o Predestinado), lidas em 26/12/2026 no MHOBuilds e no GameWith. As 10 peças novas são do <b>Uragaan</b> e do <b>Rathalos Lazúli</b> (segunda onda, 27/12), com skills S1, skills base, defesa R14 e set skills publicados nas páginas de armadura do MHOBuilds (lidas em 28/12/2026). <b>49 de 51 têm alguma skill publicada</b>; só <b>Radiant Barroth Greaves</b> e <b>Rathalos Mail</b> não têm skill nenhuma publicada. Defesa publicada só existe em <b>R14</b> (35 peças) — <b>defesa em R15, R16 e R17 não foi publicada para nenhuma peça</b> e fica marcada como sem dado. Desde a v5.55 (28/12) as 51 peças estão <b>dentro do Solver</b> com as skills publicadas (49 equipáveis; <b>Mad King's Lies VI</b> e <b>Mad King's Judgment VI</b> têm slot sem dado e ficam fora da busca até o slot sair); skills S1 sem efeito de dano publicado aparecem pelo nome e não contam no ranking. Nomes em inglês como publicados: <b>pt-BR de peças e skills sem dado</b>, nada traduzido por conta própria. R15 exige <b>Wyvern Gem</b> (Dodogama, Lavasioth ou Zinogre); raridade acompanha a etapa — R15 em 24, 27 e 31 dez, R16 em 10 jan, R17 em 17 jan, e quem estreia em 21 jan já entra em R17.</p>
-          <p class="xsub" style="margin:0 0 10px;"><b>Como ler:</b> “Skills base” são as normais da peça (GameWith, salvo indicação); “Skills S1” são as novas da temporada, válidas só na S1 (MHOBuilds). As builds do MHOBuilds são <b>previsão pré-lançamento</b> — o próprio site avisa que vai re-checar cada uma com a temporada ao vivo. O MHOBuilds publica a defesa do conjunto completo em R17 (1.240 para Lavasioth e para Radiant Rathalos); 248 por peça seria divisão, não número publicado, e não entra aqui como dado.</p>
-          <label class="s1cat-search"><span>Buscar peça, skill ou caçador</span><input type="search" id="s1cat-q" placeholder="Ex.: Mad King, Incitement, Pepper" autocomplete="off"></label>
+          <div class="evhead"><h3>Armaduras S1 (R15–17)</h3><span class="evstatus">51 peças</span></div>
+          <p class="xsub" style="margin:0 0 8px;">51 peças S1 no Solver (49 equipáveis; defesa R15–17 sem dado).</p>
+          <label class="s1cat-search"><span>Buscar peça, skill ou caçador</span><input type="search" id="s1cat-q" placeholder="Buscar peça ou skill" autocomplete="off"></label>
           <p class="xsub" id="s1cat-count" aria-live="polite" style="margin:6px 0 0;">51 peças de referência</p>
           <div id="s1cat-folds"></div>
+          <details class="season-note"><summary>Como ler e detalhes do catálogo</summary>
+          <p class="xsub" style="margin:0 0 8px;">Peça por peça das builds S1 de Yumia, Midori, Pepper, Keres, Freya e Rhodes (mais o Predestinado), lidas em 26/12/2026 no MHOBuilds e no GameWith. As 10 peças novas são do <b>Uragaan</b> e do <b>Rathalos Lazúli</b> (segunda onda, 27/12), com skills S1, skills base, defesa R14 e set skills publicados nas páginas de armadura do MHOBuilds (lidas em 28/12/2026). <b>49 de 51 têm alguma skill publicada</b>; só <b>Radiant Barroth Greaves</b> e <b>Rathalos Mail</b> não têm skill nenhuma publicada. Defesa publicada só existe em <b>R14</b> (35 peças) — <b>defesa em R15, R16 e R17 não foi publicada para nenhuma peça</b> e fica marcada como sem dado. Desde a v5.55 (28/12) as 51 peças estão <b>dentro do Solver</b> com as skills publicadas (49 equipáveis; <b>Mad King's Lies VI</b> e <b>Mad King's Judgment VI</b> têm slot sem dado e ficam fora da busca até o slot sair); skills S1 sem efeito de dano publicado aparecem pelo nome e não contam no ranking. Nomes em inglês como publicados: <b>pt-BR de peças e skills sem dado</b>, nada traduzido por conta própria. R15 exige <b>Wyvern Gem</b> (Dodogama, Lavasioth ou Zinogre); raridade acompanha a etapa — R15 em 24, 27 e 31 dez, R16 em 10 jan, R17 em 17 jan, e quem estreia em 21 jan já entra em R17.</p>
+          <p class="xsub" style="margin:0 0 8px;"><b>Como ler:</b> “Skills base” são as normais da peça (GameWith, salvo indicação); “Skills S1” são as novas da temporada, válidas só na S1 (MHOBuilds). As builds do MHOBuilds são <b>previsão pré-lançamento</b> — o próprio site avisa que vai re-checar cada uma com a temporada ao vivo. O MHOBuilds publica a defesa do conjunto completo em R17 (1.240 para Lavasioth e para Radiant Rathalos); 248 por peça seria divisão, não número publicado, e não entra aqui como dado.</p>
+          <p class="xsub" style="margin:0;">Fontes: <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhobuilds.com/hunters/midori/season-1/" target="_blank" rel="noopener">Midori</a> · <a href="https://mhobuilds.com/hunters/pepper/season-1/" target="_blank" rel="noopener">Pepper</a> · <a href="https://mhobuilds.com/hunters/keres/season-1/" target="_blank" rel="noopener">Keres</a> · <a href="https://mhobuilds.com/hunters/freya/season-1/" target="_blank" rel="noopener">Freya</a> · <a href="https://mhobuilds.com/hunters/rhodes/season-1/" target="_blank" rel="noopener">Rhodes</a> · <a href="https://mhobuilds.com/hunters/fated-adventurer-long-sword/season-1/" target="_blank" rel="noopener">Predestinado</a> · <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">skills novas S1</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/armor" target="_blank" rel="noopener">GameWith — lista de armaduras</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a> (lidas em 26/12/2026; builds do MHOBuilds são previsão pré-lançamento)</p>
+          </details>
           <details class="season-note"><summary>Conjuntos (set skills, GameWith e MHOBuilds)</summary>
           <ul class="noteslist">
             <li><b>Radiant Rath Heart</b> — Pink Rathian's Rampage · defesa R14 196/peça (Helm V, Mail V, Braces V, Greaves V).</li>
@@ -7026,7 +7237,6 @@ details.season-note[open] > summary {
             <li><b>Numeração V × VI:</b> o mesmo conjunto aparece como “V” no MHOBuilds (R15) e “VI” no GameWith (R14) — ex.: Radiant Rath Heart Helm V × VI. O catálogo mantém o nome exato da fonte da build S1, sem unificar por conta própria.</li>
             <li><b>Efeitos de skills S1 publicados:</b> Incitement (acima); Respite (Perfect Dodge/Guard e counters restauram stamina); Disruptor Strike (+1% a +5% por stack); Synergic Charge (dano +6% a +45%). Das demais skills S1 do catálogo, só nome e peças foram publicados — efeito sem dado.</li>
           </ul></details>
-          <p class="xsub">Fontes: <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhobuilds.com/hunters/midori/season-1/" target="_blank" rel="noopener">Midori</a> · <a href="https://mhobuilds.com/hunters/pepper/season-1/" target="_blank" rel="noopener">Pepper</a> · <a href="https://mhobuilds.com/hunters/keres/season-1/" target="_blank" rel="noopener">Keres</a> · <a href="https://mhobuilds.com/hunters/freya/season-1/" target="_blank" rel="noopener">Freya</a> · <a href="https://mhobuilds.com/hunters/rhodes/season-1/" target="_blank" rel="noopener">Rhodes</a> · <a href="https://mhobuilds.com/hunters/fated-adventurer-long-sword/season-1/" target="_blank" rel="noopener">Predestinado</a> · <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">skills novas S1</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/armor" target="_blank" rel="noopener">GameWith — lista de armaduras</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a> (lidas em 26/12/2026; builds do MHOBuilds são previsão pré-lançamento)</p>
         </div>
                 <div class="panel" data-sgroup="cat">
           <div class="evhead"><h3>Itens novos</h3><span class="evstatus">Novos</span></div>
@@ -7039,8 +7249,9 @@ details.season-note[open] > summary {
             <li><b>Wild Edge</b> — nova recompensa Épica de Urgent Requests, no lugar de Radiant Crystal.</li>
             <li>Correio de update: moldura “Evergreen Ode”, Zenny ×50.000, Verdant Dew ×30, Dewberry ×30 (+300 Rutacoins de compensação).</li>
             <li><b>Sem lista pública:</b> materiais dos monstros novos e nomes dos consumíveis novos (o GameWith só registra “novos tipos de consumível e nós de pesquisa”).</li>
-          </ul></details>
+          </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="cat">
           <div class="evhead"><h3>Visagens e visuais novos</h3><span class="evstatus">Novos</span></div>
@@ -7055,8 +7266,9 @@ details.season-note[open] > summary {
             <li><b>Véu Celestial de Pluma Gélida</b> (Frostfeather Heaven Veil) — armadura de temporada da 1ª metade, 5 cores, via Season Shop e Urgent Requests.</li>
             <li><b>Pluma Sagrada</b> (Sanctified Plume, exclusiva da Yumia, Wish “Spirit's Judgment” 24 dez–22 jan) · Verdict's Mantle (Serralâmina em camadas) · Rebirth From Ruin e Crimson-Faced Champion (parceiros de Assalto) · Salvation's Blaze (Pyro) · Fangbreaker Club (Espada Grande em camadas).</li>
             <li>Tailor Exchange: Style Crates e camadas temáticas dos monstros novos. 2ª metade: Apex Treasures na Season Shop (1 arma Apex em camadas aleatória da Temporada 0).</li>
-          </ul></details>
+          </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhohub.com/guides/season-1/" target="_blank" rel="noopener">MHO Hub — guia S1</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Sistemas, eventos e qualidade de vida</h3><span class="evstatus">Novo</span></div>
@@ -7079,8 +7291,9 @@ details.season-note[open] > summary {
             <li>Roadmap oficial: Temporada 2 “Azure Thunder Dance” fim de fev/2027 (arma nova: Gunlance); Temporada 3 meados de abr/2027; Temporada 4 meados de jun/2027. Temporada nova a cada 2 meses.</li>
           </ul></details>
           <details class="season-note"><summary>Qualidade de vida</summary>
-          <p class="xsub" style="margin:0;">Forjar escolhendo a raridade direto · conversão de materiais de rank alto em baixo · até 50 loadouts salvos · trocar loadout de aventureiros que não o principal · Apex Challenge solo/multiplayer · lutar contra Apex passados sem gastar Orders · Radiant Hunt Dificuldade 10 com Quick Hunt · Marathon Hunt Dificuldade VI · Bounty Contest paga em Cookies · Investigative Journey Capítulo 3 · suporte a controle (vibração, Joy-Con/Pro, Inverter Y) · tailandês · mais zenny de Adventure Requests/Marathon/Arena · yukatas novos · conquistas novas · novo ailment Radiant Particle Corruption.</p></details>
+          <p class="xsub" style="margin:0;">Forjar escolhendo a raridade direto · conversão de materiais de rank alto em baixo · até 50 loadouts salvos · trocar loadout de aventureiros que não o principal · Apex Challenge solo/multiplayer · lutar contra Apex passados sem gastar Orders · Radiant Hunt Dificuldade 10 com Quick Hunt · Marathon Hunt Dificuldade VI · Bounty Contest paga em Cookies · Investigative Journey Capítulo 3 · suporte a controle (vibração, Joy-Con/Pro, Inverter Y) · tailandês · mais zenny de Adventure Requests/Marathon/Arena · yukatas novos · conquistas novas · novo ailment Radiant Particle Corruption.</p>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list" target="_blank" rel="noopener">GameWith — eventos</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Balanceamento dos 16 caçadores</h3><span class="evstatus">Patch</span></div>
@@ -7091,11 +7304,12 @@ details.season-note[open] > summary {
             <li><b>Stylia:</b> quase só visual/correções. <b>Freya, Luxheart, Keres, Arkaya:</b> correções de gatilhos (Insights agora disparam o efeito central da Visage Pink Rathian e Ink of Combat 4 peças). Haze, Madelyn, Midori, Rhodes, Luka, Ouyang Varen: só correções.</li>
             <li><b>Parceiros:</b> Ultimate dos Palicos de Assalto mais forte; novo Ultimate Unrivaled Boomerang; Ultimates de Rutaco Disruptor sem dano (só supressão).</li>
             <li>Os buffs não trazem valores novos publicados — por isso <b>não mudaram os coeficientes do motor</b>; só os efeitos expirados da Temporada 0 saíram da conta.</li>
-          </ul></details>
+          </ul>
           <p class="xsub">Fonte: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Hunting Balance / Adventurer Changes</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="patch">
-          <div class="evhead"><h3>Fim da Temporada 0 — o que expirou</h3><span class="evstatus archived">Encerrada</span></div>
+          <div class="evhead"><h3>Fim da S0</h3><span class="evstatus archived">Encerrada</span></div>
           <details class="season-note"><summary>O que expirou da Temporada 0</summary>
           <ul class="noteslist">
             <li>Maestria/despertar das Armas Apex S0 e opções de Visage limitadas à S0 <b>não contam mais</b> (HunterCard v0.10.0). O equipamento continua usável; os traços [Season 0 only] pararam.</li>
@@ -7110,11 +7324,11 @@ details.season-note[open] > summary {
           <p class="xsub" style="margin:12px 0 6px;"><b>v5.55 — armaduras R15–17 e visagens S1 no Solver</b> (28/12; “antes” = v5.54, “depois” = número ao vivo no painel)</p>
           <div class="s1-ba" id="s1-ba-v555"></div>
           <p class="xsub">Na virada S0→S1 (v5.42) a Madelyn Radiante (3.967) ficou abaixo do normal (3.987): sem os efeitos S0, trocar Disparo Potente Energizado Lv7 por Mais Dano de Água Lv7 não compensava. Com as visagens S1 no Solver (v5.55) a inversão sumiu: Radiante 4.091 &gt; geral 4.087. Na v5.55, Luka, Haze e Luxheart caíram porque não há núcleo de dano S1 publicado para Raio — o +2% do Kushala saiu sem substituto.</p>
-          </details>
           <p class="xsub">Fontes: <a href="https://huntercard-mho.pages.dev/en/patch-notes/" target="_blank" rel="noopener">HunterCard — fim da S0</a> · <a href="https://maxcrit.com/hub/guides/monster-hunter-outlanders-season-1-reset-what-expires-carries-over-refunds" target="_blank" rel="noopener">maxcrit — reset S0→S1</a></p>
+          </details>
         </div>
         <div class="panel" data-sgroup="patch">
-          <div class="evhead"><h3>Sem dado ainda — não inventado</h3><span class="evstatus archived">Aberto</span></div>
+          <div class="evhead"><h3>Dados pendentes</h3><span class="evstatus archived">Aberto</span></div>
           <details class="season-note"><summary>Pendências sem dado publicado</summary>
           <ul class="noteslist">
             <li>Número de dano de nenhuma build da Yumia (GameWith, MHOBuilds e eso-ui não publicaram; Game8 parado em 23/11, sem Yumia).</li>
@@ -7126,7 +7340,7 @@ details.season-note[open] > summary {
           </ul></details>
         </div>
         <div class="panel ev-archived" data-sgroup="patch">
-          <div class="evhead"><h3>Season 0: 29 out – 24 dez 2026</h3><span class="evstatus archived">Arquivada</span></div>
+          <div class="evhead"><h3>Temporada 0 (encerrada)</h3><span class="evstatus archived">Arquivada</span></div>
           <details class="season-note"><summary>Registro da Season 0</summary>
           <p class="xsub" style="margin:0 0 8px;">Pré-temporada de <b>29 de outubro a 24 de dezembro de 2026</b> (encerrou às 16h59 em São Paulo) e fica <b>arquivada</b>. Chefe: <b>Ruger Aidal</b>, alvo do <b>Desafio do Ápice (Apex Challenge)</b>. A Maestria das Armas Apex só valia na Season 0 e só contra Monstros Radiantes — expirou.</p>
           <p class="xsub" style="margin:0;">O checklist abaixo traz os eventos da Temporada 1 e, arquivados, os da Season 0.</p>
@@ -7140,7 +7354,7 @@ details.season-note[open] > summary {
     <!-- Fora da ficha da build (auditoria UX 16/12/2026): conteúdo técnico
          completo, atrás de um link discreto; nada foi apagado. -->
       <details class="fold tech-fold" id="b-tech-fold">
-    <summary>Como o número é calculado</summary>
+    <summary>Sobre o cálculo</summary>
       <details class="fold" id="b-verify-fold">
         <summary>Verificação (automática)</summary>
         <div class="panel" style="margin-top:10px;">
@@ -7372,6 +7586,7 @@ details.season-note[open] > summary {
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.91 — Mais intuitivo e muito menos texto (30/12/2026):</b> textos diretos e mais curtos nas 5 abas (Caçadores, Build, Presets, Time e Temporada), rótulos em sentence-case, menos caixas aninhadas (aviso S1, sub-abas da Build e painéis da Temporada mais limpos), <code>.evstatus</code> discreto em linha, escala tipográfica mais uniforme (13px / 15px / 18px), metadados de presets S1 sem excesso de badges nem botão primário repetido, <code>s1-home</code>/<code>s1-team</code> e explicações/fontes longas recolhidas em <code>&lt;details&gt;</code> (zero perda de dados), e remoção de <code>&lt;/div&gt;</code> órfão em Caçadores.</li>
           <li><b>Painel v5.90 — Mais TypeScript e JavaScript modular (30/12/2026):</b> adicionados <code>tsconfig.json</code> estrito (<code>noEmit</code>, zero dependências), <code>package.json</code> com scripts <code>check</code>/<code>test</code>, validador tipado <code>scripts/painel-check.ts</code> (executa em Bun ou Node com <code>--experimental-strip-types</code>, checando sintaxe JS, versão, assets, IDs, hooks de UI, 32/32 <code>BEST</code> e presets <code>SEEDS</code>), módulo ES puro <code>scripts/mho-ui-utils.mjs</code> com testes nativos em <code>scripts/mho-ui-utils.test.mjs</code> (<code>node --test</code>) e novos tipos de UI/Solver em <code>assets/types.ts</code>. O <code>index.html</code> segue 100% autocontido.</li>
           <li><b>Painel v5.89 — Tudo interligado e mais inteligente (29/12/2026):</b> abrir a aba <b>Time</b> já carrega automaticamente o caçador da Build quando nenhum foi escolhido; link direto <b>Ver Build de &lt;Caçador&gt; →</b> no cabeçalho do Time; atalho contextual <b>Filtrar presets de &lt;Caçador&gt; →</b> em Presets; dica inteligente em 1 linha no Solver (aponta desperdício/overcap ou oferece <b>Montar Time com &lt;Caçador&gt; →</b> em 1 clique); busca global com expansão de sinônimos EN/abreviações (<code>fire</code>, <code>ice</code>, <code>water</code>, <code>thunder</code>, <code>dragon</code>, <code>bow</code>, <code>ls</code>, <code>gs</code>, <code>db</code>, <code>hbg</code>, <code>cb</code>).</li>
           <li><b>Painel v5.88 — Menos caixas e texto mais leve (29/12/2026):</b> barras <code>#season-head</code> e <code>#team-head</code> abertas diretamente sobre o fundo (sem caixa pesada sobre caixa); <code>Restaurar melhor time</code> e <code>Copiar resumo</code> alinhados na mesma linha à direita no desktop; acordes <code>season-note</code> e lista de monstros com linhas divisórias limpas; listas longas da Temporada recolhidas por padrão (zero perda de dados — tudo em 1 clique ou via <b>Abrir notas</b>); botões secundários sem sombra pesada e contador da Temporada simplificado.</li>
@@ -8480,8 +8695,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.90",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.90)",
+  version: "v5.91",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.91)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -16360,27 +16575,30 @@ function s1RenderHome(q){
   var s1Words = ["thornwind", "amigo", "magma", "monstro", "zinogre", "dodogama", "lavasioth", "uragaan", "deviljho", "teostra", "item", "wyvern", "visagem", "ink", "temporada", "season", "r15", "armadura"];
   if(nq && !s1Words.some(function(w){ return nq.indexOf(w) >= 0; })){ host.innerHTML = ""; return; }
   host.innerHTML =
-    '<div class="evgrid" style="margin-top:18px;">' +
-    '<div class="panel"><div class="evhead"><h3>Thornwind — novo parceiro, grátis</h3><span class="evstatus">Novo</span></div>' +
-    '<p class="xsub" style="margin:0 0 8px;">SSR · Assalto · efeito de Dragão: quem gasta frascos de Serralâmina ganha <b>+25% de dano Dragão por 10 s</b>. Grátis no Rutaco\'s Rumbling Furnace até <b>21 jan, 23h59</b> (missões diárias) e no Battle Pass da 1ª metade. É o parceiro-motivo da Yumia; valores de impulso/esquadrão não publicados, por isso ainda não entra na conta de Parceiros.</p>' +
+    '<details class="fold s1-home-fold"><summary>Novidades da Temporada 1</summary>' +
+    '<div class="evgrid">' +
+    '<div class="panel"><div class="evhead"><h3>Thornwind</h3><span class="evstatus">Grátis</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">SSR · Assalto. +25% de dano Dragão por 10 s ao gastar frascos. Grátis até 21 jan.</p>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><p class="xsub" style="margin:0;">Evento Rutaco\'s Rumbling Furnace até <b>21 jan, 23h59</b> (missões diárias) e Battle Pass da 1ª metade. Parceiro-motivo da Yumia; valores de impulso/esquadrão não publicados, ainda fora da conta de Parceiros.</p></details>' +
     s1ActionsHtml([["Ver no Time", "time", true], ["Build da Yumia", "build:yumia"], ["Calendário", "season"]]) + '</div>' +
-    '<div class="panel"><div class="evhead"><h3>Lago de Magma — 11 monstros novos</h3><span class="evstatus">Novo mapa</span></div>' +
-    '<p class="xsub" style="margin:0 0 8px;">5ª região, Capítulos 7 e 8. Fraquezas já ligadas ao Solver e ao Time — toque num monstro na aba Time para resolver contra ele.</p>' +
-    '<div class="s1-monsters">' + s1MonsterRowsHtml(false) + '</div>' +
+    '<div class="panel"><div class="evhead"><h3>Lago de Magma</h3><span class="evstatus">11 monstros</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">5ª região. Toque em um monstro na aba Time para ver quem levar.</p>' +
+    '<details class="season-note"><summary>Ver monstros</summary><div class="s1-monsters">' + s1MonsterRowsHtml(false) + '</div></details>' +
     s1ActionsHtml([["Quem levar (Time)", "time", true], ["Detalhes do mapa", "season"]]) + '</div>' +
-    '<div class="panel"><div class="evhead"><h3>Itens novos para farmar</h3><span class="evstatus">Novos</span></div>' +
-    '<ul class="noteslist"><li><b>Wyvern Gem</b> (Dodogama, Lavasioth ou Zinogre) — exigido para R15.</li>' +
-    '<li><b>Cerulean Light Coins</b> — moeda da Season Shop, só vale na Temporada 1.</li>' +
-    '<li><b>Radiant Brush · Wild Radiance · Engraved Gems</b> — Season Tempering e eventos.</li>' +
-    '<li><b>Wild Edge</b> — recompensa Épica de Urgent Requests, no lugar de Radiant Crystal.</li>' +
-    '<li>Materiais dos monstros novos e consumíveis novos: sem lista pública itemizada.</li></ul>' +
+    '<div class="panel"><div class="evhead"><h3>Itens novos</h3><span class="evstatus">S1</span></div>' +
+    '<ul class="noteslist"><li><b>Wyvern Gem:</b> para R15</li>' +
+    '<li><b>Cerulean Light Coins:</b> loja S1</li>' +
+    '<li><b>Radiant Brush, Wild Radiance, Engraved Gems:</b> eventos</li>' +
+    '<li><b>Wild Edge:</b> Urgent Requests</li></ul>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><p class="xsub" style="margin:0;">Materiais dos monstros novos e consumíveis novos: sem lista pública itemizada.</p></details>' +
     s1ActionsHtml([["Presets R15", "presets:R15", true], ["Itens na Temporada", "season"]]) + '</div>' +
-    '<div class="panel"><div class="evhead"><h3>Visagens das builds S1</h3><span class="evstatus">Novas</span></div>' +
-    '<ul class="noteslist"><li>' + esc(SV_VISAGE_INKS.filter(function(k){ return k.factors || k.aff; }).map(function(k){ return k.en || k.name; }).join(" · ")) + '.</li>' +
-    '<li>Núcleos com dano publicado: ' + esc(visageDamageCoresText()) + ' — o Solver usa a melhor combinação núcleo + tinta por elemento/arma, com a condição na ficha. ' + esc(visageNoDamageCoresText()) + '.</li>' +
-    '<li><b>Kushala Daora:</b> o efeito Tempest é Season 0 only e expirou em 24/12 — fora da conta desde a v5.55.</li></ul>' +
+    '<div class="panel"><div class="evhead"><h3>Visagens S1</h3><span class="evstatus">Ativas</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Núcleos e tintas S1 ativos no Solver (Kushala S0 expirou).</p>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist"><li>' + esc(SV_VISAGE_INKS.filter(function(k){ return k.factors || k.aff; }).map(function(k){ return k.en || k.name; }).join(" · ")) + '.</li>' +
+    '<li>Núcleos com dano publicado: ' + esc(visageDamageCoresText()) + '. ' + esc(visageNoDamageCoresText()) + '.</li>' +
+    '<li><b>Kushala Daora:</b> o efeito Tempest é Season 0 only e expirou em 24/12 (fora da conta desde a v5.55).</li></ul></details>' +
     s1ActionsHtml([["Ver nas builds", "build:yumia", true], ["Presets S1", "presets:Temporada 1"]]) + '</div>' +
-    '</div>';
+    '</div></details>';
 }
 function s1BuildPanelHtml(h){
   var b = S1_BUILD_BY_HUNTER[h.id];
@@ -16393,86 +16611,96 @@ function s1BuildPanelHtml(h){
     : '<li>Sem arma/armadura R15 publicada para ' + esc(h.name) + ' nas fontes lidas (só Yumia, Midori, Pepper, Keres, Freya e Rhodes têm build S1 publicada).</li>' +
       '<li><b>Base S1:</b> o par Radiant Rath Heart Helm V + Mail V é base quase universal; de 31 dez o conjunto Apex (Mad King\'s + Cruel Helm) vira o topo para quase todos.</li>';
   return '<div class="panel s1-panel" id="s1-build-panel">' +
-    '<div class="evhead"><h3>Temporada 1 — ' + esc(h.name) + '</h3><span class="evstatus">S1</span></div>' +
-    '<ul class="noteslist">' + main +
-    '<li><b>Etapas:</b> R15 no dia 1 (exige Wyvern Gem de Dodogama, Lavasioth ou Zinogre) · Apex de 31 dez · R16 em 10 jan · R17 em 21 jan. Raridades 15–17 só na temporada.</li>' +
-    '<li><b>Visagens S1:</b> ' + esc(vis) + '. Ink of Combat 2 peças: Afinidade +5%. Núcleos com dano publicado (v5.55): ' + esc(visageDamageCoresText()) + '; ' + esc(visageNoDamageCoresText()) + '.</li>' +
-    '<li><b>Balanceamento S1:</b> ' + esc(bal) + ' Sem valores novos publicados, os coeficientes do motor não mudaram — só os efeitos expirados da Temporada 0 saíram.</li>' +
-    '<li><b>Synergy</b> (talento de temporada): +1,6% de dano por stack, até 12 stacks — fora do número do painel, sem dado de stacks médios numa caçada real.</li>' +
-    '<li>As 51 peças R15–17 estão no catálogo de referência da aba Temporada e, desde a v5.55, dentro do Solver com as skills publicadas (49 equipáveis; defesa R15–17 sem dado, vale a de R14 onde publicada). Nenhuma ótima trocou de peças — o número mudou pela visagem.</li></ul>' +
-    s1ActionsHtml([["Presets S1", "presets:Temporada 1", true], ["Time S1", "time"], ["Yumia (nova)", "build:yumia"], ["Temporada", "season"]]) +
-    '<p class="xsub">Fontes: ' + (b ? '<a href="https://mhobuilds.com/hunters/' + esc(h.id) + '/season-1/" target="_blank" rel="noopener">MHOBuilds — ' + esc(h.name) + ' S1</a> (previsão pré-lançamento) · ' : '') +
-    '<a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a></p></div>';
+    '<div class="evhead"><h3>Temporada 1 · ' + esc(h.name) + '</h3><span class="evstatus">S1</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Destaques S1 para ' + esc(h.name) + ': arma R15, visagem e balanceamento.</p>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist">' + main +
+    '<li><b>Etapas:</b> R15 no dia 1 (exige Wyvern Gem) · Apex de 31 dez · R16 em 10 jan · R17 em 21 jan.</li>' +
+    '<li><b>Visagens S1:</b> ' + esc(vis) + '. Ink of Combat 2 peças: Afinidade +5%. Núcleos com dano publicado: ' + esc(visageDamageCoresText()) + '; ' + esc(visageNoDamageCoresText()) + '.</li>' +
+    '<li><b>Balanceamento S1:</b> ' + esc(bal) + ' Coeficientes do motor não mudaram (só efeitos S0 saíram).</li>' +
+    '<li><b>Synergy:</b> +1,6% de dano por stack, até 12 stacks (fora do número do painel).</li>' +
+    '<li>51 peças R15–17 no Solver (49 equipáveis; defesa R15–17 sem dado).</li></ul>' +
+    '<p class="xsub">Fontes: ' + (b ? '<a href="https://mhobuilds.com/hunters/' + esc(h.id) + '/season-1/" target="_blank" rel="noopener">MHOBuilds — ' + esc(h.name) + ' S1</a> · ' : '') +
+    '<a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a></p></details>' +
+    s1ActionsHtml([["Presets S1", "presets:Temporada 1", true], ["Time S1", "time"], ["Yumia (nova)", "build:yumia"], ["Temporada", "season"]]) + '</div>';
 }
 function s1EmptyBuildHtml(){
-  return '<div class="panel s1-panel"><div class="evhead"><h3>Builds novas da Temporada 1</h3><span class="evstatus">Novo</span></div>' +
-    '<p class="xsub" style="margin:0 0 8px;"><b>Yumia</b> (Serralâmina · Dragão · Assalto) já tem duas builds publicadas que divergem — GameWith × MHOBuilds — sem número de dano em nenhum site. Midori, Pepper, Keres, Freya e Rhodes têm arma R15 e base de armadura S1 publicadas; o painel de cada caçador mostra a dele.</p>' +
+  return '<div class="panel s1-panel"><div class="evhead"><h3>Builds da Temporada 1</h3><span class="evstatus">Novo</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Yumia chegou na S1; 6 caçadores têm peças R15 listadas.</p>' +
     s1ActionsHtml([["Build da Yumia", "build:yumia", true], ["Presets S1", "presets:Temporada 1"], ["Vitrana (22 jan)", "build:vitrana"]]) + '</div>';
 }
 function s1YumiaPageHtml(){
   var y = hunterById("yumia"), pb = (y && y.publishedBuild) || {};
-  return '<div class="panel s1-panel" id="s1-yumia-guide"><div class="evhead"><h3>Temporada 1 — Yumia</h3><span class="evstatus">Nova · 17ª</span></div>' +
-    '<p class="xsub" style="margin:0 0 8px;">Banner <b>Blight of Thorns</b> de 24/12/2026 a 22/01/2027; não entra no recrutamento padrão depois. Teste <b>Flor das Ruínas</b> até 07 jan, com todos os Insights liberados (recompensas: Rutacoin ×750, Resonance Crystal, gesto Help!, Dragoncursed Engraved Gem).</p>' +
-    '<p class="xsub" style="margin:0 0 8px;"><b>Dano: sem número publicado</b> — O GameWith (lido em 28/12) traz a build completa, sem DPS. ' + esc(pb.noSolverReason || "") + ' Pendente de verificação ao vivo: o Combo DPS do HunterCard é a rota para conferir um número com a build dela — só entra número que ele mostre. Retrato: arte oficial da Garena.</p>' +
+  return '<div class="panel s1-panel" id="s1-yumia-guide"><div class="evhead"><h3>Yumia (S1)</h3><span class="evstatus">Nova · 17ª</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Banner até 22 jan. Build sem dano publicado.</p>' +
+    '<details class="season-note"><summary>Ver detalhes</summary>' +
+    '<p class="xsub" style="margin:0 0 8px;">Banner <b>Blight of Thorns</b> de 24/12/2026 a 22/01/2027. Teste <b>Flor das Ruínas</b> até 07 jan (recompensas: Rutacoin ×750, Resonance Crystal, gesto Help!, Dragoncursed Engraved Gem).</p>' +
+    '<p class="xsub" style="margin:0;"><b>Dano: sem número publicado.</b> ' + esc(pb.noSolverReason || "") + ' Rota pendente: Combo DPS do HunterCard.</p></details>' +
     s1ActionsHtml([["Presets da Yumia", "presets:Yumia", true], ["Time com a Yumia", "time"], ["Calendário", "season"]]) + '</div>' +
     '<div class="evgrid" style="margin-top:14px;">' +
-    '<div class="panel"><div class="evhead"><h3>Melhor build — GameWith</h3><span class="evstatus">Contra não-Radiantes</span></div><ul class="noteslist">' +
+    '<div class="panel"><div class="evhead"><h3>Build GameWith</h3><span class="evstatus">Contra não-Radiantes</span></div>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist">' +
     '<li><b>Arma:</b> Radiant Hate\'s Undying Flame VI — Ataque 944 · Dragão 472 · Afinidade 6% · fio Azul.</li>' +
     '<li><b>Armadura:</b> Radiant Rath Heart Helm VI · Radiant Rath Heart Mail VI · Rath Heart Braces VI · Rath Heart Coil VI · Radiant Rath Heart Greaves VI.</li>' +
     '<li><b>Skills:</b> Pink Rathian\'s Rampage (conjunto) · Capacity Boost Nv7 · Unshaken Resolve Nv3 · Critical Element Nv3 · Recovery Booster Nv2 · Grace Under Pressure Nv2 · Health Boost Nv1 · Insight Nv1 · Hunting Instinct Nv1.</li>' +
-    '<li><b>Visagens:</b> núcleo Black Diablos (+7% Dragão) · Ink of Dragon 4p (+24% Dragão por 60 s após Ultimate) · Ink of Combat 2p (Afinidade +5%) · Ink of Resonance 2p (Afinidade +5%) · Ink of Guidance/Grace/Protection 2p (carga de Ultimate +5%).</li>' +
-    '<li><b>Time:</b> Yumia + Keres (ressonância elemental) + Freya (debuff/supressão) + Stylia (suporte). Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. <b>Parceiro: Thornwind.</b></li>' +
-    '<li><b>R15:</b> Rath Heart Braces VI e Radiant Rath Heart Greaves VI em R15 destravam skill S1 em cada — ao quebrar uma parte, aliados ganham carga de Ultimate.</li></ul>' +
-    '<p class="xsub">Fonte: <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a></p></div>' +
-    '<div class="panel"><div class="evhead"><h3>Melhor build — MHOBuilds</h3><span class="evstatus archived">Previsão pré-lançamento</span></div><ul class="noteslist">' +
-    '<li><b>Dia 1 (24 dez):</b> arma Radiant Diablos Tyrannis R15 (Ataque 1.224 · Dragão 612); armadura Radiant Rath Heart Helm V · Mail V · Hornetaur Vambraces · Diablos Nero Coil VI · Bone Greaves (tudo R15).</li>' +
-    '<li><b>Visagens:</b> Unyielding Destroyer 3 + Ink of Combat 2 · núcleo Zinogre (de 27 dez: núcleo Azure Rathalos).</li>' +
-    '<li><b>De 31 dez (Apex):</b> Haunted Roncevaux - Accursed (Dragão) R15; Cruel Helm VI, Diablos Mail, Hornetaur Vambraces, Mad King\'s Blasphemy VI, Mad King\'s Conquest VI; núcleo Umbral Ruger Aidal. R16 em 10 jan, R17 em 21 jan.</li>' +
-    '<li><b>Alternativa</b> (eso-ui/annedehaas): Dragon Damage Up 7 (+50 Ataque Dragão, +28% dano Dragão, 70% contra Radiantes); arma intermediária Resplendent Montauban (Dragão) R11 (656/328).</li>' +
+    '<li><b>Visagens:</b> núcleo Black Diablos (+7% Dragão) · Ink of Dragon 4p · Ink of Combat 2p · Ink of Resonance 2p · Ink of Guidance/Grace/Protection 2p.</li>' +
+    '<li><b>Time:</b> Yumia + Keres + Freya + Stylia. Parceiro: Thornwind.</li>' +
+    '<li><b>R15:</b> Rath Heart Braces VI e Radiant Rath Heart Greaves VI em R15 destravam skill S1.</li></ul>' +
+    '<p class="xsub">Fonte: <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a></p></details></div>' +
+    '<div class="panel"><div class="evhead"><h3>Build MHOBuilds</h3><span class="evstatus archived">Previsão</span></div>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist">' +
+    '<li><b>Dia 1 (24 dez):</b> Radiant Diablos Tyrannis R15 (1.224 / 612); Radiant Rath Heart Helm V · Mail V · Hornetaur Vambraces · Diablos Nero Coil VI · Bone Greaves.</li>' +
+    '<li><b>Visagens:</b> Unyielding Destroyer 3 + Ink of Combat 2 · núcleo Zinogre (27 dez: Azure Rathalos).</li>' +
+    '<li><b>De 31 dez (Apex):</b> Haunted Roncevaux - Accursed (Dragão) R15; Cruel Helm VI, Diablos Mail, Hornetaur Vambraces, Mad King\'s Blasphemy VI, Mad King\'s Conquest VI; núcleo Umbral Ruger Aidal.</li>' +
+    '<li><b>Alternativa</b> (eso-ui/annedehaas): Dragon Damage Up 7; arma Resplendent Montauban R11 (656/328).</li>' +
     '<li><b>Arma:</b> ' + esc(pb.weaponNote || "") + '</li></ul>' +
-    '<p class="xsub">Fonte: <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhohub.com/adventurers/yumia/" target="_blank" rel="noopener">MHO Hub — Yumia</a></p></div></div>' +
+    '<p class="xsub">Fontes: <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhohub.com/adventurers/yumia/" target="_blank" rel="noopener">MHO Hub — Yumia</a></p></details></div></div>' +
     '<div class="evgrid" style="margin-top:14px;">' +
-    '<div class="panel"><div class="evhead"><h3>Kit e Insights</h3><span class="evstatus">Novo</span></div><ul class="noteslist">' +
-    '<li>Modo Espada acumula Energia da Espada → Skill 2 carrega frascos (Frenzy Phials) → Skill 3 entra no Modo Espada &amp; Escudo (ataques não ricocheteiam).</li>' +
-    '<li>Ultimate <b>Crushing Burial</b> → Modo Crítico/Machado por 30 s com 6 Ruin Phials; Skill 3 <b>Critical Burst</b> é o golpe principal; parry com Skill 1 (<b>Blackthorn Repulsion</b>) dá 3 Ruin Phials; Ultimate de novo = <b>Eviscerating Whirl</b>.</li>' +
-    '<li>Traço: parry/bloqueio/Perfect Evade no Modo Crítico +17% de dano de skill, até 3× (51%). Passiva Dragão: cada 1% de bônus de dano Dragão dá +0,2% de dano (máx. 22,5%).</li>' +
-    '<li>Insights: top pick <b>No Way, Ever</b>; também <b>Energy Refill</b>; 2 dupes recomendados.</li>' +
-    '<li><b>Synergy:</b> no Modo Crítico ela gasta as stacks do esquadrão: +6% de dano por stack até o fim do modo.</li></ul></div>' +
-    '<div class="panel"><div class="evhead"><h3>Farm e visuais dela</h3><span class="evstatus">S1</span></div><ul class="noteslist">' +
-    '<li><b>Wyvern Gem</b> (Dodogama, Lavasioth ou Zinogre) para o R15 · <b>Cerulean Light Coins</b> na Season Shop.</li>' +
-    '<li><b>Thornwind grátis</b> até 21 jan: gastar frascos dá +25% de dano Dragão por 10 s.</li>' +
-    '<li>Camadas: <b>Pluma Sagrada</b> (exclusiva, Wish “Spirit\'s Judgment” até 22 jan) · Verdict\'s Mantle (Serralâmina em camadas) · Véu Celestial de Pluma Gélida (temporada, 5 cores).</li>' +
-    '<li>Monstros fracos contra Dragão: Uragaan, Rathalos Lazúli, Ruger Aidal Umbral, Radiant Dodogama, Radiant Azure Rathalos.</li></ul>' +
+    '<div class="panel"><div class="evhead"><h3>Kit e Insights</h3><span class="evstatus">Novo</span></div>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist">' +
+    '<li>Modo Espada acumula Energia → Skill 2 carrega frascos → Skill 3 entra no Modo Espada &amp; Escudo.</li>' +
+    '<li>Ultimate <b>Crushing Burial</b> → Modo Crítico/Machado por 30 s; Skill 3 <b>Critical Burst</b> é o golpe principal; parry com Skill 1 dá 3 Ruin Phials.</li>' +
+    '<li>Traço: parry/bloqueio/Perfect Evade no Modo Crítico +17% dano de skill, até 3× (51%). Passiva Dragão: +0,2% por 1% de bônus Dragão (máx. 22,5%).</li>' +
+    '<li>Insights: top pick <b>No Way, Ever</b>; também <b>Energy Refill</b>.</li>' +
+    '<li><b>Synergy:</b> no Modo Crítico gasta stacks do esquadrão (+6% por stack).</li></ul></details></div>' +
+    '<div class="panel"><div class="evhead"><h3>Farm e visuais</h3><span class="evstatus">S1</span></div>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist">' +
+    '<li><b>Wyvern Gem</b> para R15 · <b>Cerulean Light Coins</b> na Season Shop.</li>' +
+    '<li><b>Thornwind grátis</b> até 21 jan: +25% de dano Dragão por 10 s ao gastar frascos.</li>' +
+    '<li>Camadas: <b>Pluma Sagrada</b> (até 22 jan) · Verdict\'s Mantle · Véu Celestial de Pluma Gélida.</li>' +
+    '<li>Fracos contra Dragão: Uragaan, Rathalos Lazúli, Ruger Aidal Umbral, Radiant Dodogama, Radiant Azure Rathalos.</li></ul></details>' +
     s1ActionsHtml([["Resolver contra Rathalos Lazúli", "solver:Rathalos Lazúli"], ["Monstros no Time", "time"]]) + '</div></div>';
 }
 function s1VitranaPageHtml(){
-  return '<div class="panel s1-panel"><div class="evhead"><h3>Vitrana — Lança · Gelo · Assalto · SSR</h3><span class="evstatus">22 jan</span></div>' +
-    '<p class="xsub" style="margin:0 0 8px;">Chega <b>22 jan, 00h</b> (São Paulo), banner “Frostwind Oath” até 18 fev, 16h59; evento “Oath of Nature”; revelada no jogo em 15 jan; sorteio de visual “Sacred Wings of Purification”. Armadura inspirada em Kushala Daora. <b>Sem build publicada</b> — o MHOBuilds só adiciona quando ela puder ser jogada; nada aqui é build inventada.</p>' +
-    '<ul class="noteslist"><li>Gale Gauge (0–100): em 100 entra em Gale Shroud (skills aéreas mais fortes, libera Storm Overlord).</li>' +
-    '<li>Skill 1 Gale Charge · Skill 2 Soaring Steps/Skyward Surge/Frostwind Spiral · Skill 3 Steel Cross Slash/Diving Onslaught/Storm Overlord · Ultimate Hurricane (cooldown 30 s) · Co-op Twin Dragon Assault.</li>' +
-    '<li>Passiva Nv50: Afinidade dá bônus de dano · Nv80: Dano Crítico Elemental dá bônus · especialização Gelo: cada 1% de Afinidade dá +0,25% de dano.</li>' +
-    '<li>Enquanto ela não chega, Gelo no time é Stylia e Rhodes — Zinogre, Ruger Aidal Umbral e Radiant Lavasioth são fracos contra Gelo.</li></ul>' +
-    s1ActionsHtml([["Build da Rhodes (Gelo)", "hunter:rhodes", true], ["Calendário", "season"], ["Yumia (nova)", "build:yumia"]]) +
-    '<p class="xsub">Fontes: <a href="https://mhobuilds.com/season-1/vitrana/" target="_blank" rel="noopener">MHOBuilds — Vitrana</a> · <a href="https://mhohub.com/adventurers/vitrana/" target="_blank" rel="noopener">MHO Hub — Vitrana</a></p></div>';
+  return '<div class="panel s1-panel"><div class="evhead"><h3>Vitrana (Gelo · Lança)</h3><span class="evstatus">22 jan</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Chega em 22 jan. Sem build publicada ainda.</p>' +
+    '<details class="season-note"><summary>Ver detalhes</summary>' +
+    '<p class="xsub" style="margin:0 0 8px;">Banner “Frostwind Oath” até 18 fev, 16h59; evento “Oath of Nature”. Armadura inspirada em Kushala Daora.</p>' +
+    '<ul class="noteslist"><li>Gale Gauge (0–100): em 100 entra em Gale Shroud (skills aéreas mais fortes).</li>' +
+    '<li>Skill 1 Gale Charge · Skill 2 Soaring Steps/Skyward Surge/Frostwind Spiral · Skill 3 Steel Cross Slash/Diving Onslaught/Storm Overlord · Ultimate Hurricane (30 s).</li>' +
+    '<li>Passiva Nv50: Afinidade dá bônus de dano · Nv80: Dano Crítico Elemental dá bônus.</li>' +
+    '<li>Enquanto ela não chega, Gelo no time é Stylia e Rhodes.</li></ul>' +
+    '<p class="xsub">Fontes: <a href="https://mhobuilds.com/season-1/vitrana/" target="_blank" rel="noopener">MHOBuilds — Vitrana</a> · <a href="https://mhohub.com/adventurers/vitrana/" target="_blank" rel="noopener">MHO Hub — Vitrana</a></p></details>' +
+    s1ActionsHtml([["Build da Rhodes (Gelo)", "hunter:rhodes", true], ["Calendário", "season"], ["Yumia (nova)", "build:yumia"]]) + '</div>';
 }
 function s1RenderTeam(){
   var host = document.getElementById("s1-team");
   if(!host || host.dataset.done) return;
   host.dataset.done = "1";
   host.innerHTML =
-    '<h3 class="group-title">Temporada 1 no time</h3>' +
+    '<details class="fold s1-team-fold"><summary>Temporada 1 no time e monstros novos</summary>' +
     '<div class="evgrid">' +
-    '<div class="panel"><div class="evhead"><h3>Time recomendado com a Yumia</h3><span class="evstatus">GameWith</span> <span class="pr-badge warn">Fora do cálculo numérico</span> <button type="button" class="help-btn" data-pop="team-yumia" aria-label="Por que fora do cálculo numérico">?</button></div>' +
-    '<ul class="noteslist"><li><b>Yumia</b> (principal, Serralâmina · Dragão) + <b>Keres</b> (ressonância elemental) + <b>Freya</b> (debuff/supressão) + <b>Stylia</b> (suporte).</li>' +
-    '<li>Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. <b>Parceiro: Thornwind</b> (grátis até 21 jan; +25% dano Dragão por 10 s ao gastar frascos). <span class="pr-badge warn">Bônus não publicado</span> <button type="button" class="help-btn" data-pop="team-thornwind" aria-label="Por que o bônus não foi publicado">?</button></li>' +
-    '<li>Sem dano publicado da Yumia, este time não entra no cálculo de esquadrão acima — é a recomendação publicada, não um número do painel.</li>' +
-    '<li><b>Synergy:</b> 1 stack quando uma Squadmate Skill dispara, 2 quando uma Co-op Skill acerta, até 12 stacks de +1,6% de dano. A Yumia gasta as stacks no Modo Crítico (+6% por stack).</li>' +
-    '<li><b>Cristalização:</b> parte quebrada cristaliza e sofre bem menos dano; ataque efetivo na parte suprime o cristal e amolece a parte.</li>' +
-    '<li>Patch no time: Pepper Ultimate sem dano (só supressão); Freya/Luxheart Insights disparam Pink Rathian + Ink of Combat 4p; Ultimate dos Palicos de Assalto mais forte.</li></ul>' +
+    '<div class="panel"><div class="evhead"><h3>Time com Yumia</h3><span class="evstatus">Referência</span> <button type="button" class="help-btn" data-pop="team-yumia" aria-label="Por que fora do cálculo numérico">?</button></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Yumia, Keres, Freya e Stylia (parceiro: Thornwind).</p>' +
+    '<details class="season-note"><summary>Ver detalhes</summary><ul class="noteslist">' +
+    '<li>Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. <b>Parceiro: Thornwind</b> (grátis até 21 jan; +25% dano Dragão por 10 s ao gastar frascos). <button type="button" class="help-btn" data-pop="team-thornwind" aria-label="Por que o bônus não foi publicado">?</button></li>' +
+    '<li>Sem dano publicado da Yumia, este time não entra no cálculo acima.</li>' +
+    '<li><b>Synergy:</b> até 12 stacks de +1,6% de dano; Yumia gasta no Modo Crítico (+6% por stack).</li>' +
+    '<li><b>Cristalização:</b> ataque efetivo na parte quebrada suprime o cristal e amolece a parte.</li>' +
+    '<li>Patch: Pepper Ultimate sem dano (só supressão); Palicos de Assalto com Ultimate mais forte.</li></ul></details>' +
     s1ActionsHtml([["Build da Yumia", "build:yumia", true], ["Keres", "hunter:keres"], ["Freya", "hunter:freya"], ["Stylia", "hunter:stylia"]]) + '</div>' +
-    '<div class="panel"><div class="evhead"><h3>Monstros novos — quem levar</h3><span class="evstatus">Lago de Magma</span></div>' +
-    '<p class="xsub" style="margin:0 0 8px;">Fraquezas do calendário S1 (MHOBuilds). “Resolver contra” preenche o monstro e a fraqueza no Solver da aba Build.</p>' +
-    '<div class="s1-monsters">' + s1MonsterRowsHtml(true) + '</div></div></div>';
+    '<div class="panel"><div class="evhead"><h3>Monstros novos</h3><span class="evstatus">Lago de Magma</span></div>' +
+    '<p class="xsub" style="margin:0 0 8px;">Toque em um monstro para ajustar o Solver.</p>' +
+    '<div class="s1-monsters">' + s1MonsterRowsHtml(true) + '</div></div></div></details>';
 }
 function s1PresetFiltered(){
   var qEl = document.getElementById("prc-search"), hEl = document.getElementById("prc-hunter"), oEl = document.getElementById("prc-origin");
@@ -16500,14 +16728,14 @@ function s1RenderPresets(){
   if(typeof PresetsCentral !== "undefined" && PresetsCentral.season && PresetsCentral.season() !== "all" && PresetsCentral.season() !== "s1"){ host.innerHTML = ""; return; }
   var list = s1PresetFiltered();
   if(!list.length){ host.innerHTML = ""; return; }
-  host.innerHTML = '<h3 class="group-title" style="margin-top:6px;">Builds novas da Temporada 1 <span class="sum-count">(' + list.length + ')</span></h3>' +
-    '<p class="xsub" style="margin:0 0 10px;">Armaduras R15–17 e armas novas como publicadas (nomes em inglês; pt-BR sem dado). As 51 peças estão no catálogo de referência da aba Temporada e, desde a v5.55, no Solver com as skills publicadas (defesa R15–17 sem dado); estes presets abrem na aba Build. MHOBuilds = previsão pré-lançamento; sem dano publicado em nenhuma.</p>' +
+  host.innerHTML = '<h3 class="group-title" style="margin-top:6px;">Builds da Temporada 1 <span class="sum-count">(' + list.length + ')</span></h3>' +
+    '<p class="xsub" style="margin:0 0 10px;">Builds S1 com peças R15–17 (sem dano publicado).</p>' +
     '<div class="pr-list">' + list.map(function(p){
       return '<div class="pr-item s1-pr-item"><div class="pr-head"><span class="pr-name">' + esc(p.name) + '</span>' +
-        '<span class="pr-badge">' + esc(p.hunterName) + '</span><span class="pr-badge">' + esc(p.origin) + '</span>' +
-        '<span class="pr-badge">Temporada 1</span>' + s1PresetSealsHtml(p) + '</div>' +
+        '<span class="pr-submeta">' + esc(p.hunterName) + ' · ' + esc(p.origin) + ' · S1</span>' +
+        s1PresetSealsHtml(p) + '</div>' +
         '<div class="pr-meta">' + esc(p.weapon) + ' · Parceiro: ' + esc(p.buddy) + ' · ' + esc(presetVisageText(p)) + '</div>' +
-        '<div class="pr-actions"><button type="button" class="btn-primary" data-s1-go="' + esc(s1PresetGo(p)) + '">' + (p.hunterId === "yumia" ? "Ver guia S1" : "Ver na aba Build") + '</button></div>' +
+        '<div class="pr-actions"><button type="button" class="btn-soft" data-s1-go="' + esc(s1PresetGo(p)) + '">' + (p.hunterId === "yumia" ? "Ver guia S1" : "Abrir na Build") + '</button></div>' +
         '<details class="pr-more"><summary>Peças e detalhes</summary><div class="pr-note">' + esc(p.note) + '</div>' +
         '<ul class="pr-pieces">' + p.pieces.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join("") + '</ul></details></div>';
     }).join("") + '</div>';
@@ -16878,7 +17106,7 @@ function svSyncDirty(){
   if(badge) badge.hidden = !dirty;
   if(dirty){
     var st = document.getElementById('sv-status');
-    if(st && !running) st.innerHTML = 'Build desatualizada<span class="sv-status-sub">Os parâmetros mudaram desde o último cálculo.</span>';
+    if(st && !running) st.innerHTML = 'Build desatualizada<span class="sv-status-sub">Ajustes mudaram.</span>';
   }
 }
 function svSyncPoolState(){
@@ -16897,21 +17125,21 @@ var SV_POPOVERS = {
   monster: { title: 'Ajuste automático de matchup', body: 'Usa as fraquezas publicadas da Temporada 1 para definir fraqueza ★3, modo e razão físico/elemental. A razão é uma hipótese do painel, pois não há tabela oficial de hitzone.' },
   window: { title: 'Pool por onda da Temporada 1', body: 'Limita o Solver às peças disponíveis na etapa escolhida. As datas de R16 e R17 divergem entre MHOBuilds (fim de janeiro) e fontes anteriores (10, 17 e 21 jan).' },
   apex: { title: 'Sem bônus da Temporada 0', body: 'Atualiza apenas os status base da arma no cálculo. A Maestria Apex da Temporada 0 expirou e entra como ×1 (0%) na Temporada 1.' },
-  uptime: { title: 'Uptime por gatilho (hipótese)', body: 'Solo e Coop ponderam cada skill pelo tempo ativo provável: Contra e Defesa Ofensiva caem em 4p; Energização zera ao esquivar, correr ou bloquear; Impecável depende de escudo ou cura; Frenesi Radiante exige Determinação Inabalável Lv3. O bônus de 10 s do Parceiro entra em 70% (Solo) e 50% (Coop). Skills de gatilho multiplicam só sua fração da rotação (Damage Share). Golpe Perfurante (Luka) e Disparo Potente Energizado (Madelyn) entram quase integrais. No Pico, o ótimo realista aparece ao lado.' },
-  bento: { title: 'Por que o padrão é 0%', body: 'Buff condicional de 30 s ao comer em combate (Lv7: +31% de dano e +50 Elemental). Como o uptime real costuma ser baixo e incerto, começa desligado. O valor escolhido entra de forma proporcional e recalcula builds e time. Ryunosuke ativa com as próprias skills e tende a ter uptime maior.' },
+  uptime: { title: 'Uptime por gatilho', body: 'Solo e Coop estimam quanto tempo cada skill fica ativa. No Pico, todas ficam no máximo.' },
+  bento: { title: 'Por que o padrão é 0%', body: 'Buff de 30 s ao comer em combate (+31% dano, +50 Elemental no Lv7). Começa em 0% porque o tempo ativo varia.' },
   extaff: { title: 'Fontes e teto', body: 'Exemplos: Haze (+15%) e Arkaya (+10%). O cálculo limita a afinidade total em 100%. A Tinta do Combate 2p (+5%) já entra na visagem de papel; o efeito 4p diverge entre fontes e fica fora.' },
   keepsake: { title: 'Teto das passivas', body: 'O nível 50 multiplica o teto das passivas por 0,4 (ex.: Ouyang cai de 22,5% para 9%).' },
   peprofile: { title: 'Proporção de dano', body: 'Sem tabela oficial de HZV/MV, o painel testa três hipóteses: 1:1 equilibrado, 2:1 físico ou 1:2 elemental contra fraqueza ★3.' },
   beads: { title: 'Encaixe na conta', body: 'Soma os níveis direto na build e libera slots de armadura. Exemplo: fechar Mais Dano Elemental Lv7 (+70% vs Radiante) usando 1 peça a menos.' },
-  origins: { title: 'Como funcionam as origens', body: 'Origens aceitas: Painel, Game8, GameWith e MHOBuilds (best-builds, dez/2026). MHODB entra só para checagem de atualização, nunca como origem de preset, dano ou skill. Os presets registrados são da Temporada 0, mas a visagem citada já é a da Temporada 1 e o dano é recalculado pelas regras da Temporada 1 — Maestria Apex, Tempest/Tormenta e núcleo Kushala valem 0%. Exceções: Raio não tem núcleo de dano S1 publicado (visagem expirada, sem substituto); Game8 não traz build da Yumia e nenhum site publicou dano dela. Builds S1 (Yumia, Midori, Pepper, Keres, Freya e Rhodes) ficam ordenadas no topo.' },
+  origins: { title: 'Como funcionam as origens', body: 'Inclui Painel, Game8, GameWith e MHOBuilds (dez/2026). Tudo recalculado com as regras da S1; builds S1 ficam no topo.' },
   'visage-expired': { title: 'Visagem expirada (Raio)', body: 'Sem núcleo de dano S1 publicado para Raio — a visagem citada é a melhor disponível, sem substituto publicado.' },
   'preset-nodmg': { title: 'Sem dano publicado', body: 'Nenhum site publicou dano desta build — fora do Solver até sair número publicado ou modelo do kit.' },
-  'team-criterion': { title: 'Critério do time', body: 'Harmonia soma sinergias e buffs de grupo ao dano dos 4 caçadores (com o parceiro compatível de cada classe). Ótimas individuais escolhe o maior dano solo de cada slot sem considerar interação entre eles.' },
+  'team-criterion': { title: 'Critério do time', body: 'Harmonia soma sinergias e buffs de grupo ao dano dos 4 caçadores (com o parceiro compatível de cada classe). Dano solo escolhe o maior dano individual de cada slot.' },
   'team-synergies': { title: 'Sinergias ativas', body: 'Cada bônus tem origem na tabela abaixo: uptime do Fã de Marmita, afinidade externa do time (Haze e Arkaya) e a condição do parceiro de cada classe. Valores sem rota publicada não entram na conta.' },
   'team-balanced': { title: 'Alternativa equilibrada', body: 'Sugere uma variação com maior cobertura elemental ou consistência quando o melhor time concentra muitos recursos ou depende de um único elemento.' },
   'team-yumia': { title: 'Fora do cálculo numérico', body: 'Sem rota de Combo DPS publicada. Exibindo referência da Temporada 1 (GameWith: Keres, Freya, Stylia + Thornwind).' },
   'team-thornwind': { title: 'Bônus não publicado', body: 'Efeito conhecido: +25% de dano Dragão por 10 s ao gastar frascos de Serralâmina. Valores de esquadrão ainda não entraram na conta.' },
-  overcap: { title: 'O que é desperdício', body: 'O painel tira cada habilidade da build e recalcula o dano com o motor: se o dano não muda, o nível não paga nada neste cenário (gatilho bloqueado, modo errado, trio HP com valor maior, ou afinidade acima de 100%). O teto de afinidade é 100% e as curvas são as do motor — nada é inventado.' },
+  overcap: { title: 'O que é desperdício', body: 'Mostra skills que não mudam o dano neste cenário (ex.: afinidade acima de 100% ou gatilho inativo).' },
   upgrades: { title: 'Como o teste funciona', body: 'Troca 1 peça por vez pelo pool canônico, com a mesma avaliação do Solver, e ordena pelo ganho de dano. Slots travados no Solver não são testados. A build ótima do Painel não tem troca positiva — nesse caso o teste confirma que ela já é a melhor.' }
 };
 function svTogglePopover(btn){
@@ -17580,7 +17808,7 @@ function renderImprove(r){
         '<span><b>+' + c.gain.toFixed(1).replace(".", ",") + '%</b> · ' + gainLabel(c.gain) + '</span></div>';
     }).join("") +
     '<p class="xsub">' + bpTxt + '</p>' +
-    '<div id="upg-box"><p class="xsub" style="margin:12px 0 8px;"><b>Próximos upgrades.</b> Troca 1 peça por vez pelo pool canônico, com a mesma avaliação do Solver, e mostra as 3 melhores. <button type="button" class="help-btn" data-pop="upgrades" aria-label="Como funciona o teste de upgrades">?</button></p>' +
+    '<div id="upg-box"><p class="xsub" style="margin:12px 0 8px;"><b>Melhores trocas de 1 peça:</b> <button type="button" class="help-btn" data-pop="upgrades" aria-label="Como funciona o teste de upgrades">?</button></p>' +
     '<button type="button" class="btn-soft upg-run" id="upg-run">Testar trocas de 1 peça</button>' +
     '<p class="xsub" id="upg-prog" role="status" aria-live="polite" style="margin:8px 0 0;"></p>' +
     '<div id="upg-list"></div></div>';
@@ -26292,6 +26520,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.91: Mais intuitivo e muito menos texto — textos curtos e diretos nas 5 abas, micro-labels em sentence-case, menos caixas aninhadas (aviso S1, sub-abas da Build e painéis da Temporada mais limpos), .evstatus discreto, escala tipográfica mais uniforme (13px/15px/18px), presets S1 sem excesso de badges nem botão primário repetido, s1-home/s1-team e explicações/fontes longas recolhidas em <details> (zero perda de dados) e remoção de </div> órfão em Caçadores.",
     "v5.90: Mais TypeScript e JavaScript modular — tsconfig.json estrito, package.json (scripts check/test), scripts/painel-check.ts (validador tipado de sintaxe, versão, assets, IDs, hooks, 32/32 BEST e SEEDS), scripts/mho-ui-utils.mjs + mho-ui-utils.test.mjs (node --test) e tipos aditivos de UI/Solver em assets/types.ts; index.html permanece 100% autocontido.",
     "v5.89: Tudo interligado e mais inteligente — Time auto-carrega caçador ativo da Build, link Ver Build de <Caçador> → no Time, atalho contextual Filtrar presets de <Caçador> → em Presets, dica inteligente de 1 linha no Solver (overcap ou Montar Time →) e sinônimos EN/abreviações na busca global.",
     "v5.88: Menos caixas e texto mais leve — barras #season-head e #team-head abertas (sem caixa duplicada), ações do Time alinhadas na mesma linha à direita no desktop, acordes season-note e lista de monstros em linhas divisórias limpas, listas longas da Temporada recolhidas por padrão (1 clique ou Abrir notas) e botões secundários mais leves.",
