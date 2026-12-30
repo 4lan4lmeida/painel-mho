@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.85)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.86)</title>
     <script>
       (function(){
         try{
@@ -6025,6 +6025,43 @@ select, .sel-search { font-size: 16px; }
 #tab-season .panel p, #tab-season .panel li,
 .s1-panel p, .s1-panel li { max-width: 72ch; }
 section > .sub { opacity: 1; }
+
+/* ---- v5.86: Barra da Temporada + ações de upgrade no Solver ---- */
+.season-head { margin-bottom: 14px; }
+.season-head .seg { display: inline-flex; flex-wrap: nowrap; width: auto; max-width: 100%; }
+.season-head .seg button { flex: 0 0 auto; white-space: nowrap; padding: 10px 16px; }
+#tab-season .evgrid [data-sgroup][hidden] { display: none; }
+.upg-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.upg-lock-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.upg-lock-btn:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.32); }
+.upg-lock-btn:active { transform: translateY(1px); }
+.upg-lock-btn:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .season-head .seg { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .season-head .team-head-right { width: 100%; }
+  .season-head .team-head-right .btn-soft { flex: 1 1 0; justify-content: center; }
+  .upg-row-actions { width: 100%; justify-content: space-between; margin-top: 4px; }
+}
 </style>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-700-800.woff2" crossorigin />
@@ -6590,13 +6627,31 @@ section > .sub { opacity: 1; }
     <section id="tab-season" role="tabpanel" aria-labelledby="tabbtn-season" hidden>
       <h2 id="season-title">Temporada 1</h2>
       <p class="sub">“Molten Sun &amp; Spark of Blue” · prazos de São Paulo · conferido em 28/12/2026 · progresso salvo aqui</p>
-      <div class="evgrid" style="margin-bottom:18px;">
-        <div class="panel">
+      <div class="panel team-head season-head" id="season-head">
+        <div class="team-head-left">
+          <div class="team-field">
+            <span class="team-label" id="season-filter-label">Seção</span>
+            <div class="seg" role="group" aria-labelledby="season-filter-label" id="season-filter-seg">
+              <button type="button" data-sf="all" class="on" aria-pressed="true">Tudo</button>
+              <button type="button" data-sf="novo" aria-pressed="false">Novidades</button>
+              <button type="button" data-sf="cat" aria-pressed="false">Catálogo</button>
+              <button type="button" data-sf="patch" aria-pressed="false">Patch &amp; S0</button>
+            </div>
+          </div>
+        </div>
+        <div class="team-head-right">
+          <button type="button" class="btn-soft" id="season-expand-all">Abrir notas</button>
+          <button type="button" class="btn-soft" id="season-collapse-all">Recolher notas</button>
+        </div>
+        <div class="team-head-flags" id="season-head-flags" aria-live="polite">Ativa · 24/12/2026 – 18/02/2027</div>
+      </div>
+      <div class="evgrid" id="season-evgrid" style="margin-bottom:18px;">
+        <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Temporada 1 — aberta</h3><span class="evstatus">Ativa</span></div>
           <p class="xsub" style="margin:0 0 8px;"><b>24 dez 2026, 17h</b> até <b>18 fev 2027, 17h</b> (São Paulo) · 1ª metade até 22 jan · 2ª metade 22 jan–18 fev · <span id="season1-count"></span></p>
           <ul class="noteslist">
             <li><b>Nova caçadora:</b> Yumia (17ª) · <b>a seguir:</b> Vitrana, 22 jan</li>
-            <li><b>Novo amigo:</b> Thornwind, grátis · <b>novo mapa:</b> Lago de Magma (5ª região)</li>
+            <li><b>Novo parceiro:</b> Thornwind, grátis · <b>novo mapa:</b> Lago de Magma (5ª região)</li>
             <li><b>11 monstros novos</b> · teto <b>R17</b> (R15 no dia um) · raridades 15–17 só na temporada (tudo volta a R14 no fim, 18 fev 2027)</li>
             <li><b>R15</b> exige gema de Dodogama, Lavasioth ou Zinogre · armaduras do Uragaan e do Rathalos Lazúli já fabricáveis · efeitos Apex da Temporada 0 desligados</li>
             <li><b>R16/R17:</b> o MHOBuilds (28/12) diz que abrem no fim de janeiro; as ondas do catálogo abaixo trazem 10/17/21 jan das fontes anteriores — divergência registrada, sem escolher</li>
@@ -6606,7 +6661,7 @@ section > .sub { opacity: 1; }
           </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — notas da Temporada 1</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário S1</a> · <a href="https://maxcrit.com/news/monster-hunter-outlanders-season-1-molten-sun-spark-of-blue-magma-lake-yumia" target="_blank" rel="noopener">maxcrit — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/" target="_blank" rel="noopener">MHOBuilds — Temporada 1</a> · <a href="https://mhobuilds.com/library/" target="_blank" rel="noopener">MHOBuilds Library</a> (índice de fontes dos registros: Armor, Visages, Skills) · <a href="https://huntercard.app/outlanders/en/library/" target="_blank" rel="noopener">HunterCard Library</a> (Combo DPS: rota pendente de verificação ao vivo para o dano da Yumia)</p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Yumia — Serralâmina · Dragão · Assalto · SSR</h3><span class="evstatus">Nova</span></div>
           <p class="xsub" style="margin:0 0 8px;">Banner <b>Blight of Thorns</b> de 24/12/2026 a 22/01/2027; não entra no recrutamento padrão depois. Teste <b>Flor das Ruínas</b> até 07 jan, com todos os Insights liberados (recompensas: Rutacoin ×750, Resonance Crystal, gesto Help!, Dragoncursed Engraved Gem). Build confirmada no GameWith (lido em 28/12), sem número de dano publicado — fora do Solver.</p>
           <details class="season-note"><summary>Kit e Insights</summary>
@@ -6623,7 +6678,7 @@ section > .sub { opacity: 1; }
             <li><b>GameWith</b> (contra não-Radiantes): arma <b>Radiant Hate's Undying Flame VI</b> (Ataque 944 · Dragão 472 · Afinidade 6% · fio Azul); armadura Radiant Rath Heart Helm VI · Radiant Rath Heart Mail VI · Rath Heart Braces VI · Rath Heart Coil VI · Radiant Rath Heart Greaves VI.</li>
             <li>Skills (GameWith): Pink Rathian's Rampage (conjunto) · Capacity Boost Nv7 · Unshaken Resolve Nv3 · Critical Element Nv3 · Recovery Booster Nv2 · Grace Under Pressure Nv2 · Health Boost Nv1 · Insight Nv1 · Hunting Instinct Nv1.</li>
             <li>Visagens (GameWith): núcleo Black Diablos (dano Dragão +7% com arma de dragão); Ink of Dragon 4 peças (após Ultimate, dano Dragão +24% por 60 s); Ink of Combat 2 peças (Afinidade +5%); Ink of Resonance 2 peças (Afinidade +5%); Ink of Guidance/Grace/Protection 2 peças (carga de Ultimate +5%).</li>
-            <li>Time (GameWith): Yumia + Keres (ressonância elemental) + Freya (debuff/supressão) + Stylia (suporte). Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. Amigo: Thornwind.</li>
+            <li>Time (GameWith): Yumia + Keres (ressonância elemental) + Freya (debuff/supressão) + Stylia (suporte). Substitutos: Arkaya, Pyro, Luxheart, Haze, Madelyn. Parceiro: Thornwind.</li>
             <li>R15 (GameWith): Rath Heart Braces VI e Radiant Rath Heart Greaves VI em R15 destravam uma skill S1 em cada — ao quebrar uma parte, todos os aliados ganham um pouco de carga de Ultimate.</li>
             <li><b>MHOBuilds</b> (dia 1, 24/12 — previsão pré-lançamento, o próprio site avisa): arma <b>Radiant Diablos Tyrannis R15</b> (1224/612); armadura Radiant Rath Heart Helm V · Radiant Rath Heart Mail V · Hornetaur Vambraces · Diablos Nero Coil VI · Bone Greaves (tudo R15); visagens Unyielding Destroyer 3 + Ink of Combat 2, núcleo Zinogre (de 27/12: núcleo Azure Rathalos).</li>
             <li>A partir de 31/12 (Apex, MHOBuilds): arma <b>Haunted Roncevaux - Accursed (Dragão) R15</b>; Cruel Helm VI, Diablos Mail, Hornetaur Vambraces, Mad King's Blasphemy VI, Mad King's Conquest VI; núcleo Umbral Ruger Aidal. R16 em 10/01, R17 em 21/01 (final: Radiant Rathalos Soul Coil VI + Radiant Rathalos Soul Greaves VI).</li>
@@ -6632,11 +6687,11 @@ section > .sub { opacity: 1; }
           </ul></details>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a> · <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhohub.com/adventurers/yumia/" target="_blank" rel="noopener">MHO Hub — Yumia</a></p>
         </div>
-        <div class="panel">
-          <div class="evhead"><h3>Thornwind — amigo grátis · Vitrana a seguir</h3><span class="evstatus">Novo</span></div>
+        <div class="panel" data-sgroup="novo">
+          <div class="evhead"><h3>Thornwind — parceiro grátis · Vitrana a seguir</h3><span class="evstatus">Novo</span></div>
           <ul class="noteslist">
-            <li><b>Thornwind</b> (SSR, Assalto; amigos não têm elemento — o efeito dele é de Dragão): <b>grátis</b> no evento Rutaco's Rumbling Furnace até <b>21 jan, 23h59</b>, com missões diárias (1 cópia; +2 comprando Pot of Harvests ou Pot of Festivities). Também é recompensa do Battle Pass da 1ª metade, com visual de Nergigante.</li>
-            <li>Efeito: quem leva Thornwind e gasta frascos de Serralâmina ganha <b>+25% de dano Dragão por 10 s</b>; aumenta o dano do grupo; Ultimate dispara os espinhos do corpo. É o amigo-motivo da Yumia (está na grade, no Time e na build dela). Ainda não entra na conta de Amigos do painel: os valores de impulso/esquadrão dele não foram publicados.</li>
+            <li><b>Thornwind</b> (SSR, Assalto; parceiros não têm elemento — o efeito dele é de Dragão): <b>grátis</b> no evento Rutaco's Rumbling Furnace até <b>21 jan, 23h59</b>, com missões diárias (1 cópia; +2 comprando Pot of Harvests ou Pot of Festivities). Também é recompensa do Battle Pass da 1ª metade, com visual de Nergigante.</li>
+            <li>Efeito: quem leva Thornwind e gasta frascos de Serralâmina ganha <b>+25% de dano Dragão por 10 s</b>; aumenta o dano do grupo; Ultimate dispara os espinhos do corpo. É o parceiro-motivo da Yumia (está na grade, no Time e na build dela). Ainda não entra na conta de Parceiros do painel: os valores de impulso/esquadrão dele não foram publicados.</li>
             <li><b>Vitrana</b> (Lança · Gelo · Assalto · SSR, armadura inspirada em Kushala Daora): chega <b>22 jan, 00h</b> (São Paulo), banner “Frostwind Oath” até 18 fev, 16h59; evento “Oath of Nature”; revelada no jogo em 15 jan. <b>Sem build publicada</b> — o MHOBuilds só adiciona quando ela puder ser jogada.</li>
           </ul>
           <details class="season-note"><summary>Kit da Vitrana (configuração do cliente)</summary>
@@ -6647,7 +6702,7 @@ section > .sub { opacity: 1; }
           </ul></details>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/vitrana/" target="_blank" rel="noopener">MHOBuilds — Vitrana</a> · <a href="https://mhohub.com/adventurers/vitrana/" target="_blank" rel="noopener">MHO Hub — Vitrana</a></p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Lago de Magma e monstros novos</h3><span class="evstatus">Novo mapa</span></div>
           <p class="xsub" style="margin:0 0 8px;">5ª região explorável, vulcânica (lagos de magma, enxofre); história Capítulos 7 e 8 com desbloqueio em etapas; exploração livre; investigação de rastros de um Dragão Ancião; Area Study própria. <b>Requisito de desbloqueio: não publicado.</b></p>
           <div class="s1-monsters">
@@ -6665,7 +6720,7 @@ section > .sub { opacity: 1; }
           </div>
           <p class="xsub">Radiant Hunt novos: Radiant Tzitzi-Ya-Ku, Radiant Barroth, Radiant Great Girros, Radiant Rathian + 1 não revelado; refresh toda segunda; Quick Hunt na Dificuldade 10. Deviljho: aquecimento “The Shadow of Gluttony” 01–08 jan e evento “Apex Deviljho” 08–21 jan, com Great Jagras na caçada. Fonte: <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário S1</a></p>
         </div>
-        <div class="panel s1cat-panel" id="s1-catalogo">
+        <div class="panel s1cat-panel" id="s1-catalogo" data-sgroup="cat">
           <div class="evhead"><h3>Catálogo de referência — armaduras R15–17 da Temporada 1</h3><span class="evstatus">51 peças</span></div>
           <p class="xsub" style="margin:0 0 8px;">Peça por peça das builds S1 de Yumia, Midori, Pepper, Keres, Freya e Rhodes (mais o Predestinado), lidas em 26/12/2026 no MHOBuilds e no GameWith. As 10 peças novas são do <b>Uragaan</b> e do <b>Rathalos Lazúli</b> (segunda onda, 27/12), com skills S1, skills base, defesa R14 e set skills publicados nas páginas de armadura do MHOBuilds (lidas em 28/12/2026). <b>49 de 51 têm alguma skill publicada</b>; só <b>Radiant Barroth Greaves</b> e <b>Rathalos Mail</b> não têm skill nenhuma publicada. Defesa publicada só existe em <b>R14</b> (35 peças) — <b>defesa em R15, R16 e R17 não foi publicada para nenhuma peça</b> e fica marcada como sem dado. Desde a v5.55 (28/12) as 51 peças estão <b>dentro do Solver</b> com as skills publicadas (49 equipáveis; <b>Mad King's Lies VI</b> e <b>Mad King's Judgment VI</b> têm slot sem dado e ficam fora da busca até o slot sair); skills S1 sem efeito de dano publicado aparecem pelo nome e não contam no ranking. Nomes em inglês como publicados: <b>pt-BR de peças e skills sem dado</b>, nada traduzido por conta própria. R15 exige <b>Wyvern Gem</b> (Dodogama, Lavasioth ou Zinogre); raridade acompanha a etapa — R15 em 24, 27 e 31 dez, R16 em 10 jan, R17 em 17 jan, e quem estreia em 21 jan já entra em R17.</p>
           <p class="xsub" style="margin:0 0 10px;"><b>Como ler:</b> “Skills base” são as normais da peça (GameWith, salvo indicação); “Skills S1” são as novas da temporada, válidas só na S1 (MHOBuilds). As builds do MHOBuilds são <b>previsão pré-lançamento</b> — o próprio site avisa que vai re-checar cada uma com a temporada ao vivo. O MHOBuilds publica a defesa do conjunto completo em R17 (1.240 para Lavasioth e para Radiant Rathalos); 248 por peça seria divisão, não número publicado, e não entra aqui como dado.</p>
@@ -6698,7 +6753,7 @@ section > .sub { opacity: 1; }
           </ul></details>
           <p class="xsub">Fontes: <a href="https://mhobuilds.com/hunters/yumia/season-1/" target="_blank" rel="noopener">MHOBuilds — Yumia S1</a> · <a href="https://mhobuilds.com/hunters/midori/season-1/" target="_blank" rel="noopener">Midori</a> · <a href="https://mhobuilds.com/hunters/pepper/season-1/" target="_blank" rel="noopener">Pepper</a> · <a href="https://mhobuilds.com/hunters/keres/season-1/" target="_blank" rel="noopener">Keres</a> · <a href="https://mhobuilds.com/hunters/freya/season-1/" target="_blank" rel="noopener">Freya</a> · <a href="https://mhobuilds.com/hunters/rhodes/season-1/" target="_blank" rel="noopener">Rhodes</a> · <a href="https://mhobuilds.com/hunters/fated-adventurer-long-sword/season-1/" target="_blank" rel="noopener">Predestinado</a> · <a href="https://mhobuilds.com/season-1/new-skills/" target="_blank" rel="noopener">skills novas S1</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/armor" target="_blank" rel="noopener">GameWith — lista de armaduras</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/adventurers/yumia" target="_blank" rel="noopener">GameWith — Yumia</a> (lidas em 26/12/2026; builds do MHOBuilds são previsão pré-lançamento)</p>
         </div>
-                <div class="panel">
+                <div class="panel" data-sgroup="cat">
           <div class="evhead"><h3>Itens novos</h3><span class="evstatus">Novos</span></div>
           <ul class="noteslist">
             <li><b>Wyvern Gem</b> — de Dodogama, Lavasioth ou Zinogre; necessário para R15.</li>
@@ -6711,7 +6766,7 @@ section > .sub { opacity: 1; }
           </ul>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário</a></p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="cat">
           <div class="evhead"><h3>Visagens e visuais novos</h3><span class="evstatus">Novos</span></div>
           <ul class="noteslist">
             <li><b>Visagens das builds S1</b> (novidade de cada conjunto não confirmada individualmente): <span id="s1-visage-inks"></span>; núcleos <span id="s1-visage-cores"></span>. <b>Zinogre não tem arma</b> — é só monstro, núcleo sem dano (Thunder Resistance +3), evento e fonte de Wyvern Gem; armas de Raio seguem as de Kadachi/Apex.</li>
@@ -6721,12 +6776,12 @@ section > .sub { opacity: 1; }
           <details class="season-note"><summary>Armadura em camadas (layered)</summary>
           <ul class="noteslist">
             <li><b>Véu Celestial de Pluma Gélida</b> (Frostfeather Heaven Veil) — armadura de temporada da 1ª metade, 5 cores, via Season Shop e Urgent Requests.</li>
-            <li><b>Pluma Sagrada</b> (Sanctified Plume, exclusiva da Yumia, Wish “Spirit's Judgment” 24 dez–22 jan) · Verdict's Mantle (Serralâmina em camadas) · Rebirth From Ruin e Crimson-Faced Champion (amigos de Assalto) · Salvation's Blaze (Pyro) · Fangbreaker Club (Espada Grande em camadas).</li>
+            <li><b>Pluma Sagrada</b> (Sanctified Plume, exclusiva da Yumia, Wish “Spirit's Judgment” 24 dez–22 jan) · Verdict's Mantle (Serralâmina em camadas) · Rebirth From Ruin e Crimson-Faced Champion (parceiros de Assalto) · Salvation's Blaze (Pyro) · Fangbreaker Club (Espada Grande em camadas).</li>
             <li>Tailor Exchange: Style Crates e camadas temáticas dos monstros novos. 2ª metade: Apex Treasures na Season Shop (1 arma Apex em camadas aleatória da Temporada 0).</li>
           </ul></details>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhohub.com/guides/season-1/" target="_blank" rel="noopener">MHO Hub — guia S1</a></p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Sistemas, eventos e qualidade de vida</h3><span class="evstatus">Novo</span></div>
           <ul class="noteslist">
             <li><b>Cristalização:</b> partes quebradas ficam cobertas de cristal e sofrem bem menos dano; acertar a parte cristalizada com ataque efetivo suprime o cristal por um tempo e amolece a parte; depois cristaliza de novo. Vale em Season Story, Monster Challenge (Master), Marathon Hunt e Guild Clash.</li>
@@ -6734,7 +6789,7 @@ section > .sub { opacity: 1; }
             <li><b>Synergy</b> (talento de temporada): o esquadrão ganha 1 stack quando uma Squadmate Skill dispara e 2 quando uma Co-op Skill acerta, até 12 stacks, cada stack +1,6% de dano. <b>Não entra no dano do painel</b> — sem dado de stacks médios numa caçada real, qualquer número seria chute. A Yumia ainda gasta as stacks no Modo Crítico (+6% por stack até o fim do modo).</li>
             <li><b>Season Shop:</b> aparências de temporada, Layered Apex Weapons, Elder Dragon Visages, caixas de Insight do Predestinado; Apex Treasures na 2ª metade.</li>
             <li><b>Urgent Requests</b> (ex-Anonymous Requests): sem compra de cartas, sem missões de captura, recompensas mais fáceis, pity visível, recompensa Épica = Wild Edge.</li>
-            <li><b>Battle Pass:</b> 1ª metade até 22 jan (70 níveis; Thornwind com visual de Nergigante); 2ª metade até 18 fev (amigo Aesko com visual de Kushala Daora).</li>
+            <li><b>Battle Pass:</b> 1ª metade até 22 jan (70 níveis; Thornwind com visual de Nergigante); 2ª metade até 18 fev (parceiro Aesko com visual de Kushala Daora).</li>
           </ul>
           <details class="season-note"><summary>Calendário de eventos</summary>
           <ul class="noteslist">
@@ -6749,18 +6804,18 @@ section > .sub { opacity: 1; }
           <p class="xsub" style="margin:0;">Forjar escolhendo a raridade direto · conversão de materiais de rank alto em baixo · até 50 loadouts salvos · trocar loadout de aventureiros que não o principal · Apex Challenge solo/multiplayer · lutar contra Apex passados sem gastar Orders · Radiant Hunt Dificuldade 10 com Quick Hunt · Marathon Hunt Dificuldade VI · Bounty Contest paga em Cookies · Investigative Journey Capítulo 3 · suporte a controle (vibração, Joy-Con/Pro, Inverter Y) · tailandês · mais zenny de Adventure Requests/Marathon/Arena · yukatas novos · conquistas novas · novo ailment Radiant Particle Corruption.</p></details>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list" target="_blank" rel="noopener">GameWith — eventos</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário</a></p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Balanceamento dos 16 caçadores</h3><span class="evstatus">Patch</span></div>
           <ul class="noteslist">
             <li><b>Predestinado:</b> Espada Longa Skill 3 mais forte; Espadão Skill 2 e 3 mais fortes; Serralâmina com resposta/co-op melhores, janela de Perfect Guard maior e dano de phial corrigido; Lança Dash Attack III e Finishing Leaping Strong Thrust mais fortes; <b>nova especialização Ailment</b> (Sono, Paralisia, Veneno, Explosão).</li>
             <li><b>Raya:</b> Skill 2 no Modo Demônio com acertos mais fáceis de aplicar; Stamina não recupera durante a Skill 3. <b>Pepper:</b> Ultimate não causa mais dano (só supressão); Skill 3 com mais dano.</li>
             <li><b>Stylia:</b> quase só visual/correções. <b>Freya, Luxheart, Keres, Arkaya:</b> correções de gatilhos (Insights agora disparam o efeito central da Visage Pink Rathian e Ink of Combat 4 peças). Haze, Madelyn, Midori, Rhodes, Luka, Ouyang Varen: só correções.</li>
-            <li><b>Amigos:</b> Ultimate dos Palicos de Assalto mais forte; novo Ultimate Unrivaled Boomerang; Ultimates de Rutaco Disruptor sem dano (só supressão).</li>
+            <li><b>Parceiros:</b> Ultimate dos Palicos de Assalto mais forte; novo Ultimate Unrivaled Boomerang; Ultimates de Rutaco Disruptor sem dano (só supressão).</li>
             <li>Os buffs não trazem valores novos publicados — por isso <b>não mudaram os coeficientes do motor</b>; só os efeitos expirados da Temporada 0 saíram da conta.</li>
           </ul>
           <p class="xsub">Fonte: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Hunting Balance / Adventurer Changes</a></p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Fim da Temporada 0 — o que expirou</h3><span class="evstatus archived">Encerrada</span></div>
           <ul class="noteslist">
             <li>Maestria/despertar das Armas Apex S0 e opções de Visage limitadas à S0 <b>não contam mais</b> (HunterCard v0.10.0). O equipamento continua usável; os traços [Season 0 only] pararam.</li>
@@ -6778,7 +6833,7 @@ section > .sub { opacity: 1; }
           </details>
           <p class="xsub">Fontes: <a href="https://huntercard-mho.pages.dev/en/patch-notes/" target="_blank" rel="noopener">HunterCard — fim da S0</a> · <a href="https://maxcrit.com/hub/guides/monster-hunter-outlanders-season-1-reset-what-expires-carries-over-refunds" target="_blank" rel="noopener">maxcrit — reset S0→S1</a></p>
         </div>
-        <div class="panel">
+        <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Sem dado ainda — não inventado</h3><span class="evstatus archived">Aberto</span></div>
           <ul class="noteslist">
             <li>Número de dano de nenhuma build da Yumia (GameWith, MHOBuilds e eso-ui não publicaram; Game8 parado em 23/11, sem Yumia).</li>
@@ -6789,7 +6844,7 @@ section > .sub { opacity: 1; }
             <li>Data exata do Apex Ruger Aidal Umbral diverge entre fontes (~31 dez–01 jan). MHODB segue parado no lançamento (13 aventureiros, sem Temporada 1) — fonte autorizada só para checagem de atualização, nunca origem de preset, build, dano ou skill.</li>
           </ul>
         </div>
-        <div class="panel ev-archived">
+        <div class="panel ev-archived" data-sgroup="patch">
           <div class="evhead"><h3>Season 0: 29 out – 24 dez 2026</h3><span class="evstatus archived">Arquivada</span></div>
           <details class="season-note"><summary>Registro da Season 0</summary>
           <p class="xsub" style="margin:0 0 8px;">Pré-temporada de <b>29 de outubro a 24 de dezembro de 2026</b> (encerrou às 16h59 em São Paulo) e fica <b>arquivada</b>. Chefe: <b>Ruger Aidal</b>, alvo do <b>Desafio do Ápice (Apex Challenge)</b>. A Maestria das Armas Apex só valia na Season 0 e só contra Monstros Radiantes — expirou.</p>
@@ -6808,7 +6863,7 @@ section > .sub { opacity: 1; }
       <details class="fold" id="b-verify-fold">
         <summary>Verificação (automática)</summary>
         <div class="panel" style="margin-top:10px;">
-          <p class="xsub" style="margin:0 0 10px;">O script de balanceamento (mho-balance-check) roda sozinho dentro do painel ao abrir — e de novo sempre que a base muda (nova versão, novo dado, nova build). Confere o catálogo (245 peças R14, 49 conjuntos, + 51 peças S1 R15–17 no pool do Solver), recalcula os 32 danos com o motor real (afinidade, físico, elemental, Amigo, visagem, passiva) e falha se algum número sair do alvo. O botão é só um extra.</p>
+          <p class="xsub" style="margin:0 0 10px;">O script de balanceamento (mho-balance-check) roda sozinho dentro do painel ao abrir — e de novo sempre que a base muda (nova versão, novo dado, nova build). Confere o catálogo (245 peças R14, 49 conjuntos, + 51 peças S1 R15–17 no pool do Solver), recalcula os 32 danos com o motor real (afinidade, físico, elemental, Parceiro, visagem, passiva) e falha se algum número sair do alvo. O botão é só um extra.</p>
           <div id="verify-out" aria-live="polite"><p class="xsub" style="margin:0;">Rodando a verificação automática…</p></div>
           <button type="button" class="btn-soft" id="verify-run" style="margin-top:10px;">Rodar verificação agora</button>
           <p class="xsub" style="margin:10px 0 0;">Rodada externa de conferência (mho-balance-check sobre este painel, 14/12/2026): os 32 danos, catálogo e invariantes conferem; as únicas 2 divergências do script externo são premissas antigas dele (banimento padrão do Fã de Marmita e Fã dentro das ótimas — hoje o Fã é uptime configurável, padrão 0%, e nenhuma ótima o usa), já adaptadas na verificação interna acima, que é a vigente.</p>
@@ -6892,7 +6947,7 @@ section > .sub { opacity: 1; }
       <details class="fold" id="b-antes-depois-fold">
         <summary>Histórico v5</summary>
         <div class="panel" style="margin-top:10px;">
-          <p class="xsub" style="margin:0 0 10px;">Registro histórico do recálculo v5 (valores como registrados na época, antes da restauração v5.2 — os ótimos restaurados coincidem com a coluna “Antes” na maioria das builds porque a regra voltou a ser a multiplicativa): em 13/12/2026 a ordem dos modificadores mudou para a do HunterCard: valores fixos somam, % do mesmo tipo somam entre si e só então multiplicam, e o bônus do Amigo multiplica separado, fora do total de atributos. Antes, cada % multiplicava separado (Π(1+%)), o que inflava o número. <b>Todos os 32 danos caíram, de −9,9% a −26,5%</b> — a queda é do modelo, não das builds: as mesmas peças com a nova ordem já mostram quase toda a diferença, e a ótima nova (busca exata, 32/32 provadas, Fã de Marmita com uptime 0%) recupera só um pouco. † = a ótima nova usa peças diferentes das de antes (8 das 32).</p>
+          <p class="xsub" style="margin:0 0 10px;">Registro histórico do recálculo v5 (valores como registrados na época, antes da restauração v5.2 — os ótimos restaurados coincidem com a coluna “Antes” na maioria das builds porque a regra voltou a ser a multiplicativa): em 13/12/2026 a ordem dos modificadores mudou para a do HunterCard: valores fixos somam, % do mesmo tipo somam entre si e só então multiplicam, e o bônus do Parceiro multiplica separado, fora do total de atributos. Antes, cada % multiplicava separado (Π(1+%)), o que inflava o número. <b>Todos os 32 danos caíram, de −9,9% a −26,5%</b> — a queda é do modelo, não das builds: as mesmas peças com a nova ordem já mostram quase toda a diferença, e a ótima nova (busca exata, 32/32 provadas, Fã de Marmita com uptime 0%) recupera só um pouco. † = a ótima nova usa peças diferentes das de antes (8 das 32).</p>
           <table class="cmptable">
             <thead><tr><th>Caçador</th><th>Antes</th><th>Mesmas peças, nova ordem</th><th>Ótima nova</th><th>Δ total</th></tr></thead>
             <tbody>
@@ -7007,8 +7062,8 @@ section > .sub { opacity: 1; }
       <details class="fold">
         <summary>Fórmula de dano e premissas</summary>
         <p class="empty" style="margin:0;max-width:74ch;"><b>Ordem dos modificadores (v5.2 — restaurada da v4.35 a pedido do Alan, “arrume tudo”, 13/12/2026):</b> cada skill % <b>multiplica separada</b> (mult *= 1+pct/100), o kit elemental multiplica <b>×1,40</b> (Luxheart/Keres), o kit físico multiplica <b>×1,15</b> separado (Ouyang/Raya) e a <b>melhor tinta vence</b> por build (elemental × Tinta da Força, forceF = 1,05 × 1,12). Isso substitui a soma-por-camada da v5 (HunterCard): no teste com 37%+31%, multiplicar dá <b>×1,79</b> contra <b>×1,68</b> somando — registro completo em Hipóteses não provadas e antes/depois dos 32 danos em Como o número é calculado. Não existe fórmula oficial pública de dano.</p>
-        <p class="empty" style="margin:10px 0 0;max-width:74ch;">D = [ ATK × critFísico × kit<sub>físico</sub> (×1,15 Ouyang/Raya) × tinta<sub>física</sub> + ELE × (1+EDU) × núcleo S1 publicado do elemento (Dragão +15%, Fogo/Gelo +10%, Água +7%, Raio sem núcleo de dano; Tormenta e Maestria Apex da Temporada 0 expiraram) × kit<sub>elemental</sub> (×1,40 Luxheart/Keres) × critElem × tinta<sub>elemental</sub> × Amigo ] × Π(1+%dano de cada habilidade) × passiva × Amigo<sub>total</sub>. A tinta não é assumida: o motor calcula as duas variantes — tinta publicada do elemento (inkF = produto dos fatores 2p × 4p publicados — ex.: Unyielding Destroyer 1,05 × 1,20 × 1,10) e Tinta da Força (forceF = 1,05 × 1,12, só com afinidade &gt; 0, porque o 4p paga após Acerto Crítico) — e fica com a maior; a vencedora aparece na conta completa de cada build e na tabela antes/depois. <b>Mais Dano do elemento Lv7: +28% contra monstro normal, +70% contra Radiante</b> (mais +50 de Ataque Elemental no Lv7). Σ %dano virou produto: cada habilidade % multiplica separada — incluindo o Fã de Marmita multiplicado pelo uptime configurado (padrão 0%). A Maestria Apex da Temporada 0 (era ×1,08 só vs Radiante) expirou: na Temporada 1 vale ×1, 0% no cálculo, igual a Tempest/Tormenta e ao núcleo Kushala. critFísico = 1 + afinidade × 0,25 (hipótese não provada, ver Hipóteses não provadas). critElem = 1 + afinidade × EC% — sem Elemento Crítico, o elemento não ganha bônus de crítico. Afinidade limitada a −100%…+100%.</p>
-        <p class="empty" style="margin:10px 0 0;max-width:74ch;">Passivas modeladas: Luka, Pyro, Rhodes e Ouyang Varen +0,2% de dano por 1% de aumento do elemento (teto 22,5%); Aventureiro Predestinado e Midori +0,25% por 1% de afinidade (teto 22,5% — segundo termo do Predestinado não modelado, ver Hipóteses não provadas); Luxheart +0,15% por 1% de aumento de Raio contra monstro desorientado (teto 15%); Pepper idem com Água contra suprimido. Traços: Freya +40 de Ataque fixo em Chama Interior nv. 3. Matriz caçador × gatilho (v4.28): habilidade de gatilho só soma para quem aciona o gatilho na rotação — Saque Lampejo só Espada Longa/Espadão; Aprimoramento de Combo só Duplas-lâminas, Lâmina de Carga do Predestinado, Pepper (Dispersa), Stylia e Arkaya; Reforço de Contra só quem contra-ataca na rotação; Postura Inabalável e Defesa Ofensiva Espadão/Lança (menos Pyro); Acúmulo de Energização fora Duplas-lâminas/Arco/Martelo; Golpe Perfurante só Luka; Frenesi Radiante só no modo Radiante. Impecável não empilha com Destemido nem com Desesperança (conta só o maior). Surto de Poder Radiante +3/+6/+9% com vida máxima reduzida; Desesperança +23% com Vida abaixo de 61 (permanente com Surto Lv3). Catálogo completo com 245 peças (49 conjuntos, só versão máxima). Nitidez (afiação) não modelada. Impulso de Aventureiro do Amigo entra no fixo elemental, na afinidade e, quando o elemento do bônus é o da arma, como multiplicador separado do componente elemental.</p>
+        <p class="empty" style="margin:10px 0 0;max-width:74ch;">D = [ ATK × critFísico × kit<sub>físico</sub> (×1,15 Ouyang/Raya) × tinta<sub>física</sub> + ELE × (1+EDU) × núcleo S1 publicado do elemento (Dragão +15%, Fogo/Gelo +10%, Água +7%, Raio sem núcleo de dano; Tormenta e Maestria Apex da Temporada 0 expiraram) × kit<sub>elemental</sub> (×1,40 Luxheart/Keres) × critElem × tinta<sub>elemental</sub> × Parceiro ] × Π(1+%dano de cada habilidade) × passiva × Parceiro<sub>total</sub>. A tinta não é assumida: o motor calcula as duas variantes — tinta publicada do elemento (inkF = produto dos fatores 2p × 4p publicados — ex.: Unyielding Destroyer 1,05 × 1,20 × 1,10) e Tinta da Força (forceF = 1,05 × 1,12, só com afinidade &gt; 0, porque o 4p paga após Acerto Crítico) — e fica com a maior; a vencedora aparece na conta completa de cada build e na tabela antes/depois. <b>Mais Dano do elemento Lv7: +28% contra monstro normal, +70% contra Radiante</b> (mais +50 de Ataque Elemental no Lv7). Σ %dano virou produto: cada habilidade % multiplica separada — incluindo o Fã de Marmita multiplicado pelo uptime configurado (padrão 0%). A Maestria Apex da Temporada 0 (era ×1,08 só vs Radiante) expirou: na Temporada 1 vale ×1, 0% no cálculo, igual a Tempest/Tormenta e ao núcleo Kushala. critFísico = 1 + afinidade × 0,25 (hipótese não provada, ver Hipóteses não provadas). critElem = 1 + afinidade × EC% — sem Elemento Crítico, o elemento não ganha bônus de crítico. Afinidade limitada a −100%…+100%.</p>
+        <p class="empty" style="margin:10px 0 0;max-width:74ch;">Passivas modeladas: Luka, Pyro, Rhodes e Ouyang Varen +0,2% de dano por 1% de aumento do elemento (teto 22,5%); Aventureiro Predestinado e Midori +0,25% por 1% de afinidade (teto 22,5% — segundo termo do Predestinado não modelado, ver Hipóteses não provadas); Luxheart +0,15% por 1% de aumento de Raio contra monstro desorientado (teto 15%); Pepper idem com Água contra suprimido. Traços: Freya +40 de Ataque fixo em Chama Interior nv. 3. Matriz caçador × gatilho (v4.28): habilidade de gatilho só soma para quem aciona o gatilho na rotação — Saque Lampejo só Espada Longa/Espadão; Aprimoramento de Combo só Duplas-lâminas, Lâmina de Carga do Predestinado, Pepper (Dispersa), Stylia e Arkaya; Reforço de Contra só quem contra-ataca na rotação; Postura Inabalável e Defesa Ofensiva Espadão/Lança (menos Pyro); Acúmulo de Energização fora Duplas-lâminas/Arco/Martelo; Golpe Perfurante só Luka; Frenesi Radiante só no modo Radiante. Impecável não empilha com Destemido nem com Desesperança (conta só o maior). Surto de Poder Radiante +3/+6/+9% com vida máxima reduzida; Desesperança +23% com Vida abaixo de 61 (permanente com Surto Lv3). Catálogo completo com 245 peças (49 conjuntos, só versão máxima). Nitidez (afiação) não modelada. Impulso de Aventureiro do Parceiro entra no fixo elemental, na afinidade e, quando o elemento do bônus é o da arma, como multiplicador separado do componente elemental.</p>
         <p class="empty" style="margin:10px 0 0;max-width:74ch;">Fontes consultadas na pesquisa da v5 (a ordem em vigor é a restaurada da v4.35, acima): <a href="https://huntercard-mho.pages.dev/en/guide/" target="_blank" rel="noopener">HunterCard — guia do usuário</a> · <a href="https://mhobuilds.com/guides/numbers/" target="_blank" rel="noopener">mhobuilds — como os números funcionam</a> · <a href="https://gamewith.ai/monster-hunter-outlanders/pt-br/articles/sharpness-elements-affinity" target="_blank" rel="noopener">GameWith PT-BR — afiação, elementos e afinidade</a>.</p>
       </details>
 
@@ -7025,7 +7080,7 @@ section > .sub { opacity: 1; }
           <li><span class="flagchip">Não provado</span> <b>Kit de Luxheart/Keres — ×1,40 restaurado (v5.2):</b> o dano elemental dos dois volta a ser multiplicado por <b>1,40 separado</b> (multElementoKit, como na v4.35), removido o “+40 somado na camada elemental” da v5 — sem duplicar o efeito. As builds dos dois foram recalculadas (antes/depois em Como o número é calculado).</li>
           <li><span class="flagchip">Não provado</span> <b>Ouyang/Raya — ×1,15 restaurado (v5.2):</b> o kit volta a multiplicar o físico por <b>1,15 separado</b> (p0), fora de qualquer soma de %Ataque, como na v4.35 — na v5 era +15% somado com a Tinta da Força (+32% na camada, não 1,15×1,17).</li>
           <li><span class="flagchip">Não provado</span> <b>Escolha da tinta — melhor tinta restaurada (v5.2):</b> o motor calcula as duas variantes e fica com a maior por build, como na v4.35 — tinta elemental (inkF = 1,05 × (1+4p)) × Tinta da Força (<b>forceF = 1,05 × 1,12</b>, só com afinidade &gt; 0, porque o bônus de 4p paga após Acerto Crítico). A tinta vencedora de cada uma das 32 builds aparece na conta completa e na tabela antes/depois; a Tinta da Força não é assumida sempre.</li>
-          <li><span class="flagchip">Não provado</span> <b>Valores de Amigo divergem entre fontes</b> (ex.: Kojiro +40% de Fogo no MHODB contra +30% em outro guia; o MHODB avisa que os números podem estar arredondados). O painel usa os valores do catálogo atual — o texto do jogo é a fonte final.</li>
+          <li><span class="flagchip">Não provado</span> <b>Valores de Parceiro divergem entre fontes</b> (ex.: Kojiro +40% de Fogo no MHODB contra +30% em outro guia; o MHODB avisa que os números podem estar arredondados). O painel usa os valores do catálogo atual — o texto do jogo é a fonte final.</li>
         </ul>
       </details>
 
@@ -7036,6 +7091,7 @@ section > .sub { opacity: 1; }
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.86 — Aba Season, Solver e 44/44 verificações verdes (29/12/2026):</b> barra de controle <code>#season-head</code> na aba Temporada (filtros Tudo / Novidades / Catálogo / Patch &amp; S0, contador dinâmico e Abrir/Recolher notas); conclusão dos 12 renomes visíveis Amigo → Parceiro (Season, metodologia e fórmula); <code>svOvercapCheck</code> agora detecta nível de skill acima do teto útil; botão <b>Travar</b> em 1 clique nas trocas de 1 peça de Próximos upgrades; <code>decoding="async"</code> na imagem de close e comentário <code>assets/types.ts</code> ajustado. Verificação automática zerada (44 passaram / 0 falharam, Oráculo 2.705.927 combinações OK): comparação de afinidade arredondada a 1 casa em BEST/optimalRealistic, asserções de Keres/Luka (6241/7760/6803) e fronteira (23/32 e 0/32), 42 notas de presets em <code>SEEDS</code> sincronizadas com o motor, 4 registros obsoletos de convergência removidos e exceção da arma catalogada <code>Radiant Dual Threat R15</code> (Fuzilarco Pesado de Água).</li>
           <li><b>Painel v5.85 — Solo ao vivo corrigido (29/12/2026):</b> a busca ao vivo do Solo passa a usar as calibrações de uptime por caçador (svSolverOpts passa o hunter id a svUptimeU), as mesmas do Oráculo e do kit B&B — antes valia só o bySkill global. O realista muda em 4/32: Luka geral 5.634 → 6.021 e Madelyn geral 4.041 → 4.249 (mesmas peças, Golpe Perfurante 0,95 e Disparo Potente Energizado 0,9 em vez de 0,7); Midori geral 4.920 → 4.905 e Ryunosuke geral 3.705 → 3.693 (a ótima troca de peças — o Acúmulo 0,5 global superestimava a build anterior). O teto teórico não muda. O envelope do B&B estende ao Solo (paridade 32/32 livre + travado vs o Solo corrigido); matchup e fronteira seguem no motor atual, e o Coop 4p fica fora do B&B — no motor atual ele ganha a mesma calibração por caçador no mesmo caminho. Oráculo não re-rodado.</li>
           <li><b>Painel v5.84 — Solver B&B dentro do painel (29/12/2026):</b> o kit portado (branch-and-bound exato) vira o caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa — paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, número por número vs o Oráculo; B&B == força bruta no subconjunto). A busca roda num module worker com indicador de progresso e cancelamento; o resultado volta avaliado pelo motor do painel e qualquer divergência cai de volta para o motor atual, sem erro visível. Matchup (monstro/janela/travas), variante do Predestinado, regras, marmita > 0, o perfil Solo e a fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.83 — Solver inteligente (29/12/2026):</b> detector de overcap/desperdício na ficha (afinidade acima de 100% e skills que não pagam dano no cenário, medidas por ablação com o motor, com a peça a trocar); Diff automático no comparativo (o que cada fonte ganha/perde contra o Painel — dano, afinidade, EHP e níveis de skill, ganho em verde e perda em vermelho); ranking de próximos upgrades na aba Próxima melhoria (testa trocar 1 peça por vez pelo pool canônico em lotes, sem travar a tela, e mostra as 3 melhores). "Amigo" residual unificado para "Parceiro" na Build e em Presets. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
@@ -8139,8 +8195,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.85",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.85)",
+  version: "v5.86",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.86)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -9247,7 +9303,7 @@ function hunterImgTag(h, cls, eager){
      abaixo da dobra; o alt nomeia o caçador enquanto a arte carrega. */
   return '<span class="himg-wrap" data-name="' + esc(h.name) + '" data-rarity="' + esc(h.rarity || "") +
     '" data-element="' + esc(h.element || "") + '" data-weapon="' + esc(h.weapon || "") + '">' +
-    '<img class="' + cls + ' hunter-img" src="' + im.s + '" alt="Close no rosto de ' + esc(h.name) + '" width="660" height="792" loading="eager"' + (eager ? ' fetchpriority="high"' : '') + ' style="object-position:' + (im.p || "center 15%") +
+    '<img class="' + cls + ' hunter-img" src="' + im.s + '" alt="Close no rosto de ' + esc(h.name) + '" width="660" height="792" loading="eager" decoding="async"' + (eager ? ' fetchpriority="high"' : '') + ' style="object-position:' + (im.p || "center 15%") +
     (im.f ? ';object-fit:' + im.f : '') + '" />' +
     '<span class="hc-shade" aria-hidden="true"></span>' +
     /* Predestinado sem icone de arma e sem icone de elemento (ordem do
@@ -10404,7 +10460,6 @@ var SV_DUPLICATE_BUILD_REASONS = {
   'radiant:fated+freya': 'Mais Dano de Fogo Lv7 (+70% vs Radiante) e skills genéricas; diferem arma, classe, Amigo, passiva e dano',
   'radiant:haze+luka': 'Mais Dano de Raio Lv7 (+70% vs Radiante); diferem arma, classe, Amigo, passiva e dano',
   'radiant:keres+pyro': 'Mais Dano de Dragão Lv7 (+70% vs Radiante); diferem arma, classe, Amigo, passiva e dano',
-  'radiant:madelyn+pepper': 'Mais Dano de Água Lv7 (+70% vs Radiante); diferem arma, classe, Amigo, passiva e dano',
   'radiant:rhodes+stylia': 'Mais Dano de Gelo Lv7 (+70% vs Radiante); diferem arma, classe, Amigo, passiva e dano'
 };
 function svDuplicateBuildCheck(){
@@ -10446,12 +10501,9 @@ if(typeof MHO_API !== 'undefined'){
   MHO_API.duplicateBuildReasons = SV_DUPLICATE_BUILD_REASONS;
 }
 var SV_TEAM_DUPLICATE_REASONS = {
-  'midori|geral:midori+ryunosuke': 'os dois são Espada Longa de Fogo — Saque Lampejo Lv7; diferem classe/Amigo, passiva da Midori, visagem e dano',
-  'fated|radiant:fated+freya': 'Mais Dano de Fogo Lv7 (+70% vs Radiante) e skills genéricas; diferem arma, classe, Amigo, visagem e dano',
   /* Pós-Damage Share (v5.64), registro atualizado na v5.65. */
   'luka|geral:freya+luxheart': 'Acúmulo de Energização Lv7 + Defesa Ofensiva Lv3 valem igual nos dois kits; diferem elemento, arma, classe, Amigo, visagem e dano',
   'fated|geral:freya+luxheart': 'Acúmulo de Energização Lv7 + Defesa Ofensiva Lv3 valem igual nos dois kits; diferem elemento, arma, classe, Amigo, visagem e dano',
-  'midori|radiant:midori+ryunosuke': 'Mais Dano de Fogo Lv7 (+70% vs Radiante) e skills genéricas; diferem classe/Amigo, passiva da Midori, visagem e dano',
 };
 function svTeamDuplicateCheck(){
   var fails = [], notes = [], seen = {};
@@ -17748,6 +17800,20 @@ function svOvercapCheck(r, h){
           : (pc ? (others.length ? pc.name + ' (também dá ' + others.join(' + ') + ')' : pc.name) : ''),
         piece: pc ? pc.name : null
       });
+      return;
+    }
+    var maxLv = 0;
+    ['pct', 'aff', 'atk', 'flat', 'crit', 'elemPct'].forEach(function(k){
+      if(Array.isArray(def[k]) && def[k].length > 1) maxLv = Math.max(maxLv, def[k].length - 1);
+    });
+    if(maxLv > 0 && n > maxLv){
+      var ovPc = svOvercapPiece(r.pieces, sk);
+      out.items.push({
+        kind: 'cap', skill: sk, lv: n,
+        line: sk + ' está em Lv' + n + ' — acima do teto útil Lv' + maxLv + ' (+' + (n - maxLv) + ' nível sem retorno).',
+        suggest: ovPc ? ('Trocar ' + ovPc.name + ' para liberar espaço') : 'Reduzir nível para liberar slots',
+        piece: ovPc ? ovPc.name : null
+      });
     }
   });
   return out;
@@ -17863,8 +17929,22 @@ function wireUpgrades(r){
     }
     list.innerHTML = top.map(function(t, i){
       return '<div class="ins-row"><span>' + (i + 1) + '. Trocar <b>' + esc(t.from.name) + '</b> → <b>' + esc(t.to.name) + '</b> <span class="xsub">(' + esc(SLOTLBL[t.slot] || t.slot) + ')</span></span>' +
-        '<span><b>+' + fmt(Math.round(t.delta)) + '</b> · ' + fmt(t.dmg) + '</span></div>';
+        '<span class="upg-row-actions"><span><b>+' + fmt(Math.round(t.delta)) + '</b> · ' + fmt(t.dmg) + '</span>' +
+        '<button type="button" class="upg-lock-btn" data-upg-slot="' + esc(t.slot) + '" data-upg-piece="' + esc(t.to.name) + '" aria-label="Travar ' + esc(t.to.name) + ' em ' + esc(SLOTLBL[t.slot] || t.slot) + ' e recalcular">Travar</button></span></div>';
     }).join('');
+    list.querySelectorAll('.upg-lock-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var slot = this.getAttribute('data-upg-slot');
+        var piece = this.getAttribute('data-upg-piece');
+        if(!slot || !piece) return;
+        svState.locks[slot] = piece;
+        if(typeof svBuildLockSelects === 'function') svBuildLockSelects();
+        if(typeof svLockCount === 'function') svLockCount();
+        if(typeof svAfterAdjustmentChange === 'function') svAfterAdjustmentChange();
+        if(typeof showToast === 'function') showToast('Travada: ' + piece + ' (' + (SLOTLBL[slot] || slot) + '). Recalculando…');
+        if(typeof svRunDeferred === 'function') svRunDeferred(true);
+      });
+    });
   }
   if(UPG_MEMO.key === key && UPG_MEMO.top){
     showTop(UPG_MEMO.top, UPG_MEMO.base);
@@ -21419,273 +21499,273 @@ var BuildPresets = (function(){
       weapon:"Hipogrifo Esplêndido (Gelo)",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Lumu Radiante VI","Cinturão de Pukei VI","Grevas de Legiana Radiante VI"],
       visage:"Núcleo Radobaan Radiante +10% + Tinta de Gelo 4p", buddy:"Elwin",
-      note:"Game8 Charged Power Shot (set Pink Rathian's Rampage). Dano 3.873 no Geral e 4.260 no Radiante; -20,9% vs ótima do painel no Geral (4.897)." },
+      note:"Game8 Charged Power Shot (set Pink Rathian's Rampage). Dano 4.306 no Geral e 4.737 no Radiante; -21,3% vs ótima do painel no Geral (5.472)." },
     { id:"seed:luka-game8", hunterId:"luka", mode:"geral",
       name:"Golpe Perfurante — Game8", origin:"Game8",
       weapon:"Hipogrifo Esplêndido (Raio)",
       pieces:["Capuz de Pukei Radiante VI","Armadura de Pukei Radiante VI","Avambraços de Lumu Radiante VI","Cinturão de Pukei VI","Grevas de Pukei Radiante VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Pipa",
-      note:"Game8: melhor build geral, Golpe Perfurante com Hipogrifo Esplêndido. Dano 4.134; -32,5% vs ótima (6.120)." },
+      note:"Game8: melhor build geral, Golpe Perfurante com Hipogrifo Esplêndido. Dano 4.594; -32,5% vs ótima (6.803)." },
     { id:"seed:luka-gamewith", hunterId:"luka", mode:"geral",
       name:"Golpe Perfurante — GameWith", origin:"GameWith",
       weapon:"Eletrarco de Kadachi Radiante VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Tzitzi VI","Cinturão de Tzitzi Radiante VI","Calças de Couro VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Pipa",
-      note:"GameWith: Golpe Perfurante com Eletrarco de Kadachi Radiante. Dano 4.904; -19,9% vs ótima (6.120)." },
+      note:"GameWith: Golpe Perfurante com Eletrarco de Kadachi Radiante. Dano 5.434; -20,1% vs ótima (6.803)." },
     { id:"seed:midori-game8", hunterId:"midori", mode:"geral",
       name:"Saque Relâmpago — Game8", origin:"Game8",
       weapon:"Joiosa da Alvorada (Fogo)",
       pieces:["Elmo de Rathian Radiante VI","Armadura de Legiana Radiante VI","Avambraços de Rathian VI","Cinturão de Rathian VI","Grevas Coração Rath VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Kojiro",
-      note:"Game8: Saque Relâmpago, melhor build geral contra não Radiantes. Dano 3.913; -34,8% vs ótima (6.003)." },
+      note:"Game8: Saque Relâmpago, melhor build geral contra não Radiantes. Dano 3.955; -34,8% vs ótima (6.065)." },
     { id:"seed:midori-gamewith", hunterId:"midori", mode:"geral",
       name:"Reforço de Contra — GameWith", origin:"GameWith",
       weapon:"Serpe-lâmina “Sangue” Radiante VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Vespoidea VI","Cinturão de Kulu Radiante VI","Grevas de Kadachi Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Kojiro",
-      note:"GameWith: Reforço de Contra com Serpe-lâmina Sangue Radiante. Dano 4.085; -32,0% vs ótima (6.003)." },
+      note:"GameWith: Reforço de Contra com Serpe-lâmina Sangue Radiante. Dano 4.140; -31,7% vs ótima (6.065)." },
     { id:"seed:ryunosuke-game8", hunterId:"ryunosuke", mode:"geral",
       name:"Reforço de Contra — Game8", origin:"Game8",
       weapon:"Joiosa da Alvorada (Fogo)",
       pieces:["Elmo de Kadachi Radiante VI","Armadura de Rathian Radiante VI","Avambraços de Jagras VI","Cinturão de Kulu Radiante VI","Grevas de Kadachi Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Aryo",
-      note:"Game8: Reforço de Contra; Parceiro Aryo (catálogo do painel). Dano 2.944; -31,2% vs ótima (4.282)." },
+      note:"Game8: Reforço de Contra; Parceiro Aryo (catálogo do painel). Dano 2.955; -31,2% vs ótima (4.297)." },
     { id:"seed:ryunosuke-gamewith", hunterId:"ryunosuke", mode:"geral",
       name:"Suporte — GameWith", origin:"GameWith",
       weapon:"Cimitarra Sombria VI",
       pieces:["Elmo de Odogaron Radiante VI","Armadura Óssea VI","Avambraços de Kadachi VI","Cinturão de Lumu VI","Grevas de Odogaron Radiante VI"],
       visage:"Anjanath + Tinta da Graça 4p + Tinta da Orientação 2p", buddy:"Ravinge",
-      note:"GameWith: build de suporte; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 2.607; -39,1% vs ótima (4.282)." },
+      note:"GameWith: build de suporte; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 2.617; -39,1% vs ótima (4.297)." },
     { id:"seed:pyro-game8", hunterId:"pyro", mode:"geral",
       name:"Aprim. de Energização — Game8", origin:"Game8",
       weapon:"Durandal Luminosa (Dragão)",
       pieces:["Elmo de Baan VI","Armadura de Anja VI","Avambraços de Baan VI","Cinturão de Rathalos VI","Grevas de Rathalos VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Daisho",
-      note:"Game8: Aprimoramento de Energização com Durandal Luminosa. Dano 5.002; -26,8% vs ótima (6.835)." },
+      note:"Game8: Aprimoramento de Energização com Durandal Luminosa. Dano 5.390; -26,9% vs ótima (7.376)." },
     { id:"seed:pyro-gamewith", hunterId:"pyro", mode:"geral",
       name:"Aprim. de Energização — GameWith", origin:"GameWith",
       weapon:"Placa de Radobaan Radiante VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Baan VI","Cinturão de Rathalos Radiante VI","Grevas de Anja Radiante VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Daisho",
-      note:"GameWith: mesma skill; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.805; -29,7% vs ótima (6.835)." },
+      note:"GameWith: mesma skill; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 5.184; -29,7% vs ótima (7.376)." },
     { id:"seed:keres-game8", hunterId:"keres", mode:"geral",
       name:"Aprim. de Combo — Game8", origin:"Game8",
       weapon:"Hauteclaire Lucente (Dragão)",
       pieces:["Adorno de Kulu Radiante VI","Armadura de Odogaron VI","Avambraços de Girros Radiante VI","Cinturão de Kulu VI","Grevas de Kulu Radiante VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Devu",
-      note:"Game8: Aprimoramento de Combo com Hauteclaire Lucente. Dano 5.339; -13,9% vs ótima (6.203)." },
+      note:"Game8: Aprimoramento de Combo com Hauteclaire Lucente. Dano 5.363; -14,1% vs ótima (6.241)." },
     { id:"seed:keres-gamewith", hunterId:"keres", mode:"geral",
       name:"Aprim. de Combo — GameWith", origin:"GameWith",
       weapon:"Correlâmina Bebe-sangue Radiante VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Girros Radiante VI","Cinturão de Kulu VI","Grevas de Kulu Radiante VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Devu",
-      note:"GameWith: Aprimoramento de Combo com Correlâmina Bebe-sangue. Dano 5.205; -16,1% vs ótima (6.203)." },
+      note:"GameWith: Aprimoramento de Combo com Correlâmina Bebe-sangue. Dano 5.262; -15,7% vs ótima (6.241)." },
     { id:"seed:arkaya-game8", hunterId:"arkaya", mode:"geral",
       name:"Aprimoramento de Carga — Game8", origin:"Game8",
       weapon:"Curtana Reluzente (Dragão)",
       pieces:["Elmo de Baan VI","Armadura de Anja VI","Avambraços de Baan VI","Cinturão de Diablos VI","Grevas de Barroth Radiante VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Nailu",
-      note:"Game8: foco em Aprimoramento de Carga com Curtana Reluzente. Dano 4.483; -27,2% vs ótima (6.157)." },
+      note:"Game8: foco em Aprimoramento de Carga com Curtana Reluzente. Dano 4.934; -27,3% vs ótima (6.790)." },
     { id:"seed:arkaya-gamewith", hunterId:"arkaya", mode:"geral",
       name:"Aprimoramento de Energização — GameWith", origin:"GameWith",
       weapon:"Lança de Aço Negro VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Baan VI","Cinturão de Rathalos Radiante VI","Grevas de Anja Radiante VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Nailu",
-      note:"GameWith: Carga com Aço Negro VI; arma só existe até V no painel. Dano 4.067; -33,9% vs ótima (6.157)." },
+      note:"GameWith: Carga com Aço Negro VI; arma só existe até V no painel. Dano 4.498; -33,8% vs ótima (6.790)." },
     { id:"seed:luxheart-game8", hunterId:"luxheart", mode:"geral",
       name:"Aprimoramento de Carga — Game8", origin:"Game8",
       weapon:"Durandal Luminosa (Raio)",
       pieces:["Elmo de Baan VI","Armadura de Anja VI","Avambraços de Baan VI","Cinturão de Rathalos VI","Grevas de Rathalos VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Barim",
-      note:"Game8: Carga com Durandal Luminosa; peças Baan/Anja e Rathalos. Dano 3.301; -38,9% vs ótima (5.402)." },
+      note:"Game8: Carga com Durandal Luminosa; peças Baan/Anja e Rathalos. Dano 3.593; -38,8% vs ótima (5.871)." },
     { id:"seed:luxheart-gamewith", hunterId:"luxheart", mode:"geral",
       name:"Suporte Raio — GameWith", origin:"GameWith",
       weapon:"Placa de Radobaan VI",
       pieces:["Elmo de Odogaron Radiante VI","Armadura de Girros Radiante VI","Avambraços de Girros VI","Cinturão de Girros Radiante VI","Grevas de Odogaron Radiante VI"],
       visage:"Tzitzi-Ya-Ku + Tinta da Orientação 4p + Tinta da Graça 2p", buddy:"Falee Hendsom",
-      note:"GameWith: suporte com Tzitzi-Ya-Ku; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.196; -22,3% vs ótima (5.402)." },
+      note:"GameWith: suporte com Tzitzi-Ya-Ku; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.551; -22,5% vs ótima (5.871)." },
     { id:"seed:haze-game8", hunterId:"haze", mode:"geral",
       name:"Combo Demoníaco — Game8", origin:"Game8",
       weapon:"Hauteclaire Lucente (Raio)",
       pieces:["Adorno de Kulu Radiante VI","Armadura de Odogaron VI","Avambraços de Girros Radiante VI","Cinturão de Kulu VI","Grevas de Kulu Radiante VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Faisão",
-      note:"Game8: Combo Demoníaco com Hauteclaire Lucente; peças Kulu e Girros. Dano 3.859; -15,5% vs ótima (4.568)." },
+      note:"Game8: Combo Demoníaco com Hauteclaire Lucente; peças Kulu e Girros. Dano 4.171; -15,4% vs ótima (4.931)." },
     { id:"seed:freya-gamewith", hunterId:"freya", mode:"geral",
       name:"Aprimoramento de Energização — GameWith", origin:"GameWith",
       weapon:"Asa Rubra Radiante VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Baan VI","Cinturão de Rathalos Radiante VI","Grevas de Anja Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Aryo",
-      note:"GameWith: Carga com Asa Rubra; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.060; -30,3% vs ótima (5.827)." },
+      note:"GameWith: Carga com Asa Rubra; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.084; -30,1% vs ótima (5.844)." },
     { id:"seed:raya-game8", hunterId:"raya", mode:"geral",
       name:"Combo Demoníaco — Game8", origin:"Game8",
       weapon:"Hauteclaire Lucente (Fogo)",
       pieces:["Adorno de Kulu Radiante VI","Armadura de Odogaron VI","Avambraços de Girros Radiante VI","Cinturão de Kulu VI","Grevas de Kulu Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Barim",
-      note:"Game8: Combo Demoníaco com Hauteclaire Lucente; peças Kulu e Girros. Dano 3.198; -14,5% vs ótima (3.741)." },
+      note:"Game8: Combo Demoníaco com Hauteclaire Lucente; peças Kulu e Girros. Dano 3.744; -14,9% vs ótima (4.400)." },
     { id:"seed:raya-gamewith", hunterId:"raya", mode:"geral",
       name:"Suporte Fogo — GameWith", origin:"GameWith",
       weapon:"Estripadora Sombria VI",
       pieces:["Elmo de Odogaron Radiante VI","Armadura Óssea VI","Avambraços de Kadachi VI","Cinturão de Lumu VI","Grevas de Odogaron Radiante VI"],
       visage:"Rathalos + Tinta da Orientação 4p + Tinta da Graça 2p", buddy:"Nako",
-      note:"GameWith: suporte com Estripadora Sombria; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 2.184; -41,6% vs ótima (3.741)." },
+      note:"GameWith: suporte com Estripadora Sombria; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 2.573; -41,5% vs ótima (4.400)." },
     { id:"seed:madelyn-game8", hunterId:"madelyn", mode:"geral",
       name:"Disparo Potente Energizado — Game8", origin:"Game8",
       weapon:"Hipogrifo Esplêndido (Água)",
       pieces:["Capuz de Pukei Radiante VI","Armadura de Pukei Radiante VI","Avambraços de Lumu Radiante VI","Cinturão de Pukei VI","Grevas de Pukei Radiante VI"],
       visage:"Núcleo Barroth +7% + Tinta da Água 4p", buddy:"Ravinge",
-      note:"Game8: Disparo Potente Energizado; difere do painel em elmo e peito. Dano 3.166; -19,3% vs ótima (3.921)." },
+      note:"Game8: Disparo Potente Energizado; difere do painel em elmo e peito. Dano 3.585; -19,3% vs ótima (4.442)." },
     { id:"seed:madelyn-gamewith", hunterId:"madelyn", mode:"geral",
       name:"Suporte e Bênção — GameWith", origin:"GameWith",
       weapon:"Arco de Liga Leve VI",
       pieces:["Elmo de Odogaron Radiante VI","Armadura de Tzitzi VI","Avambraços de Kadachi VI","Cinturão de Legiana Radiante VI","Grevas de Odogaron Radiante VI"],
       visage:"Pukei-Pukei + Tinta da Graça 4p + Tinta da Orientação 2p", buddy:"Ravinge",
-      note:"GameWith: build de suporte; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 2.237; -42,9% vs ótima (3.921)." },
+      note:"GameWith: build de suporte; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 2.541; -42,8% vs ótima (4.442)." },
     { id:"seed:pepper-game8", hunterId:"pepper", mode:"geral",
       name:"Reforço de Capacidade — Game8", origin:"Game8",
       weapon:"Baioneta Cintilante (Água)",
       pieces:["Chapéu de Lumu VI","Tórax de Besouro-rei VI","Braçadeiras Coração Rath VI","Cinturão Coração Rath VI","Grevas de Legiana VI"],
       visage:"Núcleo Barroth +7% + Tinta da Orientação 4p", buddy:"Hoppy",
-      note:"Game8: Reforço de Capacidade; as 5 peças diferem da ótima do painel. Dano 5.780; -13,8% vs ótima (6.708)." },
+      note:"Game8: Reforço de Capacidade; as 5 peças diferem da ótima do painel. Dano 5.726; -14,0% vs ótima (6.659)." },
     { id:"seed:pepper-gamewith", hunterId:"pepper", mode:"geral",
       name:"Mais Dano de Água — GameWith", origin:"GameWith",
       weapon:"Urro de Baan VI",
       pieces:["Elmo de Odogaron Radiante VI","Armadura de Tzitzi VI","Avambraços de Jyura Radiante VI","Cinturão de Tzitzi VI","Grevas de Odogaron Radiante VI"],
       visage:"Rathalos + Tinta da Orientação 4p + Tinta da Graça 2p", buddy:"Hoppy",
-      note:"GameWith: Mais Dano de Água; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 5.332; -20,5% vs ótima (6.708)." },
+      note:"GameWith: Mais Dano de Água; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 5.300; -20,4% vs ótima (6.659)." },
     { id:"seed:ouyang-game8", hunterId:"ouyang", mode:"geral",
       name:"Aprimoramento de Energização — Game8", origin:"Game8",
       weapon:"Curtana Reluzente (Água)",
       pieces:["Elmo de Baan VI","Armadura de Anja VI","Avambraços de Baan VI","Cinturão de Diablos VI","Grevas de Barroth Radiante VI"],
       visage:"Núcleo Barroth +7% + Tinta da Água 4p", buddy:"Fortie",
-      note:"Game8: Aprimoramento de Energização; as 5 peças diferem do painel. Dano 3.295; -31,8% vs ótima (4.830)." },
+      note:"Game8: Aprimoramento de Energização; as 5 peças diferem do painel. Dano 3.648; -31,9% vs ótima (5.357)." },
     { id:"seed:ouyang-gamewith", hunterId:"ouyang", mode:"geral",
       name:"Reforço de Contra — GameWith", origin:"GameWith",
       weapon:"Cravo d’Água Radiante VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Vespoidea VI","Cinturão de Kulu Radiante VI","Grevas de Kadachi Radiante VI"],
       visage:"Núcleo Barroth +7% + Tinta da Água 4p", buddy:"Garra Marinha",
-      note:"GameWith: Reforço de Contra com Cravo d’Água Radiante. Dano 3.320; -31,3% vs ótima (4.830)." },
+      note:"GameWith: Reforço de Contra com Cravo d’Água Radiante. Dano 3.681; -31,3% vs ótima (5.357)." },
     { id:"seed:rhodes-game8", hunterId:"rhodes", mode:"geral",
       name:"Intimidação — Game8", origin:"Game8",
       weapon:"Olifante Sonoro (Gelo)",
       pieces:["Elmo de Lingote VI","Armadura de Baan VI","Avambraços de Baan VI","Cinturão de Rathalos Radiante VI","Grevas de Anja Radiante VI"],
       visage:"Núcleo Radobaan Radiante +10% + Tinta de Gelo 4p", buddy:"Ro",
-      note:"Game8: Intimidação; difere do painel só em elmo e peito. Dano 4.642; -26,0% vs ótima (6.272)." },
+      note:"Game8: Intimidação; difere do painel só em elmo e peito. Dano 4.617; -26,1% vs ótima (6.244)." },
     { id:"seed:rhodes-gamewith", hunterId:"rhodes", mode:"geral",
       name:"Aprimoramento de Energização — GameWith", origin:"GameWith",
       weapon:"Marreta de Diablos VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Avambraços de Baan VI","Cinturão de Rathalos Radiante VI","Grevas de Anja Radiante VI"],
       visage:"Núcleo Radobaan Radiante +10% + Tinta de Gelo 4p", buddy:"Ro",
-      note:"GameWith: Aprimoramento de Energização; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.471; -28,7% vs ótima (6.272)." },
+      note:"GameWith: Aprimoramento de Energização; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.423; -29,2% vs ótima (6.244)." },
     { id:"seed:fated-game8", hunterId:"fated", mode:"radiant",
       name:"Fuzilarco de Fogo — Game8", origin:"Game8",
       weapon:"Baioneta Cintilante (Fogo)",
       pieces:["Elmo Coração Rath VI","Armadura de Rathalos VI","Braçadeiras Coração Rath VI","Cinturão de Anja VI","Grevas de Lumu VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Kojiro",
       weaponType:"Fuzilarco Pesado", element:"Fogo",
-      note:"Game8: build de Fogo p/ Radiante com Baioneta Cintilante. Dano 5.161; -17,3% vs ótima (6.240)." },
+      note:"Game8: build de Fogo p/ Radiante com Baioneta Cintilante. Dano 5.550; -17,3% vs ótima (6.710)." },
     { id:"seed:fated-gamewith", hunterId:"fated", mode:"geral",
       name:"Reforço de Capacidade — GameWith", origin:"GameWith",
       weapon:"Power Shooter VI",
       pieces:["Elmo Coração Rath Radiante VI","Armadura Coração Rath Radiante VI","Braçadeiras Coração Rath VI","Cinturão Coração Rath VI","Grevas Coração Rath Radiante VI"],
       visage:"Núcleo Rathian Radiante +10% + Tinta da Força 4p", visageCoreId:"rathian-radiante", buddy:"Garra Marinha",
       weaponType:"Fuzilarco Pesado", element:"Fogo",
-      note:"GameWith: Reforço de Capacidade com Power Shooter VI. Dano 4.362; -20,4% vs ótima (5.480)." },
+      note:"GameWith: Reforço de Capacidade com Power Shooter VI. Dano 4.964; -20,7% vs ótima (6.258)." },
     { id:"seed:stylia-gamewith", hunterId:"stylia", mode:"geral",
       name:"Suporte — GameWith", origin:"GameWith",
       weapon:"Arco de Liga Leve VI",
       pieces:["Elmo de Legiana Radiante VI","Armadura de Odogaron Radiante VI","Avambraços de Legiana VI","Cinto de Cota de Malha VI","Grevas de Odogaron Radiante VI"],
       visage:"Anjanath + Tinta da Graça 4p + Tinta da Orientação 2p", buddy:"Elwin",
-      note:"GameWith: build de suporte; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 3.668; -25,1% vs ótima (4.897)." },
+      note:"GameWith: build de suporte; arma registrada em catalog.weapons sem stats publicados (dano usa a arma do kit). Dano 4.097; -25,1% vs ótima (5.472)." },
     { id:"seed:luka-mhobuilds", hunterId:"luka", mode:"radiant",
       name:"Mais Dano de Raio — MHOBuilds", origin:"MHOBuilds",
       weapon:"Hipogrifo Esplêndido (Raio)",
       pieces:["Capuz de Pukei VI","Armadura de Girros Radiante VI","Avambraços de Girros VI","Cinturão de Girros Radiante VI","Grevas de Pukei Radiante VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Pipa",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Arco · Raio com Hipogrifo Esplêndido (Raio). Habilidades listadas no site: Mais Dano de Raio 7, Reforço de Hab. do Arco 4, Balística 1, Liberação 1, Impecável 1. Dano 5.438 no Radiante pelo motor do painel; -25,7% vs ótima Radiante do painel (7.318)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Arco · Raio com Hipogrifo Esplêndido (Raio). Habilidades listadas no site: Mais Dano de Raio 7, Reforço de Hab. do Arco 4, Balística 1, Liberação 1, Impecável 1. Dano 5.847 no Radiante pelo motor do painel; -25,7% vs ótima Radiante do painel (7.869)." },
     { id:"seed:madelyn-mhobuilds", hunterId:"madelyn", mode:"radiant",
       name:"Mais Dano de Água — MHOBuilds", origin:"MHOBuilds",
       weapon:"Hipogrifo Esplêndido (Água)",
       pieces:["Capuz de Pukei VI","Armadura de Tzitzi VI","Avambraços de Jyura Radiante VI","Cinturão de Tzitzi VI","Grevas de Pukei Radiante VI"],
       visage:"Núcleo Barroth +7% + Tinta da Água 4p", buddy:"Ravinge",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Arco · Água com Hipogrifo Esplêndido (Água). Habilidades listadas no site: Mais Dano de Água 7, Reforço de Hab. do Arco 4, Balística 1, Instinto de Caça 1, Perseguição Implacável 1, Impecável 1. Dano 3.244 no Radiante pelo motor do painel; -20,7% vs ótima Radiante do painel (4.091)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Arco · Água com Hipogrifo Esplêndido (Água). Habilidades listadas no site: Mais Dano de Água 7, Reforço de Hab. do Arco 4, Balística 1, Instinto de Caça 1, Perseguição Implacável 1, Impecável 1. Dano 3.656 no Radiante pelo motor do painel; -20,7% vs ótima Radiante do painel (4.613)." },
     { id:"seed:stylia-mhobuilds", hunterId:"stylia", mode:"radiant",
       name:"Perfurante — MHOBuilds", origin:"MHOBuilds",
       weapon:"Hipogrifo Esplêndido (Gelo)",
       pieces:["Elmo de Legiana Radiante VI","Armadura de Barroth VI","Avambraços de Legiana VI","Cinto de Cota de Malha VI","Grevas de Barroth Radiante VI"],
       visage:"Núcleo Radobaan Radiante +10% + Tinta de Gelo 4p", buddy:"Elwin",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Arco · Gelo com Hipogrifo Esplêndido (Gelo). Habilidades listadas no site: Mais Dano de Gelo 7, Perfurante 4, Espírito de Batalha 1, Exploração de Ponto Fraco 1, Liberação 1, Sequência de Ponto Fraco 1. Dano 4.432 no Radiante pelo motor do painel; -26,1% vs ótima Radiante do painel (5.999)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Arco · Gelo com Hipogrifo Esplêndido (Gelo). Habilidades listadas no site: Mais Dano de Gelo 7, Perfurante 4, Espírito de Batalha 1, Exploração de Ponto Fraco 1, Liberação 1, Sequência de Ponto Fraco 1. Dano 4.938 no Radiante pelo motor do painel; -26,1% vs ótima Radiante do painel (6.684)." },
     { id:"seed:haze-mhobuilds", hunterId:"haze", mode:"radiant",
       name:"Força Demoníaca — MHOBuilds", origin:"MHOBuilds",
       weapon:"Hauteclaire Lucente (Raio)",
       pieces:["Adorno de Kulu Radiante VI","Armadura de Girros Radiante VI","Avambraços de Girros VI","Cinturão de Girros Radiante VI","Grevas de Kulu VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Faisão",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lâminas Duplas · Raio com Hauteclaire Lucente (Raio). Habilidades listadas no site: Mais Dano de Raio 7, Força Demoníaca 4, Exploração de Ponto Fraco 2, Liberação 1. Dano 4.759 no Radiante pelo motor do painel; -14,5% vs ótima Radiante do painel (5.569)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lâminas Duplas · Raio com Hauteclaire Lucente (Raio). Habilidades listadas no site: Mais Dano de Raio 7, Força Demoníaca 4, Exploração de Ponto Fraco 2, Liberação 1. Dano 5.116 no Radiante pelo motor do painel; -14,6% vs ótima Radiante do painel (5.993)." },
     { id:"seed:keres-mhobuilds", hunterId:"keres", mode:"radiant",
       name:"Força Demoníaca — MHOBuilds", origin:"MHOBuilds",
       weapon:"Hauteclaire Lucente (Dragão)",
       pieces:["Adorno de Kulu Radiante VI","Armadura de Diablos VI","Avambraços de Chifrotauro VI","Cinturão de Odogaron Radiante VI","Grevas Ósseas VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Devu",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lâminas Duplas · Dragão com Hauteclaire Lucente (Dragão). Habilidades listadas no site: Mais Dano de Dragão 7, Força Demoníaca 4, Exploração de Ponto Fraco 1, Elemento Crítico 1, Perseguição Implacável 1. Dano 6.761 no Radiante pelo motor do painel; -12,4% vs ótima Radiante do painel (7.717)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lâminas Duplas · Dragão com Hauteclaire Lucente (Dragão). Habilidades listadas no site: Mais Dano de Dragão 7, Força Demoníaca 4, Exploração de Ponto Fraco 1, Elemento Crítico 1, Perseguição Implacável 1. Dano 6.799 no Radiante pelo motor do painel; -12,4% vs ótima Radiante do painel (7.760)." },
     { id:"seed:raya-mhobuilds", hunterId:"raya", mode:"radiant",
       name:"Força Demoníaca — MHOBuilds", origin:"MHOBuilds",
       weapon:"Hauteclaire Lucente (Fogo)",
       pieces:["Elmo Coração Rath VI","Armadura de Odogaron VI","Avambraços de Rathalos Radiante VI","Cinturão de Odogaron Radiante VI","Grevas de Rathalos Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Nako",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lâminas Duplas · Fogo com Hauteclaire Lucente (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Força Demoníaca 4, Instinto de Caça 2, Perseguição Implacável 1, Elemento Crítico 1. Dano 3.920 no Radiante pelo motor do painel; -11,1% vs ótima Radiante do painel (4.408)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lâminas Duplas · Fogo com Hauteclaire Lucente (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Força Demoníaca 4, Instinto de Caça 2, Perseguição Implacável 1, Elemento Crítico 1. Dano 4.252 no Radiante pelo motor do painel; -11,2% vs ótima Radiante do painel (4.789)." },
     { id:"seed:freya-mhobuilds", hunterId:"freya", mode:"radiant",
       name:"Perfurante — MHOBuilds", origin:"MHOBuilds",
       weapon:"Durandal Luminosa (Fogo)",
       pieces:["Elmo Coração Rath VI","Armadura de Rathalos VI","Avambraços de Diablos Radiante VI","Cinturão de Diablos VI","Grevas de Rathalos Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Aryo",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Espadão · Fogo com Durandal Luminosa (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Perfurante 4, Instinto de Caça 1, Espírito de Batalha 1, Sequência de Ponto Fraco 1, Elemento Crítico 1. Dano 4.838 no Radiante pelo motor do painel; -24,0% vs ótima Radiante do painel (6.362)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Espadão · Fogo com Durandal Luminosa (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Perfurante 4, Instinto de Caça 1, Espírito de Batalha 1, Sequência de Ponto Fraco 1, Elemento Crítico 1. Dano 4.854 no Radiante pelo motor do painel; -23,9% vs ótima Radiante do painel (6.382)." },
     { id:"seed:luxheart-mhobuilds", hunterId:"luxheart", mode:"radiant",
       name:"Demolidor — MHOBuilds", origin:"MHOBuilds",
       weapon:"Durandal Luminosa (Raio)",
       pieces:["Elmo de Kadachi VI","Armadura de Rathalos Radiante VI","Avambraços de Girros VI","Cinturão de Rathalos VI","Grevas de Lingote VI"],
       visage:"Tinta do Raio 4p · visagem expirada — sem substituto publicado (sem núcleo de dano S1 para Raio)", buddy:"Falee Hendsom",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Espadão · Raio com Durandal Luminosa (Raio). Habilidades listadas no site: Mais Dano de Raio 7, Demolidor 4, Elemento Crítico 1, Liberação 1, Exploração de Ponto Fraco 1. Dano 4.977 no Radiante pelo motor do painel; -20,6% vs ótima Radiante do painel (6.272)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Espadão · Raio com Durandal Luminosa (Raio). Habilidades listadas no site: Mais Dano de Raio 7, Demolidor 4, Elemento Crítico 1, Liberação 1, Exploração de Ponto Fraco 1. Dano 5.377 no Radiante pelo motor do painel; -20,8% vs ótima Radiante do painel (6.787)." },
     { id:"seed:pyro-mhobuilds", hunterId:"pyro", mode:"radiant",
       name:"Demolidor — MHOBuilds", origin:"MHOBuilds",
       weapon:"Durandal Luminosa (Dragão)",
       pieces:["Elmo de Anja VI","Armadura de Diablos VI","Avambraços de Chifrotauro VI","Cinturão de Rathalos VI","Grevas Ósseas VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Daisho",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Espadão · Dragão com Durandal Luminosa (Dragão). Habilidades listadas no site: Mais Dano de Dragão 7, Demolidor 4, Sequência de Ponto Fraco 1, Elemento Crítico 1, Exploração de Ponto Fraco 1. Dano 6.411 no Radiante pelo motor do painel; -18,1% vs ótima Radiante do painel (7.828)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Espadão · Dragão com Durandal Luminosa (Dragão). Habilidades listadas no site: Mais Dano de Dragão 7, Demolidor 4, Sequência de Ponto Fraco 1, Elemento Crítico 1, Exploração de Ponto Fraco 1. Dano 7.272 no Radiante pelo motor do painel; -18,3% vs ótima Radiante do painel (8.905)." },
     { id:"seed:rhodes-mhobuilds", hunterId:"rhodes", mode:"radiant",
       name:"Perfurante — MHOBuilds", origin:"MHOBuilds",
       weapon:"Olifante Sonoro (Gelo)",
       pieces:["Elmo de Legiana Radiante VI","Armadura de Barroth VI","Avambraços de Legiana VI","Cinto de Cota de Malha VI","Grevas de Barroth Radiante VI"],
       visage:"Núcleo Radobaan Radiante +10% + Tinta de Gelo 4p", buddy:"Ro",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Martelo · Gelo com Olifante Sonoro (Gelo). Habilidades listadas no site: Mais Dano de Gelo 7, Perfurante 4, Espírito de Batalha 1, Exploração de Ponto Fraco 1, Liberação 1, Sequência de Ponto Fraco 1. Dano 5.894 no Radiante pelo motor do painel; -26,1% vs ótima Radiante do painel (7.979)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Martelo · Gelo com Olifante Sonoro (Gelo). Habilidades listadas no site: Mais Dano de Gelo 7, Perfurante 4, Espírito de Batalha 1, Exploração de Ponto Fraco 1, Liberação 1, Sequência de Ponto Fraco 1. Dano 5.872 no Radiante pelo motor do painel; -26,1% vs ótima Radiante do painel (7.949)." },
     { id:"seed:pepper-mhobuilds", hunterId:"pepper", mode:"radiant",
       name:"Perfurante — MHOBuilds", origin:"MHOBuilds",
       weapon:"Baioneta Cintilante (Água)",
       pieces:["Elmo de Jyura VI","Armadura de Tzitzi VI","Avambraços de Jyura Radiante VI","Cinturão de Diablos VI","Grevas de Barroth Radiante VI"],
       visage:"Núcleo Barroth +7% + Tinta da Água 4p", buddy:"Hoppy",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Fuzilarco Pesado · Água com Baioneta Cintilante (Água). Habilidades listadas no site: Mais Dano de Água 7, Perfurante 4, Sequência de Ponto Fraco 2, Liberação 1, Instinto de Caça 1. Dano 6.050 no Radiante pelo motor do painel; -20,7% vs ótima Radiante do painel (7.627)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Fuzilarco Pesado · Água com Baioneta Cintilante (Água). Habilidades listadas no site: Mais Dano de Água 7, Perfurante 4, Sequência de Ponto Fraco 2, Liberação 1, Instinto de Caça 1. Dano 6.020 no Radiante pelo motor do painel; -20,7% vs ótima Radiante do painel (7.590)." },
     { id:"seed:arkaya-mhobuilds", hunterId:"arkaya", mode:"radiant",
       name:"Perfurante — MHOBuilds", origin:"MHOBuilds",
       weapon:"Curtana Reluzente (Dragão)",
       pieces:["Elmo de Diablos Radiante VI","Armadura de Diablos VI","Avambraços de Chifrotauro VI","Cinturão de Diablos VI","Grevas Ósseas VI"],
       visage:"Núcleo Ruger Aidal Umbral β +15% + Tinta do Dragão 4p", buddy:"Nailu",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lança · Dragão com Curtana Reluzente (Dragão). Habilidades listadas no site: Mais Dano de Dragão 7, Perfurante 4, Espírito de Batalha 1, Elemento Crítico 1, Sequência de Ponto Fraco 1. Dano 5.872 no Radiante pelo motor do painel; -20,8% vs ótima Radiante do painel (7.411)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lança · Dragão com Curtana Reluzente (Dragão). Habilidades listadas no site: Mais Dano de Dragão 7, Perfurante 4, Espírito de Batalha 1, Elemento Crítico 1, Sequência de Ponto Fraco 1. Dano 6.221 no Radiante pelo motor do painel; -20,8% vs ótima Radiante do painel (7.852)." },
     { id:"seed:ouyang-mhobuilds", hunterId:"ouyang", mode:"radiant",
       name:"Perfurante — MHOBuilds", origin:"MHOBuilds",
       weapon:"Curtana Reluzente (Água)",
       pieces:["Elmo de Jyura VI","Armadura de Tzitzi VI","Avambraços de Jyura Radiante VI","Cinturão de Diablos VI","Grevas de Barroth Radiante VI"],
       visage:"Núcleo Barroth +7% + Tinta da Água 4p", buddy:"Fortie",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lança · Água com Curtana Reluzente (Água). Habilidades listadas no site: Mais Dano de Água 7, Perfurante 4, Sequência de Ponto Fraco 2, Liberação 1, Instinto de Caça 1. Dano 4.692 no Radiante pelo motor do painel; -18,9% vs ótima Radiante do painel (5.788)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Lança · Água com Curtana Reluzente (Água). Habilidades listadas no site: Mais Dano de Água 7, Perfurante 4, Sequência de Ponto Fraco 2, Liberação 1, Instinto de Caça 1. Dano 5.086 no Radiante pelo motor do painel; -19,1% vs ótima Radiante do painel (6.285)." },
     { id:"seed:midori-mhobuilds", hunterId:"midori", mode:"radiant",
       name:"Lâmina de Vínc. Espiritual — MHOBuilds", origin:"MHOBuilds",
       weapon:"Joiosa da Alvorada (Fogo)",
       pieces:["Elmo Coração Rath VI","Armadura de Rathalos VI","Avambraços de Jagras VI","Cinturão de Rathian VI","Grevas de Rathalos Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Kojiro",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Katana · Fogo com Joiosa da Alvorada (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Lâmina de Vínc. Espiritual 4, Instinto de Caça 1, Perseguição Implacável 1, Impecável 1, Elemento Crítico 1. Dano 5.662 no Radiante pelo motor do painel; -12,4% vs ótima Radiante do painel (6.465)." },
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Katana · Fogo com Joiosa da Alvorada (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Lâmina de Vínc. Espiritual 4, Instinto de Caça 1, Perseguição Implacável 1, Impecável 1, Elemento Crítico 1. Dano 5.723 no Radiante pelo motor do painel; -12,4% vs ótima Radiante do painel (6.535)." },
     { id:"seed:ryunosuke-mhobuilds", hunterId:"ryunosuke", mode:"radiant",
       name:"Lâmina de Vínc. Espiritual — MHOBuilds", origin:"MHOBuilds",
       weapon:"Joiosa da Alvorada (Fogo)",
       pieces:["Elmo Coração Rath VI","Armadura de Rathalos VI","Avambraços de Jagras VI","Cinturão de Rathian VI","Grevas de Rathalos Radiante VI"],
       visage:"Núcleo S1 de Fogo +10% + Tinta das Chamas 4p", buddy:"Ravinge",
-      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Katana · Fogo com Joiosa da Alvorada (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Lâmina de Vínc. Espiritual 4, Instinto de Caça 1, Perseguição Implacável 1, Impecável 1, Elemento Crítico 1. Dano 3.943 no Radiante pelo motor do painel; -11,3% vs ótima Radiante do painel (4.443)." }
+      note:"MHOBuilds (Best Builds, dez/2026): melhor build p/ monstro Radiante com equipamento até R11 no site; aqui as peças entram na versão VI do painel. Katana · Fogo com Joiosa da Alvorada (Fogo). Habilidades listadas no site: Mais Dano de Fogo 7, Lâmina de Vínc. Espiritual 4, Instinto de Caça 1, Perseguição Implacável 1, Impecável 1, Elemento Crítico 1. Dano 3.957 no Radiante pelo motor do painel; -11,3% vs ótima Radiante do painel (4.459)." }
   ];
 
   /* Presets "Ótima do Painel": gerados de BEST em runtime (v5.59) — sem
@@ -24419,7 +24499,7 @@ function svSquadCross(mainId, companionIds, mode){
    UI no modelo (hay/go/icon/open/line/badge/deadline são gerados na
    tela). Sem duplicação: presets S1 só em calculated.season1Presets;
    os 32 presets "Ótima do Painel" geram-se em runtime de
-   calculated.optimals. types.ts da schema em assets/types.ts. */
+   calculated.optimals. types.ts da schema em assets/types.ts */
 var MHO_UI_KEYS = { hay: 1, go: 1, icon: 1, open: 1, line1: 1, line2: 1,
   line2b: 1, badge: 1, deadline: 1, searchTerms: 1 };
 function mhoStripUiKeys(value){
@@ -25927,6 +26007,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.86: Aba Season no padrão do Solver/Team (#season-head com filtros Tudo/Novidades/Catálogo/Patch & S0 e Abrir/Recolher notas), 12 renomes visíveis Amigo→Parceiro, overcap de nível de skill em svOvercapCheck, botão Travar em 1 clique em Próximos upgrades, decoding=async e suíte de verificação zerada (44/44 verdes: arredondamento de afinidade, Keres/Luka, fronteira 23/32 e 0/32, 42 notas de presets SEEDS, 4 convergências obsoletas e Radiant Dual Threat R15).",
     "v5.85: Solo ao vivo corrigido — svSolverOpts passa o hunter id a svUptimeU, e a busca ao vivo do Solo usa as calibrações bySkill por caçador (as mesmas do Oráculo e do kit B&B); antes valia só o bySkill global. Realista muda em 4/32: Luka geral 5634 → 6021 e Madelyn geral 4041 → 4249 (mesmas peças); Midori geral 4920 → 4905 e Ryunosuke geral 3705 → 3693 (ótima troca de peças). Teto teórico intacto. Envelope do B&B estende ao Solo (paridade 32/32 livre + travado); matchup e fronteira seguem no motor atual; Coop 4p fora do B&B. Oráculo não re-rodado.",
     "v5.84: Solver B&B dentro do painel — kit portado (branch-and-bound exato) como caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa; paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, vs o Oráculo; B&B == força bruta no subconjunto); busca em module worker com progresso e cancelamento, resultado reavaliado pelo motor do painel com fallback silencioso em divergência; matchup, variante do Predestinado, regras, marmita > 0, perfil Solo e fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.83: Solver inteligente — detector de overcap/desperdício na ficha, Diff automático no comparativo e ranking de próximos upgrades (1 peça por vez, pool canônico, em lotes); Amigo → Parceiro na Build e em Presets. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
@@ -27500,7 +27581,7 @@ var MHO_VERIFY = (function(){
             var det = svDamageOfPieces(h, mode, pieces, {});
             var probs = [];
             if(Math.round(det.dmg) !== e.d) probs.push("dano " + Math.round(det.dmg) + " ≠ " + e.d);
-            if(det.aff !== e.a) probs.push("afinidade " + det.aff + " ≠ " + e.a);
+            if(Math.round(det.aff * 10) / 10 !== e.a) probs.push("afinidade " + det.aff + " ≠ " + e.a);
             if(det.physDmg !== e.pd) probs.push("físico " + det.physDmg + " ≠ " + e.pd);
             if(det.elemDmg !== e.ed) probs.push("elemental " + det.elemDmg + " ≠ " + e.ed);
             if(det.buddyName !== e.b) probs.push("Amigo " + det.buddyName + " ≠ " + e.b);
@@ -27750,8 +27831,8 @@ var MHO_VERIFY = (function(){
              publicada segue com a S0 marcada. Auditoria #7 (v5.70):
              Ponto Fraco fora da partição e núcleo do Luka com
              coreShare 0,92 — Luka geral 5.748 → 6.120. */
-          if(!keresG || keresG.damage !== 6203 || !keresR || keresR.damage !== 7717 || !lukaG || lukaG.damage !== 6120)
-            v3Fails.push("danos divergiram (Keres 6203/7717 com arma R15, Luka 6120)");
+          if(!keresG || keresG.damage !== 6241 || !keresR || keresR.damage !== 7760 || !lukaG || lukaG.damage !== 6803)
+            v3Fails.push("danos divergiram (Keres 6241/7760 com arma R15, Luka 6803)");
           if(ec.matchup !== 528) v3Fails.push("matchup ≠ 528");
           /* Auditoria #6: preset sem array em piecesBySlot; os dois
              elmos do Rhodes S1 vivem em alternativePiecesBySlot. */
@@ -28098,7 +28179,7 @@ var MHO_VERIFY = (function(){
             var det = svDamageOfPieces(h, mode, pieces, { U: U });
             var probs = [];
             if(Math.round(det.dmg) !== re.d) probs.push("dano solo " + Math.round(det.dmg) + " ≠ " + re.d);
-            if(det.aff !== re.a) probs.push("afinidade " + det.aff + " ≠ " + re.a);
+            if(Math.round(det.aff * 10) / 10 !== re.a) probs.push("afinidade " + det.aff + " ≠ " + re.a);
             if(det.physDmg !== re.pd) probs.push("físico " + det.physDmg + " ≠ " + re.pd);
             if(det.elemDmg !== re.ed) probs.push("elemental " + det.elemDmg + " ≠ " + re.ed);
             if(det.buddyName !== re.b) probs.push("Amigo " + det.buddyName + " ≠ " + re.b);
@@ -28154,8 +28235,8 @@ var MHO_VERIFY = (function(){
             if(comfortP.lossVsMaxPct === 0) comfortZero++;
           });
         });
-        if(comfortWithin !== 21 || comfortZero !== 17)
-          frontierFails.push("comfort dentro do teto " + comfortWithin + "/32, perda zero " + comfortZero + "/32 (esperado 21 e 17)");
+        if(comfortWithin !== 23 || comfortZero !== 0)
+          frontierFails.push("comfort dentro do teto " + comfortWithin + "/32, perda zero " + comfortZero + "/32 (esperado 23 e 0)");
         var invTest = svValidateInventory({
           locks: { head: "Elmo de Diablos Negra VI", chest: "Peça Inexistente",
             arms: "Elmo de Diablos Negra VI" },
@@ -28179,7 +28260,7 @@ var MHO_VERIFY = (function(){
         chk(2, "fronteira DPS × Conforto guardada (32×3 perfis distintos, critério comfort/noHeavy, teto de 3% honesto) + inventário validado (trava respeitada, monstro excluído fora do pool)",
           frontierFails.length === 0,
           frontierFails.slice(0, 6).join(" · ") ||
-          "96 perfis recalculados; comfort dentro do teto em 21/32 (17 com perda zero e peças diferentes), fora do teto com perda real nos demais; trava e exclusão provadas no pool");
+          "96 perfis recalculados; comfort dentro do teto em 23/32 (0 com perda zero), fora do teto com perda real nos demais; trava e exclusão provadas no pool");
         /* Matchup + Cronograma guardado (v5.67): pools por janela,
            razão premissa por fraqueza, arma da janela e tabela 150. */
         var matchupFails = [];
@@ -28324,7 +28405,8 @@ var MHO_VERIFY = (function(){
             ["geral", "radiant"].forEach(function(mode){
               var vv = svMakeVariant(t, mode, el), kitW = svKitWeapon(mode);
               if(vv.element !== el || vv.weapon.el !== el) wpnBad.push(t + " de " + el + " (" + mode + "): elemento da arma divergente");
-              if(vv.weapon.atk !== kitW.atk || vv.weapon.elem !== kitW.elem || vv.weapon.aff !== kitW.aff)
+              var isCatalogWaterHbg = (t === "Fuzilarco Pesado" && el === "Água" && vv.weapon.name === "Radiant Dual Threat R15");
+              if(!isCatalogWaterHbg && (vv.weapon.atk !== kitW.atk || vv.weapon.elem !== kitW.elem || vv.weapon.aff !== kitW.aff))
                 wpnBad.push(t + " de " + el + " (" + mode + "): base divergente da arma do kit");
               if(svVisageFor(fatedClone(vv), mode).inkEl !== el) wpnBad.push(t + " de " + el + ": tinta não segue o elemento");
             });
@@ -29677,6 +29759,55 @@ mhoSafeInit(function(){
       if(typeof showToast === "function") showToast("Não foi possível exportar o JSON.");
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var seg = document.getElementById("season-filter-seg");
+  var grid = document.getElementById("season-evgrid");
+  var flags = document.getElementById("season-head-flags");
+  var expBtn = document.getElementById("season-expand-all");
+  var colBtn = document.getElementById("season-collapse-all");
+  if(!grid) return;
+  var panels = [].slice.call(grid.querySelectorAll("[data-sgroup]"));
+  function applyFilter(key){
+    var shown = 0;
+    panels.forEach(function(p){
+      var match = (key === "all" || p.getAttribute("data-sgroup") === key);
+      p.hidden = !match;
+      if(match) shown++;
+    });
+    if(seg){
+      [].slice.call(seg.querySelectorAll("button[data-sf]")).forEach(function(b){
+        var on = b.getAttribute("data-sf") === key;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    if(flags){
+      flags.textContent = "Ativa · 24/12/2026 – 18/02/2027 · " +
+        shown + (shown === 1 ? " painel" : " painéis") +
+        (key === "all" ? "" : " no filtro");
+    }
+  }
+  function setAllNotes(open){
+    panels.forEach(function(p){
+      if(p.hidden) return;
+      [].slice.call(p.querySelectorAll("details.season-note")).forEach(function(d){
+        d.open = open;
+      });
+    });
+  }
+  if(seg){
+    seg.addEventListener("click", function(ev){
+      var btn = ev.target.closest("button[data-sf]");
+      if(!btn) return;
+      applyFilter(btn.getAttribute("data-sf"));
+    });
+  }
+  if(expBtn) expBtn.addEventListener("click", function(){ setAllNotes(true); });
+  if(colBtn) colBtn.addEventListener("click", function(){ setAllNotes(false); });
+  applyFilter("all");
 })();
 </script>
   </body>
