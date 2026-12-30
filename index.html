@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.87)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.88)</title>
     <script>
       (function(){
         try{
@@ -6197,6 +6197,97 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
 @media (prefers-reduced-motion: reduce) {
   .back-to-top, details.season-note > summary::after { transition: none !important; }
 }
+
+/* ---- v5.88: Menos caixas e texto mais leve ---- */
+/* Barras de controle abertas (sem caixa pesada em cima de caixa) */
+#season-head,
+#team-head {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(233, 194, 92, .22) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 2px 14px !important;
+  margin-bottom: 18px !important;
+}
+#season-head::before, #season-head::after,
+#team-head::before, #team-head::after { display: none !important; content: none !important; }
+#season-head .team-label,
+#team-head .team-label,
+#team-head label {
+  color: #e9dec5 !important;
+}
+#season-head .team-head-flags,
+#team-head .team-head-flags {
+  color: #cfc3a8 !important;
+}
+#team-head #team-principal {
+  box-shadow: none !important;
+}
+@media (min-width: 900px) {
+  #team-head .team-head-right,
+  #season-head .team-head-right {
+    margin-left: auto;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Acordes como linhas divisórias leves (sem caixa dentro de caixa) */
+details.season-note > summary {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(88, 66, 36, .16) !important;
+  border-radius: 0 !important;
+  padding: 10px 2px !important;
+  margin-top: 6px !important;
+}
+details.season-note > summary:hover {
+  background: rgba(88, 66, 36, .05) !important;
+}
+details.season-note[open] > summary {
+  border-bottom: 1px dashed rgba(88, 66, 36, .14) !important;
+  margin-bottom: 8px;
+}
+
+/* Lista de monstros em linhas limpas (sem caixinhas individuais) */
+#tab-season .s1-monsters {
+  gap: 0 !important;
+}
+#tab-season .s1-mon {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(88, 66, 36, .12) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 7px 2px !important;
+}
+
+/* Leitura mais calma nos painéis da Temporada */
+#tab-season .panel {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .14) !important;
+}
+#tab-season .noteslist {
+  line-height: 1.55;
+  margin-top: 6px;
+}
+#tab-season .noteslist li {
+  margin-bottom: 6px;
+}
+#tab-season .panel .xsub {
+  margin-top: 8px;
+}
+
+/* Botões secundários mais leves */
+.btn-soft {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18) !important;
+  text-shadow: none !important;
+}
+
+/* Empty state sem moldura ornamental pesada */
+.empty-state {
+  box-shadow: none !important;
+  border-color: rgba(88, 66, 36, .2) !important;
+}
 </style>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-700-800.woff2" crossorigin />
@@ -6778,12 +6869,13 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
           <button type="button" class="btn-soft" id="season-expand-all">Abrir notas</button>
           <button type="button" class="btn-soft" id="season-collapse-all">Recolher notas</button>
         </div>
-        <div class="team-head-flags" id="season-head-flags" aria-live="polite">Ativa · 24/12/2026 – 18/02/2027</div>
+        <div class="team-head-flags" id="season-head-flags" aria-live="polite">12 painéis</div>
       </div>
       <div class="evgrid" id="season-evgrid" style="margin-bottom:18px;">
         <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Temporada 1 — aberta</h3><span class="evstatus">Ativa</span></div>
           <p class="xsub" style="margin:0 0 8px;"><b>24 dez 2026, 17h</b> até <b>18 fev 2027, 17h</b> (São Paulo) · 1ª metade até 22 jan · 2ª metade 22 jan–18 fev · <span id="season1-count"></span></p>
+          <details class="season-note"><summary>Detalhes da Temporada 1</summary>
           <ul class="noteslist">
             <li><b>Nova caçadora:</b> Yumia (17ª) · <b>a seguir:</b> Vitrana, 22 jan</li>
             <li><b>Novo parceiro:</b> Thornwind, grátis · <b>novo mapa:</b> Lago de Magma (5ª região)</li>
@@ -6793,7 +6885,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
             <li><b>Zinogre:</b> fraco contra Gelo primeiro, depois Água — e não existe arma do Zinogre (monstro, núcleo sem dano, evento e fonte de Wyvern Gem)</li>
             <li><b>Novas mecânicas:</b> Cristalização, Season Tempering, Season Shop, talento Synergy</li>
             <li><b>Temporada 0 encerrou:</b> todos os efeitos S0 expiraram — motor e danos já recalculados (antes/depois abaixo)</li>
-          </ul>
+          </ul></details>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — notas da Temporada 1</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário S1</a> · <a href="https://maxcrit.com/news/monster-hunter-outlanders-season-1-molten-sun-spark-of-blue-magma-lake-yumia" target="_blank" rel="noopener">maxcrit — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/" target="_blank" rel="noopener">MHOBuilds — Temporada 1</a> · <a href="https://mhobuilds.com/library/" target="_blank" rel="noopener">MHOBuilds Library</a> (índice de fontes dos registros: Armor, Visages, Skills) · <a href="https://huntercard.app/outlanders/en/library/" target="_blank" rel="noopener">HunterCard Library</a> (Combo DPS: rota pendente de verificação ao vivo para o dano da Yumia)</p>
         </div>
         <div class="panel" data-sgroup="novo">
@@ -6824,11 +6916,12 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
         </div>
         <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Thornwind — parceiro grátis · Vitrana a seguir</h3><span class="evstatus">Novo</span></div>
+          <details class="season-note"><summary>Detalhes de Thornwind e Vitrana</summary>
           <ul class="noteslist">
             <li><b>Thornwind</b> (SSR, Assalto; parceiros não têm elemento — o efeito dele é de Dragão): <b>grátis</b> no evento Rutaco's Rumbling Furnace até <b>21 jan, 23h59</b>, com missões diárias (1 cópia; +2 comprando Pot of Harvests ou Pot of Festivities). Também é recompensa do Battle Pass da 1ª metade, com visual de Nergigante.</li>
             <li>Efeito: quem leva Thornwind e gasta frascos de Serralâmina ganha <b>+25% de dano Dragão por 10 s</b>; aumenta o dano do grupo; Ultimate dispara os espinhos do corpo. É o parceiro-motivo da Yumia (está na grade, no Time e na build dela). Ainda não entra na conta de Parceiros do painel: os valores de impulso/esquadrão dele não foram publicados.</li>
             <li><b>Vitrana</b> (Lança · Gelo · Assalto · SSR, armadura inspirada em Kushala Daora): chega <b>22 jan, 00h</b> (São Paulo), banner “Frostwind Oath” até 18 fev, 16h59; evento “Oath of Nature”; revelada no jogo em 15 jan. <b>Sem build publicada</b> — o MHOBuilds só adiciona quando ela puder ser jogada.</li>
-          </ul>
+          </ul></details>
           <details class="season-note"><summary>Kit da Vitrana (configuração do cliente)</summary>
           <ul class="noteslist">
             <li>Gale Gauge (0–100): em 100 entra em Gale Shroud (skills aéreas mais fortes, libera Storm Overlord). Thrust (3 golpes; após o 3º, Skill 2 lança ao ar); Aerial Thrust; Aero Spiral.</li>
@@ -6890,6 +6983,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
         </div>
                 <div class="panel" data-sgroup="cat">
           <div class="evhead"><h3>Itens novos</h3><span class="evstatus">Novos</span></div>
+          <details class="season-note"><summary>Lista de itens novos</summary>
           <ul class="noteslist">
             <li><b>Wyvern Gem</b> — de Dodogama, Lavasioth ou Zinogre; necessário para R15.</li>
             <li><b>Cerulean Light Coins</b> — moeda da Season Shop, só vale na Temporada 1.</li>
@@ -6898,16 +6992,17 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
             <li><b>Wild Edge</b> — nova recompensa Épica de Urgent Requests, no lugar de Radiant Crystal.</li>
             <li>Correio de update: moldura “Evergreen Ode”, Zenny ×50.000, Verdant Dew ×30, Dewberry ×30 (+300 Rutacoins de compensação).</li>
             <li><b>Sem lista pública:</b> materiais dos monstros novos e nomes dos consumíveis novos (o GameWith só registra “novos tipos de consumível e nós de pesquisa”).</li>
-          </ul>
+          </ul></details>
           <p class="xsub">Fontes: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Temporada 1</a> · <a href="https://mhobuilds.com/season-1/calendar/" target="_blank" rel="noopener">MHOBuilds — calendário</a></p>
         </div>
         <div class="panel" data-sgroup="cat">
           <div class="evhead"><h3>Visagens e visuais novos</h3><span class="evstatus">Novos</span></div>
+          <details class="season-note"><summary>Lista de visagens e visuais</summary>
           <ul class="noteslist">
             <li><b>Visagens das builds S1</b> (novidade de cada conjunto não confirmada individualmente): <span id="s1-visage-inks"></span>; núcleos <span id="s1-visage-cores"></span>. <b>Zinogre não tem arma</b> — é só monstro, núcleo sem dano (Thunder Resistance +3), evento e fonte de Wyvern Gem; armas de Raio seguem as de Kadachi/Apex.</li>
             <li>Efeitos conhecidos: Ink of Dragon 4 peças (+24% dano Dragão por 60 s após Ultimate) · Ink of Combat 2 peças (Afinidade +5%). <b>Núcleos com dano publicado (v5.55):</b> <span id="s1-cores-damage"></span> — o Solver usa a melhor combinação núcleo + tinta por elemento/arma, com a condição na ficha. <span id="s1-cores-nodamage"></span>.</li>
             <li><b>Kushala Daora:</b> o efeito Tempest é <b>Season 0 only</b> (2 peças +3% de dano elemental, +10% com o monstro suprimido) e expirou em 24/12 — o "+5% com monstro suprimido" de 1 peça não existe em fonte publicada. Desde a v5.55 o Solver não usa mais o núcleo Kushala: vale a melhor combinação núcleo + tinta S1 publicada por elemento. Elder Dragon Visages à venda na Season Shop.</li>
-          </ul>
+          </ul></details>
           <details class="season-note"><summary>Armadura em camadas (layered)</summary>
           <ul class="noteslist">
             <li><b>Véu Celestial de Pluma Gélida</b> (Frostfeather Heaven Veil) — armadura de temporada da 1ª metade, 5 cores, via Season Shop e Urgent Requests.</li>
@@ -6918,6 +7013,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
         </div>
         <div class="panel" data-sgroup="novo">
           <div class="evhead"><h3>Sistemas, eventos e qualidade de vida</h3><span class="evstatus">Novo</span></div>
+          <details class="season-note"><summary>Resumo de sistemas e eventos</summary>
           <ul class="noteslist">
             <li><b>Cristalização:</b> partes quebradas ficam cobertas de cristal e sofrem bem menos dano; acertar a parte cristalizada com ataque efetivo suprime o cristal por um tempo e amolece a parte; depois cristaliza de novo. Vale em Season Story, Monster Challenge (Master), Marathon Hunt e Guild Clash.</li>
             <li><b>Season Tempering</b> (Proof of Mastery): 6 estágios, recompensas Cerulean Light Coins, Radiant Brush, Wild Radiance, Engraved Gems + novos Season Talents. Capítulos: 24 dez, 31 dez, 10 jan, 17 jan, 21 jan.</li>
@@ -6925,7 +7021,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
             <li><b>Season Shop:</b> aparências de temporada, Layered Apex Weapons, Elder Dragon Visages, caixas de Insight do Predestinado; Apex Treasures na 2ª metade.</li>
             <li><b>Urgent Requests</b> (ex-Anonymous Requests): sem compra de cartas, sem missões de captura, recompensas mais fáceis, pity visível, recompensa Épica = Wild Edge.</li>
             <li><b>Battle Pass:</b> 1ª metade até 22 jan (70 níveis; Thornwind com visual de Nergigante); 2ª metade até 18 fev (parceiro Aesko com visual de Kushala Daora).</li>
-          </ul>
+          </ul></details>
           <details class="season-note"><summary>Calendário de eventos</summary>
           <ul class="noteslist">
             <li>24 dez–22 jan: Blight of Thorns (Yumia) · Flor das Ruínas (teste) · Rumbling Furnace (Thornwind) · Hunting Invitation (Featured Contract ×10) · Pillar of the Desert (Arkaya).</li>
@@ -6941,23 +7037,25 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
         </div>
         <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Balanceamento dos 16 caçadores</h3><span class="evstatus">Patch</span></div>
+          <details class="season-note"><summary>Notas do patch de balanceamento</summary>
           <ul class="noteslist">
             <li><b>Predestinado:</b> Espada Longa Skill 3 mais forte; Espadão Skill 2 e 3 mais fortes; Serralâmina com resposta/co-op melhores, janela de Perfect Guard maior e dano de phial corrigido; Lança Dash Attack III e Finishing Leaping Strong Thrust mais fortes; <b>nova especialização Ailment</b> (Sono, Paralisia, Veneno, Explosão).</li>
             <li><b>Raya:</b> Skill 2 no Modo Demônio com acertos mais fáceis de aplicar; Stamina não recupera durante a Skill 3. <b>Pepper:</b> Ultimate não causa mais dano (só supressão); Skill 3 com mais dano.</li>
             <li><b>Stylia:</b> quase só visual/correções. <b>Freya, Luxheart, Keres, Arkaya:</b> correções de gatilhos (Insights agora disparam o efeito central da Visage Pink Rathian e Ink of Combat 4 peças). Haze, Madelyn, Midori, Rhodes, Luka, Ouyang Varen: só correções.</li>
             <li><b>Parceiros:</b> Ultimate dos Palicos de Assalto mais forte; novo Ultimate Unrivaled Boomerang; Ultimates de Rutaco Disruptor sem dano (só supressão).</li>
             <li>Os buffs não trazem valores novos publicados — por isso <b>não mudaram os coeficientes do motor</b>; só os efeitos expirados da Temporada 0 saíram da conta.</li>
-          </ul>
+          </ul></details>
           <p class="xsub">Fonte: <a href="https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update" target="_blank" rel="noopener">GameWith — Hunting Balance / Adventurer Changes</a></p>
         </div>
         <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Fim da Temporada 0 — o que expirou</h3><span class="evstatus archived">Encerrada</span></div>
+          <details class="season-note"><summary>O que expirou da Temporada 0</summary>
           <ul class="noteslist">
             <li>Maestria/despertar das Armas Apex S0 e opções de Visage limitadas à S0 <b>não contam mais</b> (HunterCard v0.10.0). O equipamento continua usável; os traços [Season 0 only] pararam.</li>
             <li>Reembolsos por correio: zenny de upgrade/despertar/temperar Armas Apex S0 (integral); Brushes e zenny de Resketch/Shuffle das visagens Ruger Aidal, Kushala Daora e Nergigante (upgrades de visagem não).</li>
             <li>Armas R12–14 não consomem mais Radiant Crystal; reembolso de Zenny ×20.000 por Radiant Crystal gasto; restantes trocáveis no NPC Ruck (data a anunciar).</li>
             <li>Apex Challenge Orders S0 expiraram; pedidos não aceitos/inacabados limpos; aparências e Orders S0 saíram da loja; títulos com emblema S0 não são mais obtíveis; contadores de “Fated One” e “Dragonspine Conqueror” pararam (progresso mantido).</li>
-          </ul>
+          </ul></details>
           <details class="season-note"><summary>Danos antes/depois — motor na Temporada 1</summary>
           <p class="xsub" style="margin:0 0 8px;">Na virada para a Temporada 1 (v5.42) saíram da conta a Maestria Apex (era ×1,08 contra Radiantes, exceto Duplas-lâminas) e a Tormenta 2 peças (+3% elemental). Na v5.55 (28/12) as <b>51 armaduras R15–17 e as visagens S1 entraram no Solver</b> com os dados publicados: os 32 ótimos foram re-provados por busca exata, <b>as mesmas 5 peças continuam ótimas nas 32</b> e o número mudou pela visagem (antes/depois abaixo; detalhe por visagem em Como o número é calculado). Fora da conta, por falta de dado: Synergy, buffs sem valor, defesa R15–17, armas R15 e a Yumia (sem dano publicado).</p>
           <p class="xsub" style="margin:10px 0 6px;"><b>v5.42 — virada S0→S1</b> (efeitos da Temporada 0 fora da conta; o “depois” daqui é o “antes” da v5.55)</p>
@@ -6970,6 +7068,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
         </div>
         <div class="panel" data-sgroup="patch">
           <div class="evhead"><h3>Sem dado ainda — não inventado</h3><span class="evstatus archived">Aberto</span></div>
+          <details class="season-note"><summary>Pendências sem dado publicado</summary>
           <ul class="noteslist">
             <li>Número de dano de nenhuma build da Yumia (GameWith, MHOBuilds e eso-ui não publicaram; Game8 parado em 23/11, sem Yumia).</li>
             <li>Nomes pt-BR das peças R15–17 e das skills novas; defesa por peça em R15–17 (nenhuma publicada — só R14 em 35 das 51 peças do catálogo de referência); skills base de Mad King e Cruel; ataque/elemento das armas Apex “- Accursed”; slot de Mad King's Lies VI e Mad King's Judgment VI.</li>
@@ -6977,7 +7076,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
             <li>Materiais dos monstros novos e consumíveis novos, itemizados; requisito de desbloqueio do Lago de Magma.</li>
             <li>Monstro do “???” Approaches.</li>
             <li>Data exata do Apex Ruger Aidal Umbral diverge entre fontes (~31 dez–01 jan). MHODB segue parado no lançamento (13 aventureiros, sem Temporada 1) — fonte autorizada só para checagem de atualização, nunca origem de preset, build, dano ou skill.</li>
-          </ul>
+          </ul></details>
         </div>
         <div class="panel ev-archived" data-sgroup="patch">
           <div class="evhead"><h3>Season 0: 29 out – 24 dez 2026</h3><span class="evstatus archived">Arquivada</span></div>
@@ -7226,6 +7325,7 @@ details.season-note > summary:focus-visible { outline: 2px solid #f0b429; outlin
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.88 — Menos caixas e texto mais leve (29/12/2026):</b> barras <code>#season-head</code> e <code>#team-head</code> abertas diretamente sobre o fundo (sem caixa pesada sobre caixa); <code>Restaurar melhor time</code> e <code>Copiar resumo</code> alinhados na mesma linha à direita no desktop; acordes <code>season-note</code> e lista de monstros com linhas divisórias limpas; listas longas da Temporada recolhidas por padrão (zero perda de dados — tudo em 1 clique ou via <b>Abrir notas</b>); botões secundários sem sombra pesada e contador da Temporada simplificado.</li>
           <li><b>Painel v5.87 — Refinamentos de UI e UX (29/12/2026):</b> abas superiores em português (Caçadores, Build, Presets, Time, Temporada) com persistência via hash na URL; botão flutuante <b>↑ Topo</b> em páginas longas; correção do corte de <i>Ótimas individuais</i> (Time) e <i>Patch &amp; S0</i> (Temporada no celular); círculos perfeitos nos botões <code>?</code>; chips do Solver sem sobrepor <i>Janela</i> no celular; remoção do blur durante o scroll; botão discreto para fechar o aviso da Temporada 1; contraste reforçado no texto secundário sobre fundo escuro; chevron visual nos acordes <code>season-note</code>.</li>
           <li><b>Painel v5.86 — Aba Season, Solver e 44/44 verificações verdes (29/12/2026):</b> barra de controle <code>#season-head</code> na aba Temporada (filtros Tudo / Novidades / Catálogo / Patch &amp; S0, contador dinâmico e Abrir/Recolher notas); conclusão dos 12 renomes visíveis Amigo → Parceiro (Season, metodologia e fórmula); <code>svOvercapCheck</code> agora detecta nível de skill acima do teto útil; botão <b>Travar</b> em 1 clique nas trocas de 1 peça de Próximos upgrades; <code>decoding="async"</code> na imagem de close e comentário <code>assets/types.ts</code> ajustado. Verificação automática zerada (44 passaram / 0 falharam, Oráculo 2.705.927 combinações OK): comparação de afinidade arredondada a 1 casa em BEST/optimalRealistic, asserções de Keres/Luka (6241/7760/6803) e fronteira (23/32 e 0/32), 42 notas de presets em <code>SEEDS</code> sincronizadas com o motor, 4 registros obsoletos de convergência removidos e exceção da arma catalogada <code>Radiant Dual Threat R15</code> (Fuzilarco Pesado de Água).</li>
           <li><b>Painel v5.85 — Solo ao vivo corrigido (29/12/2026):</b> a busca ao vivo do Solo passa a usar as calibrações de uptime por caçador (svSolverOpts passa o hunter id a svUptimeU), as mesmas do Oráculo e do kit B&B — antes valia só o bySkill global. O realista muda em 4/32: Luka geral 5.634 → 6.021 e Madelyn geral 4.041 → 4.249 (mesmas peças, Golpe Perfurante 0,95 e Disparo Potente Energizado 0,9 em vez de 0,7); Midori geral 4.920 → 4.905 e Ryunosuke geral 3.705 → 3.693 (a ótima troca de peças — o Acúmulo 0,5 global superestimava a build anterior). O teto teórico não muda. O envelope do B&B estende ao Solo (paridade 32/32 livre + travado vs o Solo corrigido); matchup e fronteira seguem no motor atual, e o Coop 4p fica fora do B&B — no motor atual ele ganha a mesma calibração por caçador no mesmo caminho. Oráculo não re-rodado.</li>
@@ -8331,8 +8431,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.87",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.87)",
+  version: "v5.88",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.88)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -26143,6 +26243,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.88: Menos caixas e texto mais leve — barras #season-head e #team-head abertas (sem caixa duplicada), ações do Time alinhadas na mesma linha à direita no desktop, acordes season-note e lista de monstros em linhas divisórias limpas, listas longas da Temporada recolhidas por padrão (1 clique ou Abrir notas) e botões secundários mais leves.",
     "v5.87: Refinamentos de UI/UX — navegação superior em português (Caçadores/Build/Presets/Time/Temporada) com persistência na URL (#hash), botão flutuante Voltar ao topo, correção do corte em Ótimas individuais (Time) e Patch & S0 (Season mobile), círculos perfeitos nos botões ?, chips do Solver sem sobrepor Janela no celular, remoção do blur de scroll, contraste reforçado e chevron visual nos acordes season-note.",
     "v5.86: Aba Season no padrão do Solver/Team (#season-head com filtros Tudo/Novidades/Catálogo/Patch & S0 e Abrir/Recolher notas), 12 renomes visíveis Amigo→Parceiro, overcap de nível de skill em svOvercapCheck, botão Travar em 1 clique em Próximos upgrades, decoding=async e suíte de verificação zerada (44/44 verdes: arredondamento de afinidade, Keres/Luka, fronteira 23/32 e 0/32, 42 notas de presets SEEDS, 4 convergências obsoletas e Radiant Dual Threat R15).",
     "v5.85: Solo ao vivo corrigido — svSolverOpts passa o hunter id a svUptimeU, e a busca ao vivo do Solo usa as calibrações bySkill por caçador (as mesmas do Oráculo e do kit B&B); antes valia só o bySkill global. Realista muda em 4/32: Luka geral 5634 → 6021 e Madelyn geral 4041 → 4249 (mesmas peças); Midori geral 4920 → 4905 e Ryunosuke geral 3705 → 3693 (ótima troca de peças). Teto teórico intacto. Envelope do B&B estende ao Solo (paridade 32/32 livre + travado); matchup e fronteira seguem no motor atual; Coop 4p fora do B&B. Oráculo não re-rodado.",
@@ -29922,8 +30023,7 @@ mhoSafeInit(function(){
       });
     }
     if(flags){
-      flags.textContent = "Ativa · 24/12/2026 – 18/02/2027 · " +
-        shown + (shown === 1 ? " painel" : " painéis") +
+      flags.textContent = shown + (shown === 1 ? " painel" : " painéis") +
         (key === "all" ? "" : " no filtro");
     }
   }
