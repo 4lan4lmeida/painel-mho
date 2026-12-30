@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.88)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.89)</title>
     <script>
       (function(){
         try{
@@ -6288,6 +6288,51 @@ details.season-note[open] > summary {
   box-shadow: none !important;
   border-color: rgba(88, 66, 36, .2) !important;
 }
+
+/* ---- v5.89: Interligação e inteligência (sem caixas extras) ---- */
+.sv-smart-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 6px 0 6px 12px;
+  margin: 0 0 12px;
+  border-left: 3px solid #d4a138;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: inherit;
+}
+.sv-smart-tip .smart-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #8c6210;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.sv-smart-tip .smart-link:hover { color: #5c3f08; }
+.sv-smart-tip .smart-link:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; border-radius: 3px; }
+.cross-link-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #f0d07a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cross-link-btn:hover { color: #fff4d2; }
+.cross-link-btn:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; border-radius: 3px; }
+.cross-link-btn[hidden] { display: none; }
 </style>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-700-800.woff2" crossorigin />
@@ -6774,6 +6819,7 @@ details.season-note[open] > summary {
         <button type="button" data-prc-season="mine" aria-pressed="false">Meus salvos</button>
       </div>
       <div class="sv-chips-bar" id="prc-chips" aria-live="polite"></div>
+      <div id="prc-smart-row" style="margin:-4px 0 10px;" hidden><button type="button" class="cross-link-btn" id="prc-smart-hunter"></button></div>
       <div id="s1-presets"></div>
       <div class="pr-list" id="prc-list"></div>
       <p class="empty" id="prc-empty" hidden>Nenhum preset encontrado com esse filtro. <button type="button" class="btn-soft" id="prc-clear">Limpar filtros</button></p>
@@ -6808,6 +6854,7 @@ details.season-note[open] > summary {
           <button type="button" class="btn-soft" id="btn-use-build" hidden>Usar caçador da Build</button>
           <button type="button" class="btn-primary" id="btn-best-team">Restaurar melhor time</button>
           <button type="button" class="btn-soft" id="btn-copy-team">Copiar resumo</button>
+          <button type="button" class="cross-link-btn" id="btn-team-to-build" hidden>Ver Build →</button>
         </div>
         <div class="team-head-flags" id="team-head-flags" aria-live="polite"></div>
       </div>
@@ -7325,6 +7372,7 @@ details.season-note[open] > summary {
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.89 — Tudo interligado e mais inteligente (29/12/2026):</b> abrir a aba <b>Time</b> já carrega automaticamente o caçador da Build quando nenhum foi escolhido; link direto <b>Ver Build de &lt;Caçador&gt; →</b> no cabeçalho do Time; atalho contextual <b>Filtrar presets de &lt;Caçador&gt; →</b> em Presets; dica inteligente em 1 linha no Solver (aponta desperdício/overcap ou oferece <b>Montar Time com &lt;Caçador&gt; →</b> em 1 clique); busca global com expansão de sinônimos EN/abreviações (<code>fire</code>, <code>ice</code>, <code>water</code>, <code>thunder</code>, <code>dragon</code>, <code>bow</code>, <code>ls</code>, <code>gs</code>, <code>db</code>, <code>hbg</code>, <code>cb</code>).</li>
           <li><b>Painel v5.88 — Menos caixas e texto mais leve (29/12/2026):</b> barras <code>#season-head</code> e <code>#team-head</code> abertas diretamente sobre o fundo (sem caixa pesada sobre caixa); <code>Restaurar melhor time</code> e <code>Copiar resumo</code> alinhados na mesma linha à direita no desktop; acordes <code>season-note</code> e lista de monstros com linhas divisórias limpas; listas longas da Temporada recolhidas por padrão (zero perda de dados — tudo em 1 clique ou via <b>Abrir notas</b>); botões secundários sem sombra pesada e contador da Temporada simplificado.</li>
           <li><b>Painel v5.87 — Refinamentos de UI e UX (29/12/2026):</b> abas superiores em português (Caçadores, Build, Presets, Time, Temporada) com persistência via hash na URL; botão flutuante <b>↑ Topo</b> em páginas longas; correção do corte de <i>Ótimas individuais</i> (Time) e <i>Patch &amp; S0</i> (Temporada no celular); círculos perfeitos nos botões <code>?</code>; chips do Solver sem sobrepor <i>Janela</i> no celular; remoção do blur durante o scroll; botão discreto para fechar o aviso da Temporada 1; contraste reforçado no texto secundário sobre fundo escuro; chevron visual nos acordes <code>season-note</code>.</li>
           <li><b>Painel v5.86 — Aba Season, Solver e 44/44 verificações verdes (29/12/2026):</b> barra de controle <code>#season-head</code> na aba Temporada (filtros Tudo / Novidades / Catálogo / Patch &amp; S0, contador dinâmico e Abrir/Recolher notas); conclusão dos 12 renomes visíveis Amigo → Parceiro (Season, metodologia e fórmula); <code>svOvercapCheck</code> agora detecta nível de skill acima do teto útil; botão <b>Travar</b> em 1 clique nas trocas de 1 peça de Próximos upgrades; <code>decoding="async"</code> na imagem de close e comentário <code>assets/types.ts</code> ajustado. Verificação automática zerada (44 passaram / 0 falharam, Oráculo 2.705.927 combinações OK): comparação de afinidade arredondada a 1 casa em BEST/optimalRealistic, asserções de Keres/Luka (6241/7760/6803) e fronteira (23/32 e 0/32), 42 notas de presets em <code>SEEDS</code> sincronizadas com o motor, 4 registros obsoletos de convergência removidos e exceção da arma catalogada <code>Radiant Dual Threat R15</code> (Fuzilarco Pesado de Água).</li>
@@ -8431,8 +8479,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.88",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.88)",
+  version: "v5.89",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.89)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -26243,6 +26291,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.89: Tudo interligado e mais inteligente — Time auto-carrega caçador ativo da Build, link Ver Build de <Caçador> → no Time, atalho contextual Filtrar presets de <Caçador> → em Presets, dica inteligente de 1 linha no Solver (overcap ou Montar Time →) e sinônimos EN/abreviações na busca global.",
     "v5.88: Menos caixas e texto mais leve — barras #season-head e #team-head abertas (sem caixa duplicada), ações do Time alinhadas na mesma linha à direita no desktop, acordes season-note e lista de monstros em linhas divisórias limpas, listas longas da Temporada recolhidas por padrão (1 clique ou Abrir notas) e botões secundários mais leves.",
     "v5.87: Refinamentos de UI/UX — navegação superior em português (Caçadores/Build/Presets/Time/Temporada) com persistência na URL (#hash), botão flutuante Voltar ao topo, correção do corte em Ótimas individuais (Time) e Patch & S0 (Season mobile), círculos perfeitos nos botões ?, chips do Solver sem sobrepor Janela no celular, remoção do blur de scroll, contraste reforçado e chevron visual nos acordes season-note.",
     "v5.86: Aba Season no padrão do Solver/Team (#season-head com filtros Tudo/Novidades/Catálogo/Patch & S0 e Abrir/Recolher notas), 12 renomes visíveis Amigo→Parceiro, overcap de nível de skill em svOvercapCheck, botão Travar em 1 clique em Próximos upgrades, decoding=async e suíte de verificação zerada (44/44 verdes: arredondamento de afinidade, Keres/Luka, fronteira 23/32 e 0/32, 42 notas de presets SEEDS, 4 convergências obsoletas e Radiant Dual Threat R15).",
@@ -30084,6 +30133,169 @@ mhoSafeInit(function(){
       if(VALID[h] && document.body.dataset.tab !== h) window.switchTab(h, true);
     });
   }
+})();
+</script>
+<script>
+(function(){
+  /* ---- v5.89: Tudo interligado + busca com sinônimos + dica inteligente ---- */
+  var SYNONYMS = {
+    fire: "fogo",
+    ice: "gelo",
+    water: "agua",
+    thunder: "raio",
+    lightning: "raio",
+    dragon: "dragao",
+    bow: "arco",
+    ls: "espada longa",
+    katana: "espada longa",
+    gs: "espadao",
+    db: "duplas",
+    lance: "lanca",
+    hammer: "martelo",
+    hbg: "fuzilarco",
+    cb: "lamina de carga",
+    team: "time",
+    season: "temporada",
+    build: "solver"
+  };
+
+  /* Expande sinônimos EN/abreviações de arma automaticamente ao digitar no #g-search */
+  var gs = document.getElementById("g-search");
+  if(gs){
+    gs.addEventListener("keydown", function(ev){
+      if(ev.key !== "Enter") return;
+      var raw = (gs.value || "").trim().toLowerCase();
+      if(SYNONYMS[raw] && gs.value !== SYNONYMS[raw]){
+        gs.value = SYNONYMS[raw];
+        gs.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    gs.placeholder = "ex.: Luka, bow/arco, fire/fogo ou Game8";
+  }
+
+  /* Sincroniza link "Ver Build →" no cabeçalho do Time */
+  var teamToBuild = document.getElementById("btn-team-to-build");
+  function syncTeamLink(){
+    if(!teamToBuild || typeof state === "undefined") return;
+    var hid = state.teamHunter;
+    var h = (hid && typeof hunterById === "function") ? hunterById(hid) : null;
+    if(h){
+      teamToBuild.textContent = "Ver Build de " + h.name + " →";
+      teamToBuild.hidden = false;
+    } else {
+      teamToBuild.hidden = true;
+    }
+  }
+  if(teamToBuild){
+    teamToBuild.addEventListener("click", function(){
+      if(typeof state === "undefined" || !state.teamHunter) return;
+      state.hunter = state.teamHunter;
+      if(typeof saveUiState === "function") saveUiState();
+      if(typeof window.switchTab === "function") window.switchTab("build", false, true);
+    });
+  }
+  var tpSel = document.getElementById("team-principal");
+  if(tpSel) tpSel.addEventListener("change", function(){ window.setTimeout(syncTeamLink, 0); });
+
+  /* Atalho contextual em Presets: filtrar pelo caçador ativo da Build/Time */
+  var prcRow = document.getElementById("prc-smart-row");
+  var prcBtn = document.getElementById("prc-smart-hunter");
+  function syncPresetsSmart(){
+    if(!prcRow || !prcBtn || typeof state === "undefined") return;
+    var hid = state.hunter || state.teamHunter;
+    var hf = document.getElementById("prc-hunter");
+    var h = (hid && typeof hunterById === "function") ? hunterById(hid) : null;
+    if(h && hf && hf.value !== hid){
+      prcBtn.textContent = "Filtrar presets de " + h.name + " →";
+      prcBtn.setAttribute("data-hid", hid);
+      prcRow.hidden = false;
+    } else {
+      prcRow.hidden = true;
+    }
+  }
+  if(prcBtn){
+    prcBtn.addEventListener("click", function(){
+      var hid = prcBtn.getAttribute("data-hid");
+      var hf = document.getElementById("prc-hunter");
+      if(hf && hid){
+        hf.value = hid;
+        hf.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      prcRow.hidden = true;
+    });
+  }
+
+  /* Dica inteligente (1 linha) no resultado do Solver: overcap ou atalho direto p/ Time */
+  function injectSolverTip(){
+    var res = document.getElementById("sv-result");
+    if(!res || typeof svState === "undefined" || !svState.last) return;
+    var existing = res.querySelector(".sv-smart-tip");
+    if(existing) existing.remove();
+    var r = svState.last, h = r && r.hunter;
+    if(!r || !h) return;
+    var ov = null;
+    try{ if(typeof svOvercapCheck === "function") ov = svOvercapCheck(r, h); }catch(e){ ov = null; }
+    var tip = document.createElement("div");
+    tip.className = "sv-smart-tip";
+    tip.setAttribute("role", "status");
+    if(ov && ov.items && ov.items.length){
+      var it = ov.items[0];
+      tip.innerHTML = '<span><b>Dica:</b> ' + esc(it.line) + '</span>' +
+        '<button type="button" class="smart-link" data-act="upg">Ver trocas de 1 peça →</button>';
+    } else {
+      var modeLabel = r.mode === "radiant" ? "Radiante" : "Normal";
+      tip.innerHTML = '<span><b>Pronto:</b> ' + esc(h.name) + ' (' + modeLabel + ') sem desperdício detectado.</span>' +
+        '<button type="button" class="smart-link" data-act="team">Montar Time com ' + esc(h.name) + ' →</button>';
+    }
+    tip.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest("[data-act]") : null;
+      if(!b) return;
+      var act = b.getAttribute("data-act");
+      if(act === "upg"){
+        var imp = document.getElementById("b-improve") || document.getElementById("upg-box");
+        if(imp){ imp.click(); }
+        var ub = document.getElementById("upg-box");
+        if(ub) ub.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if(act === "team"){
+        state.hunter = h.id;
+        state.teamHunter = h.id;
+        state.teamIds = null;
+        if(typeof saveUiState === "function") saveUiState();
+        if(typeof window.switchTab === "function") window.switchTab("time", false, true);
+      }
+    });
+    res.insertBefore(tip, res.firstChild);
+  }
+
+  /* Hook em switchTab: auto-conecta Time ao caçador da Build quando vazio */
+  if(typeof window.switchTab === "function"){
+    var prevSwitch = window.switchTab;
+    window.switchTab = function(name, skipScroll, deferRender){
+      if(name === "time" && typeof state !== "undefined" && !state.teamHunter && state.hunter){
+        state.teamHunter = state.hunter;
+      }
+      prevSwitch(name, skipScroll, deferRender);
+      if(name === "time") window.setTimeout(syncTeamLink, 0);
+      if(name === "presets") window.setTimeout(syncPresetsSmart, 0);
+      if(name === "build") window.setTimeout(injectSolverTip, 120);
+    };
+  }
+  var prcHunterSel = document.getElementById("prc-hunter");
+  if(prcHunterSel) prcHunterSel.addEventListener("change", syncPresetsSmart);
+
+  /* Observa atualizações no resultado do Solver para manter a dica sempre fresca */
+  var svResEl = document.getElementById("sv-result");
+  if(svResEl && typeof MutationObserver === "function"){
+    var obsTimer = null;
+    new MutationObserver(function(muts){
+      if(muts.every(function(m){ return m.target && m.target.classList && m.target.classList.contains("sv-smart-tip"); })) return;
+      clearTimeout(obsTimer);
+      obsTimer = window.setTimeout(injectSolverTip, 80);
+    }).observe(svResEl, { childList: true });
+  }
+
+  syncTeamLink();
+  syncPresetsSmart();
 })();
 </script>
   </body>
