@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.83)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.84)</title>
     <script>
       (function(){
         try{
@@ -7036,6 +7036,7 @@ section > .sub { opacity: 1; }
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.84 — Solver B&B dentro do painel (29/12/2026):</b> o kit portado (branch-and-bound exato) vira o caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa — paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, número por número vs o Oráculo; B&B == força bruta no subconjunto). A busca roda num module worker com indicador de progresso e cancelamento; o resultado volta avaliado pelo motor do painel e qualquer divergência cai de volta para o motor atual, sem erro visível. Matchup (monstro/janela/travas), variante do Predestinado, regras, marmita > 0, o perfil Solo e a fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.83 — Solver inteligente (29/12/2026):</b> detector de overcap/desperdício na ficha (afinidade acima de 100% e skills que não pagam dano no cenário, medidas por ablação com o motor, com a peça a trocar); Diff automático no comparativo (o que cada fonte ganha/perde contra o Painel — dano, afinidade, EHP e níveis de skill, ganho em verde e perda em vermelho); ranking de próximos upgrades na aba Próxima melhoria (testa trocar 1 peça por vez pelo pool canônico em lotes, sem travar a tela, e mostra as 3 melhores). "Amigo" residual unificado para "Parceiro" na Build e em Presets. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.82 — Aba Time no padrão do Solver (29/12/2026):</b> cabeçalho fixo com Principal (busca com /), Alvo (Normal/Radiante) e Critério (Harmonia/Ótimas individuais) + Restaurar melhor time e Copiar resumo; "Usar caçador da Build" quando o Principal diverge da Build e badge "Composição personalizada" quando há troca manual; faixa read-only "Calculando com ajustes do Solver:" só com os parâmetros que de fato recalculam o time (Fã de Marmita, skills excluídas, exigências, defesa mínima e só peças que tenho); placar com delta contra o outro critério e resumo de 1 linha das sinergias; grade de 4 cards compactos com Trocar inline nos slots 2–4, "Ver build" expansível e "Abrir na Build"; "Sinergias ativas" e "Alternativa equilibrada" (recolhida por padrão) com popovers ?; estado vazio com atalhos S1 (Yumia, Keres, Freya, Stylia); selos "Fora do cálculo numérico" (Yumia) e "Bônus não publicado" (Thornwind); "Amigo" unificado para "Parceiro" e "Companheiros" para "Integrantes" na aba. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
           <li><b>Painel v5.81 — Ficha do caçador e Presets no padrão do Solver (29/12/2026):</b> topo compacto (dano Normal/Radiante, selo do cenário, delta vs documentada) + faixa clicável "Parâmetros alterados · Recalcular build" no lugar do badge "Build desatualizada"; Armadura e Visagem e parceiro abertos, resto em 5 abas internas (Habilidades, Próxima melhoria, Intervalo, Jogabilidade, Presets do caçador); "Jogabilidade — GameWith" vira "Jogabilidade" com "Fonte: GameWith" no rodapé; selos "Visagem expirada (Raio)" e "Fora do Solver" (Yumia, com link para o guia S1); Presets com chips de temporada (Todos, Temporada 1, S0 recalculado, Meus salvos), barra de chips ativos com "Limpar filtros", Origens em 1 linha + popover ?, "Salvar preset atual" e selos por card (S1, S0 recalc., Visagem expirada, Sem dano publicado) com no máximo 2 ações por card ("Abrir na Build" + "Travar no Solver"; Yumia: "Ver guia S1"). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.</li>
@@ -8137,8 +8138,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.83",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.83)",
+  version: "v5.84",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.84)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -20017,6 +20018,146 @@ function svScrollResult(){
     window.scrollTo({ top: Math.max(0, top + window.scrollY - 12),
       behavior: REDUCED.matches ? "auto" : "smooth" });
 }
+/* ===== Solver B&B (v5.84) =====
+   O Solver B&B (kit portado, paridade 32/32 provada) substitui o caminho de
+   busca do Solver quando o estado está dentro do envelope provado; fora
+   dele — matchup (monstro/janela/travas), variante do Predestinado, regras
+   (required/minDef/owned/robusto), marmita > 0 ou opts não provados
+   (afinidade externa, Keepsake 50, perfil Físico×Elemental, comida dourada,
+   Skill Beads, Coop) — o motor atual (SearchRunner) continua sendo o
+   caminho, intacto. A fronteira (Conforto/Sem condicionais) também fica no
+   motor atual: os perfis comfort/noHeavy do kit ainda não têm paridade
+   provada contra o painel. O perfil Solo também fica no motor atual: o
+   U da busca ao vivo (svSolverOpts) não carrega a calibração por caçador
+   (svUptimeU sem hid) — o solo do kit confere com o Oráculo realista,
+   não com a busca ao vivo (Luka geral: 6021 com hid vs 5634 sem hid).
+   Qualquer falha do worker ou divergência entre
+   o dano do kit e o do painel cai de volta para o motor atual, sem erro
+   visível. Flag interna (const) — sem interruptor na tela nesta versão. */
+function svBbEligible(){
+  if(!BB_ENGINE_ENABLED) return false;
+  if(svActiveVariant(svState.mode)) return false;
+  if(svMatchupActive()) return false;
+  if(BuildRules.isActive()) return false;
+  if(BentoUptime.pct() !== 0) return false;
+  if(svState.extAff || svState.keepsake === 50 ||
+     (svState.peProfile && svState.peProfile !== '1:1') ||
+     svState.goldenFood || svSolverBeadLv()) return false;
+  if(svState.uptimeMode && svState.uptimeMode !== 'pico') return false;
+  return !!svBbFamilyProbes();
+}
+function svBbFamilyProbes(){
+  var probes = [];
+  var fams = svState.excludedMonsters || [];
+  for(var i = 0; i < fams.length; i++){
+    var fam = fams[i], probe = null;
+    for(var j = 0; j < SV_PIECES.length; j++){
+      if(svMonsterFamily(SV_PIECES[j].set) === fam){ probe = SV_PIECES[j].name; break; }
+    }
+    if(!probe) return null;
+    probes.push({ family: fam, pieceName: probe });
+  }
+  return probes;
+}
+var BbRunner = (function(){
+  var worker = null, failed = false, seq = 0;
+  var current = null, queue = [];
+  function ensure(){
+    if(worker || failed) return worker;
+    try{
+      worker = new Worker('scripts/mho-bb/worker.mjs', { type: 'module' });
+      worker.onmessage = onMsg;
+      worker.onerror = onErr;
+    }catch(e){ failed = true; worker = null; }
+    return worker;
+  }
+  function onMsg(e){
+    var m = e.data || {}, j = current;
+    if(!j || j.id !== m.id) return;
+    if(m.t === 'p'){
+      if(j.onProgress && !j.dead) j.onProgress({ leaves: m.pr.nodesVisited || 0, pruned: m.pr.nodesPruned || 0, total: 1000000 });
+      return;
+    }
+    current = null;
+    var out = m.out || {};
+    if(out.cancelled){ if(!j.dead && j.onDone) j.onDone({ cancelled: true }); }
+    else if(out.bbError){ fallback(j, out.bbError); }
+    else finish(j, out);
+    pump();
+  }
+  function onErr(){
+    failed = true;
+    try{ if(worker) worker.terminate(); }catch(e){}
+    worker = null;
+    var j = current; current = null;
+    if(j) fallback(j, 'worker B&B indisponível');
+    pump();
+  }
+  function fallback(j, reason){
+    if(j.dead) return;
+    j.dead = true;
+    try{ if(window.console) console.warn('[B&B] fallback para o motor atual:', reason); }catch(e){}
+    if(j.onFallback) j.onFallback(reason);
+  }
+  function finish(j, raw){
+    if(j.dead) return;
+    var h = hunterById(j.spec.hid);
+    if(!h){ fallback(j, 'caçador desconhecido'); return; }
+    var pieceObjs = SLOTS.map(function(slot){ return SV_PIECE_BY_NAME[(raw.pieceNamesBySlot || {})[slot]]; }).filter(Boolean);
+    if(pieceObjs.length !== 5){ fallback(j, 'B&B devolveu peças incompletas'); return; }
+    var opts = j.spec.opts || {};
+    var det;
+    try{ det = svDamageOfPieces(h, j.spec.mode, pieceObjs, opts); }catch(e){ fallback(j, 'avaliação do painel falhou'); return; }
+    if(Math.round(det.dmg) !== Math.round(raw.kitDamage)){
+      try{ if(window.console) console.warn('[B&B] divergência painel vs kit:', j.spec.hid, j.spec.mode, 'painel', det.dmg, 'kit', raw.kitDamage); }catch(e){}
+      fallback(j, 'divergência B&B vs painel');
+      return;
+    }
+    var docPieces = svDocPieces(h, j.spec.mode);
+    var doc = null;
+    if(docPieces.length === 5){
+      try{ doc = svDamageOfPieces(h, j.spec.mode, docPieces, opts); }catch(e){ doc = null; }
+    }
+    var best = { dmg: det.dmg, physDmg: det.physDmg, elemDmg: det.elemDmg, aff: det.aff, def: det.def,
+      weapon: det.weapon, pieceObjs: det.pieceObjs, skills: det.skills, beadLv: null,
+      visage: det.visage, buddyName: det.buddyName, levels: det.levels };
+    if(!j.dead && j.onDone) j.onDone({ best: best, doc: doc || best, proven: true, ms: raw.ms, nodes: raw.nodes });
+  }
+  function pump(){
+    if(current || !queue.length) return;
+    var j = queue.shift();
+    if(j.dead){ pump(); return; }
+    var w = ensure();
+    if(!w){ fallback(j, 'worker B&B indisponível'); pump(); return; }
+    current = j;
+    w.postMessage({ id: j.id, job: {
+      hid: j.spec.hid, mode: j.spec.mode, scenario: j.spec.scenario,
+      lockedBySlot: j.spec.lockedBySlot || null, familyProbes: j.spec.familyProbes || []
+    } });
+  }
+  return {
+    run: function(spec, onProgress, onDone, onFallback){
+      var w = ensure();
+      if(!w) return null;
+      var j = { id: ++seq, spec: spec, onProgress: onProgress, onDone: onDone, onFallback: onFallback, dead: false };
+      queue.push(j);
+      pump();
+      return { cancel: function(){
+        j.dead = true;
+        var i = queue.indexOf(j); if(i >= 0){ queue.splice(i, 1); return; }
+        if(current === j){
+          /* O B&B é síncrono e bloqueia o worker: o cancelamento por
+             mensagem não chega no meio do solve — encerra o worker (o
+             próximo job recria, com módulo e dados em cache). A UI do
+             cancelamento é restaurada por quem chamou cancel(). */
+          try{ if(worker) worker.terminate(); }catch(e){}
+          worker = null; current = null;
+          pump();
+        }
+      } };
+    }
+  };
+})();
 function svRunDeferred(fromUser){
   if(!svState.hunter) return;
   var status = document.getElementById('sv-status');
@@ -20119,13 +20260,15 @@ function svRun(fromUser){
     matchup: svCurrentMatchup(),
     trapCost: null
   } : null;
-  svState.activeSearch = SearchRunner.run({ hid: h.id, mode: mode, lockedBySlot: svState.locks, excludedMonsters: svState.excludedMonsters, constraints: trapConstraints, window: svState.window, variant: variant, opts: svSolverOpts(), priority: 'user' },
-    function(pr){
+  var solverOpts = svSolverOpts();
+  solverOpts.window = svState.window || 'completo';
+  var searchSpec = { hid: h.id, mode: mode, lockedBySlot: svState.locks, excludedMonsters: svState.excludedMonsters, constraints: trapConstraints, window: svState.window, variant: variant, opts: solverOpts, priority: 'user' };
+  var onSearchProgress = function(pr){
       var ratio = pr.total > 0 ? Math.min(0.95, Math.max(0.08, (pr.leaves + pr.pruned) / pr.total)) : 0.5;
       progBar.style.transform = 'scaleX(' + ratio + ')';
       status.textContent = 'Avaliando ' + fmt(svWindowPoolCount(svState.window || 'completo')) + ' peças no pool. Pode cancelar a qualquer momento.';
-    },
-    function(out){
+  };
+  var onSearchDone = function(out){
      scheduleTransition("solver-result", function(){
       svState.activeSearch = null;
       if(out.cancelled && !out.best){
@@ -20205,8 +20348,16 @@ function svRun(fromUser){
         });
       }
      }, document.getElementById('sv-result'));
-    }
-  );
+  };
+  var bbHandle = null;
+  if(svBbEligible()){
+    bbHandle = BbRunner.run({ hid: h.id, mode: mode, scenario: 'theoretical',
+      lockedBySlot: svState.locks, familyProbes: svBbFamilyProbes(), opts: solverOpts },
+      onSearchProgress, onSearchDone, function(){
+        svState.activeSearch = SearchRunner.run(searchSpec, onSearchProgress, onSearchDone);
+      });
+  }
+  svState.activeSearch = bbHandle || SearchRunner.run(searchSpec, onSearchProgress, onSearchDone);
 }
 
 
@@ -25772,6 +25923,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.84: Solver B&B dentro do painel — kit portado (branch-and-bound exato) como caminho de busca do Solver atrás de flag, com o motor atual intacto como alternativa; paridade provada no bundle do navegador (32/32 teórico, com e sem travas/exclusões, vs o Oráculo; B&B == força bruta no subconjunto); busca em module worker com progresso e cancelamento, resultado reavaliado pelo motor do painel com fallback silencioso em divergência; matchup, variante do Predestinado, regras, marmita > 0, perfil Solo e fronteira seguem no motor atual. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.83: Solver inteligente — detector de overcap/desperdício na ficha, Diff automático no comparativo e ranking de próximos upgrades (1 peça por vez, pool canônico, em lotes); Amigo → Parceiro na Build e em Presets. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.82: aba Time no padrão do Solver — cabeçalho com Principal/Alvo/Critério, faixa de ajustes herdados do Solver (só Fã de Marmita, skills excluídas, exigências, defesa mín. e só peças que tenho), 4 cards compactos com Trocar inline, popovers ?, estado vazio com atalhos S1, selos Yumia/Thornwind; Amigo → Parceiro e Companheiros → Integrantes na aba. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
     "v5.81: Ficha do caçador e Presets no padrão do Solver — topo compacto com selo do cenário e delta, faixa dirty clicável, 5 abas internas, selos S1, chips de temporada e barra de chips ativos em Presets, Origens em 1 linha + popover, 'Salvar preset atual', selos por card com no máximo 2 ações. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
