@@ -1,0 +1,11 @@
+{
+  "name": "painel-mho",
+  "private": true,
+  "type": "module",
+  "description": "Painel estático de Monster Hunter Outlanders (index.html autocontido + utilitários JS/TS).",
+  "scripts": {
+    "check": "bun scripts/painel-check.ts",
+    "check:node": "node --experimental-strip-types scripts/painel-check.ts",
+    "test": "node --test scripts/*.test.mjs"
+  }
+}
