@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.89)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.90)</title>
     <script>
       (function(){
         try{
@@ -7372,6 +7372,7 @@ details.season-note[open] > summary {
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.90 — Mais TypeScript e JavaScript modular (30/12/2026):</b> adicionados <code>tsconfig.json</code> estrito (<code>noEmit</code>, zero dependências), <code>package.json</code> com scripts <code>check</code>/<code>test</code>, validador tipado <code>scripts/painel-check.ts</code> (executa em Bun ou Node com <code>--experimental-strip-types</code>, checando sintaxe JS, versão, assets, IDs, hooks de UI, 32/32 <code>BEST</code> e presets <code>SEEDS</code>), módulo ES puro <code>scripts/mho-ui-utils.mjs</code> com testes nativos em <code>scripts/mho-ui-utils.test.mjs</code> (<code>node --test</code>) e novos tipos de UI/Solver em <code>assets/types.ts</code>. O <code>index.html</code> segue 100% autocontido.</li>
           <li><b>Painel v5.89 — Tudo interligado e mais inteligente (29/12/2026):</b> abrir a aba <b>Time</b> já carrega automaticamente o caçador da Build quando nenhum foi escolhido; link direto <b>Ver Build de &lt;Caçador&gt; →</b> no cabeçalho do Time; atalho contextual <b>Filtrar presets de &lt;Caçador&gt; →</b> em Presets; dica inteligente em 1 linha no Solver (aponta desperdício/overcap ou oferece <b>Montar Time com &lt;Caçador&gt; →</b> em 1 clique); busca global com expansão de sinônimos EN/abreviações (<code>fire</code>, <code>ice</code>, <code>water</code>, <code>thunder</code>, <code>dragon</code>, <code>bow</code>, <code>ls</code>, <code>gs</code>, <code>db</code>, <code>hbg</code>, <code>cb</code>).</li>
           <li><b>Painel v5.88 — Menos caixas e texto mais leve (29/12/2026):</b> barras <code>#season-head</code> e <code>#team-head</code> abertas diretamente sobre o fundo (sem caixa pesada sobre caixa); <code>Restaurar melhor time</code> e <code>Copiar resumo</code> alinhados na mesma linha à direita no desktop; acordes <code>season-note</code> e lista de monstros com linhas divisórias limpas; listas longas da Temporada recolhidas por padrão (zero perda de dados — tudo em 1 clique ou via <b>Abrir notas</b>); botões secundários sem sombra pesada e contador da Temporada simplificado.</li>
           <li><b>Painel v5.87 — Refinamentos de UI e UX (29/12/2026):</b> abas superiores em português (Caçadores, Build, Presets, Time, Temporada) com persistência via hash na URL; botão flutuante <b>↑ Topo</b> em páginas longas; correção do corte de <i>Ótimas individuais</i> (Time) e <i>Patch &amp; S0</i> (Temporada no celular); círculos perfeitos nos botões <code>?</code>; chips do Solver sem sobrepor <i>Janela</i> no celular; remoção do blur durante o scroll; botão discreto para fechar o aviso da Temporada 1; contraste reforçado no texto secundário sobre fundo escuro; chevron visual nos acordes <code>season-note</code>.</li>
@@ -8479,8 +8480,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.89",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.89)",
+  version: "v5.90",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.90)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -26291,6 +26292,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.90: Mais TypeScript e JavaScript modular — tsconfig.json estrito, package.json (scripts check/test), scripts/painel-check.ts (validador tipado de sintaxe, versão, assets, IDs, hooks, 32/32 BEST e SEEDS), scripts/mho-ui-utils.mjs + mho-ui-utils.test.mjs (node --test) e tipos aditivos de UI/Solver em assets/types.ts; index.html permanece 100% autocontido.",
     "v5.89: Tudo interligado e mais inteligente — Time auto-carrega caçador ativo da Build, link Ver Build de <Caçador> → no Time, atalho contextual Filtrar presets de <Caçador> → em Presets, dica inteligente de 1 linha no Solver (overcap ou Montar Time →) e sinônimos EN/abreviações na busca global.",
     "v5.88: Menos caixas e texto mais leve — barras #season-head e #team-head abertas (sem caixa duplicada), ações do Time alinhadas na mesma linha à direita no desktop, acordes season-note e lista de monstros em linhas divisórias limpas, listas longas da Temporada recolhidas por padrão (1 clique ou Abrir notas) e botões secundários mais leves.",
     "v5.87: Refinamentos de UI/UX — navegação superior em português (Caçadores/Build/Presets/Time/Temporada) com persistência na URL (#hash), botão flutuante Voltar ao topo, correção do corte em Ótimas individuais (Time) e Patch & S0 (Season mobile), círculos perfeitos nos botões ?, chips do Solver sem sobrepor Janela no celular, remoção do blur de scroll, contraste reforçado e chevron visual nos acordes season-note.",

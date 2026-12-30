@@ -1390,3 +1390,43 @@ export interface SquadCross {
   }[];
   members: SquadCrossMember[];
 }
+
+/* ============================================================================
+   v5.90 — Tipos de UI, interligação entre abas e verificações do Solver
+   (Aditivos: não alteram a estrutura de schemaVersion 3 do export JSON.)
+   ============================================================================ */
+
+export type TabId = "cacadores" | "build" | "presets" | "time" | "season";
+
+export type SeasonGroup = "all" | "novo" | "cat" | "patch";
+
+export type OvercapKind = "aff" | "skill" | "cap";
+
+export interface OvercapItem {
+  kind: OvercapKind;
+  skill: string | null;
+  lv: number;
+  line: string;
+  suggest: string;
+  piece: string | null;
+}
+
+export interface OvercapReport {
+  affTotal: number;
+  affExcess: number;
+  items: OvercapItem[];
+}
+
+export interface UpgradeCandidate {
+  slot: string;
+  from: { name: string; canonicalId?: string };
+  to: { name: string; canonicalId?: string };
+  delta: number;
+  dmg: number;
+}
+
+export type SmartTipAction = "upg" | "team";
+
+export interface SearchSynonymMap {
+  readonly [alias: string]: string;
+}
