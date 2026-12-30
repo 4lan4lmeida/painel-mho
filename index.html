@@ -35,7 +35,7 @@
     <link rel="preload" as="image" href="assets/faces/yumia.webp" fetchpriority="low" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icon.webp" />
-    <title>Painel de Armaduras e Habilidades — MHO (v5.91)</title>
+    <title>Painel de Armaduras e Habilidades — MHO (v5.92)</title>
     <script>
       (function(){
         try{
@@ -6463,7 +6463,7 @@ details.s1-team-fold > .evgrid {
   color: var(--text-secondary) !important;
 }
 .evhead .evstatus::before {
-  content: "· ";
+  content: none;
 }
 .evhead .evstatus.archived {
   color: var(--text-secondary) !important;
@@ -6530,6 +6530,85 @@ details.s1-team-fold > .evgrid {
   details.s1-team-fold > summary {
     transition: none !important;
   }
+}
+
+/* ---- v5.92: Impeccable polish & harden ---- */
+/* 1. Contraste nítido nas sub-abas da Build sobre o fundo escuro */
+.bsub-tablist .bsub-tab,
+[aria-label="Seções da ficha"] [role="tab"] {
+  color: #e6dac0 !important;
+  background: transparent !important;
+  border-bottom: 2px solid transparent !important;
+  transition: color .16s ease, border-color .16s ease;
+}
+.bsub-tablist .bsub-tab:hover,
+[aria-label="Seções da ficha"] [role="tab"]:hover {
+  color: #fff4d2 !important;
+}
+.bsub-tablist .bsub-tab[aria-selected="true"],
+[aria-label="Seções da ficha"] [role="tab"][aria-selected="true"] {
+  color: var(--gold-1, #f3d27a) !important;
+  border-bottom-color: var(--gold-1, #f3d27a) !important;
+  font-weight: 700 !important;
+}
+
+/* 2. Garante que .bsub-panel não tenha borda interna cortando o conteúdo */
+.bsub-panel {
+  position: relative !important;
+  background: var(--surface-card) !important;
+  border: 1px solid rgba(88, 66, 36, .18) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 16px 18px !important;
+  overflow: hidden;
+}
+.bsub-panel::before,
+.bsub-panel::after,
+.bsub-panel > .panel::before,
+.bsub-panel > .panel::after {
+  display: none !important;
+  content: none !important;
+}
+.bsub-panel > .panel {
+  border-radius: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 3. Mobile hardening: #sv-chips inline (nunca sobrepõe Janela) + #back-to-top acima da bottom nav */
+@media (max-width: 720px) {
+  #sv-chips {
+    position: static !important;
+    bottom: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 4px 0 !important;
+    margin: 8px 0 10px !important;
+  }
+  .back-to-top {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    padding: 8px 12px !important;
+    font-size: .82rem !important;
+  }
+}
+
+/* 4. Defesa total dentro de Armadura com contraste forte sobre pergaminho */
+#b-def, #b-def b,
+#tab-build .def-total,
+#tab-build .arm-def {
+  color: var(--text-primary, #3d2a14) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  opacity: 1 !important;
+}
+
+/* 5. Botão "Ver guia S1" em Presets mais proporcional (não ocupa 100% da largura) */
+#s1-presets .btn-soft {
+  width: auto !important;
+  align-self: flex-start;
 }
 </style>
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400.woff2" crossorigin />
@@ -7586,6 +7665,7 @@ details.s1-team-fold > .evgrid {
           <span class="flagchip season">Depende da temporada · Temporada 1</span>
         </div>
         <ul class="noteslist">
+          <li><b>Painel v5.92 — Polimento e hardening Impeccable (30/12/2026):</b> adicionados <code>PRODUCT.md</code> e <code>DESIGN.md</code> como guia de produto e sistema visual; corrigida sobreposição de <code>#sv-chips</code> sobre <i>Janela</i> no celular (chips agora inline sem caixa flutuante); <code>#back-to-top</code> elevado acima da navegação inferior no celular; contraste reforçado nas sub-abas da Build sobre o fundo escuro; removida borda tracejada interna de <code>.bsub-panel</code>; sincronizado o seletor visível de <i>Principal</i> na aba Time; removido o <code>· </code> órfão em <code>.evstatus</code> e ajustada a largura do botão <i>Ver guia S1</i> em Presets.</li>
           <li><b>Painel v5.91 — Mais intuitivo e muito menos texto (30/12/2026):</b> textos diretos e mais curtos nas 5 abas (Caçadores, Build, Presets, Time e Temporada), rótulos em sentence-case, menos caixas aninhadas (aviso S1, sub-abas da Build e painéis da Temporada mais limpos), <code>.evstatus</code> discreto em linha, escala tipográfica mais uniforme (13px / 15px / 18px), metadados de presets S1 sem excesso de badges nem botão primário repetido, <code>s1-home</code>/<code>s1-team</code> e explicações/fontes longas recolhidas em <code>&lt;details&gt;</code> (zero perda de dados), e remoção de <code>&lt;/div&gt;</code> órfão em Caçadores.</li>
           <li><b>Painel v5.90 — Mais TypeScript e JavaScript modular (30/12/2026):</b> adicionados <code>tsconfig.json</code> estrito (<code>noEmit</code>, zero dependências), <code>package.json</code> com scripts <code>check</code>/<code>test</code>, validador tipado <code>scripts/painel-check.ts</code> (executa em Bun ou Node com <code>--experimental-strip-types</code>, checando sintaxe JS, versão, assets, IDs, hooks de UI, 32/32 <code>BEST</code> e presets <code>SEEDS</code>), módulo ES puro <code>scripts/mho-ui-utils.mjs</code> com testes nativos em <code>scripts/mho-ui-utils.test.mjs</code> (<code>node --test</code>) e novos tipos de UI/Solver em <code>assets/types.ts</code>. O <code>index.html</code> segue 100% autocontido.</li>
           <li><b>Painel v5.89 — Tudo interligado e mais inteligente (29/12/2026):</b> abrir a aba <b>Time</b> já carrega automaticamente o caçador da Build quando nenhum foi escolhido; link direto <b>Ver Build de &lt;Caçador&gt; →</b> no cabeçalho do Time; atalho contextual <b>Filtrar presets de &lt;Caçador&gt; →</b> em Presets; dica inteligente em 1 linha no Solver (aponta desperdício/overcap ou oferece <b>Montar Time com &lt;Caçador&gt; →</b> em 1 clique); busca global com expansão de sinônimos EN/abreviações (<code>fire</code>, <code>ice</code>, <code>water</code>, <code>thunder</code>, <code>dragon</code>, <code>bow</code>, <code>ls</code>, <code>gs</code>, <code>db</code>, <code>hbg</code>, <code>cb</code>).</li>
@@ -8695,8 +8775,8 @@ var MHO_AUTHORIZED_SOURCES = [
     note: "Fonte autorizada apenas para checagem de atualização (fetch de notas de patch aprovado pelo Alan em 28/12/2026); nunca é origem de preset, build, dano ou skill." }
 ];
 var MHO_CONFIG = {
-  version: "v5.91",
-  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.91)",
+  version: "v5.92",
+  logicVersion: "v5.2-mult + damage-share + s1-r15 + muse-engine + ehp-conforto (v5.92)",
   seasonName: "Season 1",
   storageKeys: {
     uiState: "mho_ui_state_v45",
@@ -26520,6 +26600,7 @@ function buildMhoExportPayload(){
         "v5.77: organização da aba Build + Solver em dois níveis (camada essencial + 3 gavetas com badges, presets rápidos de cenário Solo realista / Coop 4p / Teto teórico com Personalizado automático, Fã de Marmita com fonte única no Solver e faixa da Temporada 1 dispensável). Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.79: reescrita de copy da Build + Solver (frente C) — glossário, presets, resumos de gaveta, microcopy, 10 popovers, barra de chips ativos e 9 estados de sistema; badges ocultos quando 0; segmented mobile Build · Solver (n); tabela Intervalo sem quebra de dígito. Nenhum dano, build, preset ou lógica mudou; Oráculo não re-rodado.",
         "v5.80: correção do kit de Fogo do Predestinado (Radiant Gama Cannon VI R15 1156/578/0% no MHOBuilds; Dodogama Radiante 10/01, divergência 3 Jan do patch registrada) + 5 ajustes de copy (Comida dourada restaurada, Arma do Ápice encurtada, parágrafo de Inventário removido, bloco órfão Regras da build removido); ótimos, realista e fronteira do Predestinado recalculados, Oráculo re-rodado; entradas apex/r17 do matchup re-resolvidas com a base nova do kit (1156/578); pre-s1 mantém a S0 registrada.",
+    "v5.92: Polimento e hardening Impeccable — PRODUCT.md e DESIGN.md, #sv-chips inline no celular (sem sobrepor Janela), #back-to-top acima da bottom nav, contraste nítido nas sub-abas da Build, .bsub-panel sem borda interna cortando conteúdo, sync do seletor Principal na aba Time e .evstatus sem · órfão.",
     "v5.91: Mais intuitivo e muito menos texto — textos curtos e diretos nas 5 abas, micro-labels em sentence-case, menos caixas aninhadas (aviso S1, sub-abas da Build e painéis da Temporada mais limpos), .evstatus discreto, escala tipográfica mais uniforme (13px/15px/18px), presets S1 sem excesso de badges nem botão primário repetido, s1-home/s1-team e explicações/fontes longas recolhidas em <details> (zero perda de dados) e remoção de </div> órfão em Caçadores.",
     "v5.90: Mais TypeScript e JavaScript modular — tsconfig.json estrito, package.json (scripts check/test), scripts/painel-check.ts (validador tipado de sintaxe, versão, assets, IDs, hooks, 32/32 BEST e SEEDS), scripts/mho-ui-utils.mjs + mho-ui-utils.test.mjs (node --test) e tipos aditivos de UI/Solver em assets/types.ts; index.html permanece 100% autocontido.",
     "v5.89: Tudo interligado e mais inteligente — Time auto-carrega caçador ativo da Build, link Ver Build de <Caçador> → no Time, atalho contextual Filtrar presets de <Caçador> → em Presets, dica inteligente de 1 linha no Solver (overcap ou Montar Time →) e sinônimos EN/abreviações na busca global.",
@@ -30506,7 +30587,15 @@ mhoSafeInit(function(){
         state.teamHunter = state.hunter;
       }
       prevSwitch(name, skipScroll, deferRender);
-      if(name === "time") window.setTimeout(syncTeamLink, 0);
+      if(name === "time") window.setTimeout(function(){
+        var tp = document.getElementById("team-principal");
+        if(tp && typeof state !== "undefined" && state.teamHunter){
+          tp.value = state.teamHunter;
+          if(typeof svSyncSelectBtn === "function") svSyncSelectBtn(tp);
+          if(typeof syncAllSelects === "function") syncAllSelects();
+        }
+        syncTeamLink();
+      }, 0);
       if(name === "presets") window.setTimeout(syncPresetsSmart, 0);
       if(name === "build") window.setTimeout(injectSolverTip, 120);
     };
